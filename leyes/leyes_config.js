@@ -79,5 +79,21 @@ window.LEYES_CONFIG = [
     "indiceScript": "leyes/constitucion-espanola/indice-constitucion-espanola.js",
     "totalArticulos": 169,
     "actualizado": "2026-11-28"
+  },
+  {
+    "id": "trlgdcu-defensa-de-los-consumidores-y-usuarios",
+    "nombre": "TRLGDCU, Defensa de los Consumidores y Usuarios",
+    "urlBoe": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con",
+    "indiceScript": "leyes/trlgdcu-defensa-de-los-consumidores-y-usuarios/indice-trlgdcu-defensa-de-los-consumidores-y-usuarios.js",
+    "totalArticulos": 197,
+    "actualizado": "2026-11-28"
+  },
+  {
+    "id": "ley-de-contratos-de-credito-al-consumo",
+    "nombre": "Ley de contratos de crédito al consumo",
+    "urlBoe": "https://www.boe.es/eli/es/l/2011/06/24/16/con",
+    "indiceScript": "leyes/ley-de-contratos-de-credito-al-consumo/indice-ley-de-contratos-de-credito-al-consumo.js",
+    "totalArticulos": 36,
+    "actualizado": "2026-11-28"
   }
 ];

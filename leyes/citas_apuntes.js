@@ -986,6 +986,68 @@ window.CITAS_APUNTES_BOE = {
   "constitucion-espanola/art-9": [
     "procesalcivil1/001.md"
   ],
+  "ley-de-contratos-de-credito-al-consumo/art-1": [
+    "civil/901.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-10": [
+    "civil/004.md",
+    "civil/006.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-12": [
+    "civil/006.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-14": [
+    "civil/005.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-17": [
+    "civil/004.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-18": [
+    "civil/007.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-2": [
+    "civil/004.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-21": [
+    "civil/014.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-28": [
+    "civil/001.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-29": [
+    "civil/001.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-3": [
+    "civil/006.md",
+    "civil/009.md",
+    "civil/901.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-32": [
+    "civil/001.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-4": [
+    "civil/006.md",
+    "civil/901.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-5": [
+    "civil/006.md",
+    "civil/901.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-6": [
+    "civil/009.md",
+    "civil/901.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-7": [
+    "civil/004.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-8": [
+    "civil/006.md",
+    "civil/901.md"
+  ],
+  "ley-de-contratos-de-credito-al-consumo/art-9": [
+    "civil/004.md",
+    "civil/006.md"
+  ],
   "ley-de-enjuiciamiento-civil/art-1": [
     "civil/901.md",
     "procesalcivil1/003.md"

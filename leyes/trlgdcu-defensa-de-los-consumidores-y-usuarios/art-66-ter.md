@@ -1,0 +1,3 @@
+# Artículo 66 ter. Transmisión del riesgo.
+
+Cuando el empresario envíe al consumidor y usuario los bienes comprados, el riesgo de pérdida o deterioro de éstos se transmitirá al consumidor y usuario cuando él o un tercero por él indicado, distinto del transportista, haya adquirido su posesión material. No obstante, en caso de que sea el consumidor y usuario el que encargue el transporte de los bienes o el transportista elegido no estuviera entre los propuestos por el empresario, el riesgo se transmitirá al consumidor y usuario con la entrega de los bienes al transportista, sin perjuicio de sus derechos frente a éste.

@@ -1,0 +1,7 @@
+# Artículo 15. Actuaciones administrativas.
+
+1. Ante situaciones de riesgo para la salud y seguridad de los consumidores y usuarios, las Administraciones públicas competentes podrán adoptar las medidas que resulten necesarias y proporcionadas para la desaparición del riesgo, incluida la intervención directa sobre las cosas y la compulsión directa sobre las personas. En estos supuestos, todos los gastos que se generen serán a cargo de quien con su conducta los hubiera originado, con independencia de las sanciones que, en su caso, puedan imponerse. La exacción de tales gastos y sanciones podrá llevarse a cabo por el procedimiento administrativo de apremio.
+
+2. Las Administraciones públicas, atendiendo a la naturaleza y gravedad de los riesgos detectados, podrán informar a los consumidores y usuarios afectados por los medios más apropiados en cada caso sobre los riesgos o irregularidades existentes, el bien o servicio afectado y, en su caso, las medidas adoptadas, así como de las precauciones procedentes, tanto para protegerse del riesgo, como para conseguir su colaboración en la eliminación de sus causas.
+
+3. Los responsables de la coordinación de los sistemas estatales de intercambio de información integrados en los sistemas europeos de alertas, trasladarán las comunicaciones que reciban a las autoridades aduaneras cuando, conforme a la información facilitada en las comunicaciones, los productos o servicios alertados procedan de terceros países.

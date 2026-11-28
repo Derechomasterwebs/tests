@@ -1,0 +1,23 @@
+# Artículo 49. Sanciones.
+
+1. La imposición de sanciones deberá garantizar, en cualquier circunstancia, que la comisión de una infracción no resulte más beneficiosa para la parte infractora que el incumplimiento de las normas infringidas. Sobre esta base, las infracciones serán sancionadas con multa comprendida entre los siguientes importes máximos y mínimos:
+
+a) Infracciones leves: entre 150 y 10.000 euros, pudiéndose sobrepasar esas cantidades hasta alcanzar entre dos y cuatro veces el beneficio ilícito obtenido.
+
+b) Infracciones graves: entre 10.001 y 100.000 euros pudiéndose sobrepasar esas cantidades hasta alcanzar entre cuatro y seis veces el beneficio ilícito obtenido.
+
+c) Infracciones muy graves: ente 100.001 y 1.000.000 de euros, pudiéndose sobrepasar esas cantidades hasta alcanzar entre seis y ocho veces el beneficio ilícito obtenido.
+
+No obstante, cuando la aplicación de los rangos indicados anteriormente conlleve la imposición de una sanción desproporcionada en relación con la capacidad económica del infractor se podrá utilizar el rango asignado a la calificación de un menor nivel de gravedad para el cálculo de la sanción.
+
+2. Para determinar, dentro de los mínimos y máximos establecidos, el importe de la multa correspondiente a cada infracción, se atenderá especialmente a la concurrencia de alguna de las circunstancias de los apartados 3 o 4 del artículo anterior que no hubieran podido ser tenidas en cuenta para alterar la calificación de la infracción o que no se dieran con todos sus requisitos, además de la naturaleza de la infracción, el grado de culpabilidad o la existencia de intencionalidad, el carácter continuado de la infracción, el número de consumidores afectados, el nivel de los daños y perjuicios que hayan sufrido, las sanciones impuestas por la misma infracción a su autor en otros Estados miembros en casos transfronterizos así como el volumen de negocio anual o cualquier otro indicador de su capacidad económica.
+
+3. El beneficio ilícito se calculará, cuando no pueda ser determinado exactamente, con criterios estimativos e incluirá el aumento de ingresos y el ahorro de gastos que haya supuesto directa o indirectamente la infracción sin descontar multas, perjuicios de los comisos o cierres, ni las cantidades que por cualquier concepto haya tenido que abonar el responsable a la Administración o a los consumidores y usuarios como consecuencia de la infracción.
+
+4. La clausura o cierre de establecimientos, instalaciones o servicios que no cuenten con las autorizaciones o registros sanitarios preceptivos, o la suspensión de su funcionamiento hasta tanto se rectifiquen los defectos o se cumplan los requisitos exigidos por razones de sanidad, higiene o seguridad y la retirada del mercado precautoria o definitiva de bienes o servicios por razones de salud y seguridad, no tienen el carácter de sanción.
+
+5. Cuando se impongan sanciones con arreglo al artículo 21 del Reglamento (UE) 2017/2394, su importe máximo para infracciones muy graves, equivaldrá al 4 % del volumen de negocio anual del empresario en España o en los Estados miembros afectados por la infracción. En caso de no disponerse de esta información, se podrán imponer multas cuyo importe máximo equivaldrá a dos millones de euros.
+
+6. El órgano competente para imponer la sanción podrá resolver la terminación del procedimiento sancionador cuando los presuntos infractores propongan compromisos que resuelvan los efectos sobre los consumidores y usuarios derivados de las conductas objeto del expediente y quede garantizado suficientemente el interés público. Los compromisos serán vinculantes y surtirán plenos efectos una vez incorporados a la resolución que ponga fin al procedimiento.
+
+7. Cuando hayan adquirido firmeza en vía administrativa, las resoluciones por la que se ponga fin al procedimiento sancionador en relación con infracciones que tengan la calificación de muy graves conforme a esta norma, así como aquellas que se dicten con arreglo al artículo 21 del Reglamento (UE) 2017/2394, serán de libre acceso y publicadas en la página web de la autoridad correspondiente, una vez sea notificada a los interesados. Dicha publicación se llevará a cabo tras resolver, en su caso, sobre los aspectos confidenciales de su contenido y previa disociación de los datos de carácter personal a los que se refiere el artículo 4.1 Reglamento (UE) 2016/679 del Parlamento Europeo y el Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de sus datos personales y a la libre circulación de estos datos, salvo en lo que se refiere al nombre de los infractores.

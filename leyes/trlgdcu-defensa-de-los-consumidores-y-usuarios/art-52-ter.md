@@ -1,0 +1,11 @@
+# Artículo 52 ter. Oficina de enlace.
+
+1. La Dirección General competente en materia de consumo de la Administración General del Estado actuará como Oficina de enlace única a los efectos del Reglamento (UE) 2017/2394, del Parlamento Europeo y del Consejo de 12 de diciembre de 2017.
+
+2. Dicho órgano será responsable de coordinar las actividades de investigación y ejecución que realicen las autoridades competentes, otras autoridades públicas contempladas en el artículo 6 del Reglamento (UE) 2017/2394 y, en su caso, los organismos designados, en relación con las infracciones reguladas en dicho Reglamento.
+
+3. El órgano referido en el apartado 1 comunicará a la Comisión Europea las autoridades competentes que sean responsables de que se cumpla la legislación de la Unión que protege los intereses de los consumidores o usuarios y garantizará que colaboren estrechamente, de modo que puedan desempeñar eficazmente sus funciones.
+
+4. Las autoridades competentes designadas dispondrán al menos de las facultades mínimas de investigación y ejecución previstas en el artículo 9 del Reglamento (UE) 2017/2394 y las ejercerán de conformidad con su artículo 10.
+
+5. Con sujeción a lo establecido en el artículo 103 de la Ley 39/2015, de 1 de octubre, las autoridades competentes podrán imponer multas coercitivas, una vez efectuado requerimiento de ejecución de los actos y resoluciones administrativas destinadas al cumplimiento de lo establecido en el Reglamento (UE) 2017/2394. El requerimiento deberá advertir del plazo establecido para su cumplimiento, así como de la cuantía de la multa que pudiere ser impuesta en caso de incumplimiento. Para la determinación del plazo se estará a la naturaleza y extensión de la obligación, debiendo ser suficiente para su cumplimiento, no pudiendo exceder la cuantía de la multa de 3.000 euros o del 10% del importe de la obligación, si esta fuere cuantificable. Si la persona requerida no diere cumplimiento a lo ordenado en el plazo establecido, el órgano competente podrá reiterar las multas por períodos que sean suficientes para su cumplimiento, no pudiendo, en cualquier caso, otorgarse un plazo inferior al establecido en el primer requerimiento. Estas multas son independientes de las que puedan imponerse en concepto de sanción y compatibles con ellas.

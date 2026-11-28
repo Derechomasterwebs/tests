@@ -1,0 +1,5 @@
+# Artículo 35. Reclamación extrajudicial.
+
+1. El prestamista, el intermediario de crédito y el consumidor podrán someter sus conflictos al arbitraje de consumo, mediante adhesión de aquéllos al Sistema Arbitral del Consumo o a otros sistemas de resolución extrajudicial de conflictos, que figuren en la lista que publica la Comisión Europea sobre sistemas alternativos de resolución de conflictos con consumidores y que respete los principios establecidos por la normativa europea, así como a los mecanismos previstos en la legislación sobre protección de los clientes de servicios financieros, en la medida en que el prestamista o el intermediario de crédito estén sometidos a los mecanismos previstos en ella.
+
+2. Los órganos arbitrales de consumo o los órganos previstos en la legislación sobre protección de los clientes de servicios financieros, que intervengan en la resolución de estas reclamaciones, habrán de cooperar en la resolución de los conflictos de carácter transfronterizo que se produzcan a nivel intracomunitario, a través de la Red transfronteriza de denuncia extrajudicial sobre servicios financieros o cualquier otro mecanismo habilitado al efecto.
