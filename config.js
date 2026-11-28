@@ -66,6 +66,9 @@ window.CONFIG_TESTS = {
   ],
   "Penal": [
     "test/penal/001.js",
-    "test/penal/002.js"
+    "test/penal/002.js",
+    "test/penal/003.js",
+    "test/penal/004.js",
+    "test/penal/005.js"
   ],
 };
