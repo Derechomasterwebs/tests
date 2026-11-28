@@ -70,7 +70,7 @@ const APUNTES_CONFIG = [
       { id: "002", titulo: "T02: Delitos leves. Lesiones y homicidio", archivo: "apuntes/penal/002.md" },
       { id: "003", titulo: "T03: Violencia de género y doméstica", archivo: "apuntes/penal/003.md" },
       { id: "004", titulo: "T04: Libertad sexual. Relaciones familiares", archivo: "apuntes/penal/004.md" },
-      { id: "104", titulo: "T04.1: /iniciado/Preguntas de desarrollo y test avisadas (anexo)", archivo: "apuntes/penal/104.md" },
+      { id: "104", titulo: "T04.1: Preguntas de desarrollo y test avisadas (anexo)", archivo: "apuntes/penal/104.md" },
       { id: "005", titulo: "T05: /pendiente/Delitos contra el patrimonio y la Hacienda pública", archivo: "apuntes/enproceso.md" },
       { id: "006", titulo: "T06: /pendiente/Delitos contra la salud pública y la seguridad vial.", archivo: "apuntes/enproceso.md" }
     ]
