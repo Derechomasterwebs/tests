@@ -9,3 +9,6 @@ Ley Orgánica 5/1995 LOTJ | https://www.boe.es/eli/es/lo/1995/05/22/5/con
 Ley 15/2015 LJV | https://www.boe.es/eli/es/l/2015/07/02/15/con
 Ley 20/2011 del Registro Civil | https://www.boe.es/eli/es/l/2011/07/21/20/con
 Constitución Española | https://www.boe.es/eli/es/c/1978/12/27/(1)/con
+TRLGDCU, Defensa de los Consumidores y Usuarios | https://www.boe.es/eli/es/rdlg/2007/11/16/1/con
+Ley de contratos de crédito al consumo | https://www.boe.es/eli/es/l/2011/06/24/16/con
+
