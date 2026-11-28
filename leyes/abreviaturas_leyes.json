@@ -93,12 +93,29 @@
       "Ley 20/2011",
       "Ley del Registro Civil",
       "Ley 20/2011 del Registro Civil"
+    ],
+    "ley-de-contratos-de-credito-al-consumo": [
+      "Ley 16/2011",
+      "Ley de contratos de crédito al consumo",
+      "Ley de Contratos de Crédito al Consumo",
+      "Ley de Crédito al Consumo"
     ]
   },
   "asignaturas_defecto": {
-    "penal": ["codigo-penal"],
-    "procesalpenal": ["ley-de-enjuiciamiento-penal", "ley-de-enjuiciamiento-criminal"],
-    "civil": ["codigo-civil", "ley-de-enjuiciamiento-civil"],
-    "procesalcivil1": ["ley-de-enjuiciamiento-civil"]
+    "penal": [
+      "codigo-penal"
+    ],
+    "procesalpenal": [
+      "ley-de-enjuiciamiento-penal",
+      "ley-de-enjuiciamiento-criminal"
+    ],
+    "civil": [
+      "codigo-civil",
+      "ley-de-enjuiciamiento-civil",
+      "ley-de-contratos-de-credito-al-consumo"
+    ],
+    "procesalcivil1": [
+      "ley-de-enjuiciamiento-civil"
+    ]
   }
 }
