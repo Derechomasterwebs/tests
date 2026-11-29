@@ -4,7 +4,7 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
   "id": "ley-de-contratos-de-credito-al-consumo",
   "nombre": "Ley de contratos de crédito al consumo",
   "urlBoe": "https://www.boe.es/eli/es/l/2011/06/24/16/con",
-  "actualizado": "2026-11-28",
+  "actualizado": "2026-11-29",
   "articulos": [
     {
       "id": "art-1",
