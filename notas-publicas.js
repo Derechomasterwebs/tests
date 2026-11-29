@@ -10,6 +10,7 @@
   let cargaEnCurso = null;
   let panelApuntesAbierto = false;
   let ultimaClaveApuntes = null;
+  let guardandoEnCurso = false;
   const clavesAbiertas = new Set();
 
   function escaparHtml(str) {
@@ -87,18 +88,23 @@
     });
   }
 
+  function limpiarItem(item) {
+    if (!item || typeof item !== "object") return null;
+    if (typeof item.fecha !== "string" || typeof item.contenido !== "string") return null;
+    return { fecha: item.fecha, contenido: item.contenido };
+  }
+
   function combinarEntrada(a, b) {
     const items = [];
     for (const src of [a, b]) {
       if (!src || typeof src !== "object") continue;
-      if (typeof src.fecha === "string" && typeof src.contenido === "string") {
-        items.push({ fecha: src.fecha, contenido: src.contenido });
-      }
+      const actualLimpiado = limpiarItem(src);
+      if (actualLimpiado) items.push(actualLimpiado);
+
       if (Array.isArray(src.historial)) {
         for (const h of src.historial) {
-          if (h && typeof h.fecha === "string" && typeof h.contenido === "string") {
-            items.push({ fecha: h.fecha, contenido: h.contenido });
-          }
+          const histLimpiado = limpiarItem(h);
+          if (histLimpiado) items.push(histLimpiado);
         }
       }
     }
@@ -270,7 +276,7 @@
     );
   }
 
-  function construirHtmlPanelDesplegado(clave, entrada, empezarEditando = false) {
+  function construirHtmlPanelDesplegado(clave, entrada, empezarEditando = false, historialAbierto = false) {
     const tieneNota = tieneContenidoUtil(entrada);
     const fechaTxt = entrada?.fecha ? formatearFechaHumana(entrada.fecha) : "";
     const historial = Array.isArray(entrada?.historial)
@@ -279,7 +285,7 @@
 
     const historialHtml =
       historial.length > 0
-        ? `<details class="mbc-np-hist">
+        ? `<details class="mbc-np-hist" data-nosnippet${historialAbierto ? " open" : ""}>
              <summary>🕒 Historial (${historial.length})</summary>
              <div class="mbc-np-hist-list">
                ${historial
@@ -298,7 +304,7 @@
     const mostrarEditor = empezarEditando || !tieneNota;
 
     return `
-      <div class="mbc-np-drawer" data-np-clave="${escaparHtml(clave)}">
+      <div class="mbc-np-drawer" data-np-clave="${escaparHtml(clave)}" data-nosnippet>
         <div class="mbc-np-top">
           <div class="mbc-np-title-wrap">
             <span class="mbc-np-pill-tag">Notas públicas</span>
@@ -369,6 +375,8 @@
 
     if (saveBtn && textareaEl) {
       saveBtn.addEventListener("click", async () => {
+        if (guardandoEnCurso) return;
+        guardandoEnCurso = true;
         saveBtn.disabled = true;
         if (cancelBtn) cancelBtn.disabled = true;
         if (statusBar) statusBar.textContent = "Guardando...";
@@ -381,6 +389,8 @@
           if (statusBar) statusBar.textContent = "Error al guardar.";
           saveBtn.disabled = false;
           if (cancelBtn) cancelBtn.disabled = false;
+        } finally {
+          guardandoEnCurso = false;
         }
       });
     }
@@ -404,6 +414,17 @@
     if (!editorEl || editorEl.style.display === "none") return false;
     const active = document.activeElement;
     return Boolean(active && drawerEl.contains(active));
+  }
+
+  function mutacionSoloDentroDeDrawer(mutations) {
+    if (!Array.isArray(mutations) || mutations.length === 0) return false;
+    for (const m of mutations) {
+      const target = m.target instanceof Element ? m.target : m.target?.parentElement;
+      if (!target || !target.closest(".mbc-np-drawer")) {
+        return false;
+      }
+    }
+    return true;
   }
 
   function inyectarEstilos() {
@@ -649,8 +670,9 @@
 
     const dock = document.createElement("div");
     dock.id = "mbc-np-dock-apuntes";
+    dock.setAttribute("data-nosnippet", "");
     dock.innerHTML = `
-      <div class="mbc-np-dock-panel"></div>
+      <div class="mbc-np-dock-panel" aria-hidden="true"></div>
       <button type="button" class="mbc-np-dock-pill">➕ Nota</button>
     `;
     document.body.appendChild(dock);
@@ -673,6 +695,7 @@
         pillBtn.textContent = "📝 Notas";
         pillBtn.classList.remove("has-notes");
         panelEl.classList.remove("open");
+        panelEl.setAttribute("aria-hidden", "true");
         panelApuntesAbierto = false;
         panelEl.innerHTML = "";
         return;
@@ -696,8 +719,10 @@
           return;
         }
 
+        const histAbierto = Boolean(drawerActual?.querySelector("details.mbc-np-hist")?.open);
         panelEl.classList.add("open");
-        panelEl.innerHTML = construirHtmlPanelDesplegado(clave, entrada, !hayNota);
+        panelEl.setAttribute("aria-hidden", "false");
+        panelEl.innerHTML = construirHtmlPanelDesplegado(clave, entrada, !hayNota, histAbierto);
         const drawer = panelEl.querySelector(".mbc-np-drawer");
         if (drawer) {
           enlazarEventosDrawer(
@@ -710,6 +735,7 @@
             () => {
               panelApuntesAbierto = false;
               panelEl.classList.remove("open");
+              panelEl.setAttribute("aria-hidden", "true");
               panelEl.innerHTML = "";
             },
             sincronizarEstadoApuntes
@@ -717,6 +743,7 @@
         }
       } else {
         panelEl.classList.remove("open");
+        panelEl.setAttribute("aria-hidden", "true");
         panelEl.innerHTML = "";
       }
     }
@@ -739,7 +766,8 @@
     }
 
     let timerDoc = null;
-    const obsDoc = new MutationObserver(() => {
+    const obsDoc = new MutationObserver((mutations) => {
+      if (mutacionSoloDentroDeDrawer(mutations)) return;
       if (timerDoc) clearTimeout(timerDoc);
       timerDoc = setTimeout(sincronizarEstadoApuntes, 120);
     });
@@ -783,6 +811,7 @@
           triggerBtn = document.createElement("button");
           triggerBtn.type = "button";
           triggerBtn.className = "mbc-np-trigger-btn";
+          triggerBtn.setAttribute("data-nosnippet", "");
           const copyBtn = toolbar.querySelector(".btn-copy-art");
           if (copyBtn) toolbar.insertBefore(triggerBtn, copyBtn);
           else toolbar.appendChild(triggerBtn);
@@ -809,8 +838,9 @@
             continue;
           }
 
+          const histAbierto = Boolean(existenteDrawer?.querySelector("details.mbc-np-hist")?.open);
           const temp = document.createElement("div");
-          temp.innerHTML = construirHtmlPanelDesplegado(clave, entrada, !hayNota);
+          temp.innerHTML = construirHtmlPanelDesplegado(clave, entrada, !hayNota, histAbierto);
           const nuevoDrawer = temp.firstElementChild;
 
           if (existenteDrawer) existenteDrawer.replaceWith(nuevoDrawer);
@@ -835,7 +865,8 @@
       }
     }
 
-    const observer = new MutationObserver(() => {
+    const observer = new MutationObserver((mutations) => {
+      if (mutacionSoloDentroDeDrawer(mutations)) return;
       if (timerDebounce) clearTimeout(timerDebounce);
       timerDebounce = setTimeout(sincronizarTarjetasArticulos, 180);
     });
