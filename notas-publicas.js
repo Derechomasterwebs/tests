@@ -9,6 +9,7 @@
   let estadoCombinado = {};
   let cargaEnCurso = null;
   let panelApuntesAbierto = false;
+  let ultimaClaveApuntes = null;
   const clavesAbiertas = new Set();
 
   function escaparHtml(str) {
@@ -16,20 +17,55 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function sanearHtmlBasico(html) {
+    if (!html) return "";
+    try {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(String(html), "text/html");
+
+      doc
+        .querySelectorAll("script, iframe, object, embed, link, meta, style, base, form")
+        .forEach((el) => el.remove());
+
+      doc.querySelectorAll("*").forEach((el) => {
+        for (const attr of [...el.attributes]) {
+          const nombre = attr.name.toLowerCase();
+          const valor = attr.value.trim().toLowerCase();
+          if (nombre.startsWith("on")) {
+            el.removeAttribute(attr.name);
+          } else if (
+            (nombre === "href" || nombre === "src" || nombre === "xlink:href") &&
+            valor.startsWith("javascript:")
+          ) {
+            el.removeAttribute(attr.name);
+          }
+        }
+      });
+
+      return doc.body.innerHTML;
+    } catch {
+      return escaparHtml(html).replace(/\n/g, "<br>");
+    }
   }
 
   function renderMarkdownSeguro(mdTexto) {
-    const limpio = escaparHtml(mdTexto || "");
-    if (!limpio.trim()) return "";
+    const raw = String(mdTexto ?? "");
+    if (!raw.trim()) return "";
+
     if (typeof marked !== "undefined" && typeof marked.parse === "function") {
       try {
-        return marked.parse(limpio);
+        const htmlRenderizado = marked.parse(raw);
+        return sanearHtmlBasico(htmlRenderizado);
       } catch {
-        // Fallback seguro
+        // Fallback seguro si marked lanza error
       }
     }
-    return limpio.replace(/\n/g, "<br>");
+
+    return escaparHtml(raw).replace(/\n/g, "<br>");
   }
 
   function parsearTimestamp(iso) {
@@ -124,7 +160,7 @@
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify(data));
     } catch {
-      // Silencioso
+      // Silencioso si no hay espacio o está bloqueado
     }
   }
 
@@ -159,16 +195,19 @@
           guardarCacheLocal(base);
         }
       } catch {
-        // Continúa con notas.js + caché local
+        // Continúa con notas archivadas + caché local
       }
 
       estadoCombinado = base;
-      cargaEnCurso = null;
       return estadoCombinado;
     })();
 
     if (!forzarRed) cargaEnCurso = tarea;
-    return tarea;
+    try {
+      return await tarea;
+    } finally {
+      if (cargaEnCurso === tarea) cargaEnCurso = null;
+    }
   }
 
   async function guardarNotaEnClave(clave, nuevoContenido) {
@@ -180,7 +219,7 @@
         if (j && typeof j === "object" && !Array.isArray(j)) binActual = j;
       }
     } catch {
-      // Continuar
+      // Continuar con lo que haya en memoria/caché
     }
 
     const entradaPrevia = combinarEntrada(estadoCombinado[clave], binActual[clave]);
@@ -226,7 +265,9 @@
   }
 
   function tieneContenidoUtil(entrada) {
-    return Boolean(entrada && typeof entrada.contenido === "string" && entrada.contenido.trim().length > 0);
+    return Boolean(
+      entrada && typeof entrada.contenido === "string" && entrada.contenido.trim().length > 0
+    );
   }
 
   function construirHtmlPanelDesplegado(clave, entrada, empezarEditando = false) {
@@ -254,6 +295,8 @@
            </details>`
         : "";
 
+    const mostrarEditor = empezarEditando || !tieneNota;
+
     return `
       <div class="mbc-np-drawer" data-np-clave="${escaparHtml(clave)}">
         <div class="mbc-np-top">
@@ -267,14 +310,14 @@
           </div>
         </div>
 
-        <div class="mbc-np-view" style="${empezarEditando || !tieneNota ? "display:none;" : "display:block;"}">
+        <div class="mbc-np-view" style="${mostrarEditor ? "display:none;" : "display:block;"}">
           <div class="mbc-np-rendered">${renderMarkdownSeguro(entrada?.contenido || "")}</div>
           <div class="mbc-np-footer-bar">
             <button type="button" class="mbc-np-btn mbc-np-edit">✏️ Editar</button>
           </div>
         </div>
 
-        <div class="mbc-np-editor" style="${empezarEditando || !tieneNota ? "display:block;" : "display:none;"}">
+        <div class="mbc-np-editor" style="${mostrarEditor ? "display:block;" : "display:none;"}">
           <textarea class="mbc-np-textarea" rows="5" placeholder="Escribe en Markdown...">${escaparHtml(entrada?.contenido || "")}</textarea>
           <div class="mbc-np-actions">
             <button type="button" class="mbc-np-btn primary mbc-np-save">Guardar</button>
@@ -299,7 +342,7 @@
     const refreshBtn = drawerEl.querySelector(".mbc-np-refresh");
     const statusBar = drawerEl.querySelector(".mbc-np-status");
 
-    if (editBtn) {
+    if (editBtn && viewEl && editorEl && textareaEl) {
       editBtn.addEventListener("click", () => {
         viewEl.style.display = "none";
         editorEl.style.display = "block";
@@ -307,9 +350,10 @@
       });
     }
 
-    if (cancelBtn) {
+    if (cancelBtn && editorEl && viewEl && textareaEl) {
       cancelBtn.addEventListener("click", () => {
         if (tieneContenidoUtil(estadoCombinado[clave])) {
+          textareaEl.value = estadoCombinado[clave]?.contenido || "";
           editorEl.style.display = "none";
           viewEl.style.display = "block";
           if (statusBar) statusBar.textContent = "";
@@ -323,7 +367,7 @@
       collapseBtn.addEventListener("click", onCerrar);
     }
 
-    if (saveBtn) {
+    if (saveBtn && textareaEl) {
       saveBtn.addEventListener("click", async () => {
         saveBtn.disabled = true;
         if (cancelBtn) cancelBtn.disabled = true;
@@ -344,11 +388,22 @@
     if (refreshBtn && typeof onRefrescar === "function") {
       refreshBtn.addEventListener("click", async () => {
         refreshBtn.disabled = true;
-        await cargarDatos(true);
-        await onRefrescar();
-        refreshBtn.disabled = false;
+        try {
+          await cargarDatos(true);
+          await onRefrescar();
+        } finally {
+          refreshBtn.disabled = false;
+        }
       });
     }
+  }
+
+  function estaEditandoActivo(drawerEl) {
+    if (!drawerEl) return false;
+    const editorEl = drawerEl.querySelector(".mbc-np-editor");
+    if (!editorEl || editorEl.style.display === "none") return false;
+    const active = document.activeElement;
+    return Boolean(active && drawerEl.contains(active));
   }
 
   function inyectarEstilos() {
@@ -605,6 +660,11 @@
 
     function sincronizarEstadoApuntes() {
       const clave = obtenerClaveApuntesActual();
+      if (clave !== ultimaClaveApuntes) {
+        panelApuntesAbierto = false;
+        ultimaClaveApuntes = clave;
+      }
+
       const entrada = clave ? estadoCombinado?.[clave] : null;
       const hayNota = tieneContenidoUtil(entrada);
       const histCount = Array.isArray(entrada?.historial) ? entrada.historial.length : 0;
@@ -614,6 +674,7 @@
         pillBtn.classList.remove("has-notes");
         panelEl.classList.remove("open");
         panelApuntesAbierto = false;
+        panelEl.innerHTML = "";
         return;
       }
 
@@ -626,6 +687,15 @@
       }
 
       if (panelApuntesAbierto) {
+        const drawerActual = panelEl.querySelector(".mbc-np-drawer");
+        if (
+          drawerActual &&
+          drawerActual.getAttribute("data-np-clave") === clave &&
+          estaEditandoActivo(drawerActual)
+        ) {
+          return;
+        }
+
         panelEl.classList.add("open");
         panelEl.innerHTML = construirHtmlPanelDesplegado(clave, entrada, !hayNota);
         const drawer = panelEl.querySelector(".mbc-np-drawer");
@@ -640,6 +710,7 @@
             () => {
               panelApuntesAbierto = false;
               panelEl.classList.remove("open");
+              panelEl.innerHTML = "";
             },
             sincronizarEstadoApuntes
           );
@@ -657,12 +728,22 @@
     });
 
     const selTema = document.getElementById("select-tema");
-    if (selTema) {
-      selTema.addEventListener("change", () => {
-        panelApuntesAbierto = false;
-        setTimeout(sincronizarEstadoApuntes, 120);
-      });
+    const selAsig = document.getElementById("select-asignatura");
+    for (const sel of [selTema, selAsig]) {
+      if (sel) {
+        sel.addEventListener("change", () => {
+          panelApuntesAbierto = false;
+          requestAnimationFrame(sincronizarEstadoApuntes);
+        });
+      }
     }
+
+    let timerDoc = null;
+    const obsDoc = new MutationObserver(() => {
+      if (timerDoc) clearTimeout(timerDoc);
+      timerDoc = setTimeout(sincronizarEstadoApuntes, 120);
+    });
+    obsDoc.observe(docContent, { childList: true, subtree: true });
 
     sincronizarEstadoApuntes();
   }
@@ -671,17 +752,20 @@
     const docShell = document.getElementById("doc-shell");
     if (!docShell) return;
 
+    const paramsIniciales = new URLSearchParams(window.location.search);
+    if (!paramsIniciales.get("ley")) return;
+
     let timerDebounce = null;
 
     async function sincronizarTarjetasArticulos() {
       const cards = docShell.querySelectorAll(".art-card[id^='card-']");
       if (cards.length === 0) return;
 
-      await cargarDatos(false);
-
       const params = new URLSearchParams(window.location.search);
       const leyId = params.get("ley");
       if (!leyId) return;
+
+      await cargarDatos(false);
 
       cards.forEach((card) => {
         const artId = card.id.replace(/^card-/, "");
@@ -717,6 +801,14 @@
 
         const existenteDrawer = card.querySelector(".mbc-np-drawer");
         if (estaAbierto) {
+          if (
+            existenteDrawer &&
+            existenteDrawer.getAttribute("data-np-clave") === clave &&
+            estaEditandoActivo(existenteDrawer)
+          ) {
+            return;
+          }
+
           const temp = document.createElement("div");
           temp.innerHTML = construirHtmlPanelDesplegado(clave, entrada, !hayNota);
           const nuevoDrawer = temp.firstElementChild;
