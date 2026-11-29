@@ -151,6 +151,14 @@
     return out;
   }
 
+  function firmaEntrada(entrada) {
+    if (!entrada) return "vacio";
+    const f = entrada.fecha || "";
+    const c = entrada.contenido || "";
+    const hLen = Array.isArray(entrada.historial) ? entrada.historial.length : 0;
+    return `${f}|${c.length}|${hLen}`;
+  }
+
   function leerCacheLocal() {
     try {
       const raw = localStorage.getItem(CACHE_KEY);
@@ -283,6 +291,10 @@
       ? [...entrada.historial].reverse()
       : [];
 
+    const safeSlug = String(clave || "nota").replace(/[^a-zA-Z0-9_-]/g, "_");
+    const taId = `mbc-np-ta-${safeSlug}`;
+    const firma = firmaEntrada(entrada);
+
     const historialHtml =
       historial.length > 0
         ? `<details class="mbc-np-hist" data-nosnippet${historialAbierto ? " open" : ""}>
@@ -304,15 +316,15 @@
     const mostrarEditor = empezarEditando || !tieneNota;
 
     return `
-      <div class="mbc-np-drawer" data-np-clave="${escaparHtml(clave)}" data-nosnippet>
+      <div class="mbc-np-drawer" data-np-clave="${escaparHtml(clave)}" data-np-firma="${escaparHtml(firma)}" data-nosnippet>
         <div class="mbc-np-top">
           <div class="mbc-np-title-wrap">
             <span class="mbc-np-pill-tag">Notas públicas</span>
             <span class="mbc-np-meta">${fechaTxt ? `Act. ${escaparHtml(fechaTxt)}` : "Nueva nota"}</span>
           </div>
           <div class="mbc-np-top-actions">
-            <button type="button" class="mbc-np-icon-btn mbc-np-refresh" title="Actualizar">🔄</button>
-            <button type="button" class="mbc-np-icon-btn mbc-np-collapse" title="Ocultar">✖</button>
+            <button type="button" class="mbc-np-icon-btn mbc-np-refresh" title="Actualizar" aria-label="Actualizar notas">🔄</button>
+            <button type="button" class="mbc-np-icon-btn mbc-np-collapse" title="Ocultar" aria-label="Ocultar notas">✖</button>
           </div>
         </div>
 
@@ -324,11 +336,18 @@
         </div>
 
         <div class="mbc-np-editor" style="${mostrarEditor ? "display:block;" : "display:none;"}">
-          <textarea class="mbc-np-textarea" rows="5" placeholder="Escribe en Markdown...">${escaparHtml(entrada?.contenido || "")}</textarea>
+          <textarea
+            id="${escaparHtml(taId)}"
+            name="${escaparHtml(taId)}"
+            aria-label="Escribir nota pública en Markdown"
+            class="mbc-np-textarea"
+            rows="5"
+            placeholder="Escribe en Markdown..."
+          >${escaparHtml(entrada?.contenido || "")}</textarea>
           <div class="mbc-np-actions">
             <button type="button" class="mbc-np-btn primary mbc-np-save">Guardar</button>
             <button type="button" class="mbc-np-btn mbc-np-cancel">Cancelar</button>
-            <span class="mbc-np-status"></span>
+            <span class="mbc-np-status" aria-live="polite"></span>
           </div>
         </div>
 
@@ -400,7 +419,7 @@
         refreshBtn.disabled = true;
         try {
           await cargarDatos(true);
-          await onRefrescar();
+          await onRefrescar(true);
         } finally {
           refreshBtn.disabled = false;
         }
@@ -414,17 +433,6 @@
     if (!editorEl || editorEl.style.display === "none") return false;
     const active = document.activeElement;
     return Boolean(active && drawerEl.contains(active));
-  }
-
-  function mutacionSoloDentroDeDrawer(mutations) {
-    if (!Array.isArray(mutations) || mutations.length === 0) return false;
-    for (const m of mutations) {
-      const target = m.target instanceof Element ? m.target : m.target?.parentElement;
-      if (!target || !target.closest(".mbc-np-drawer")) {
-        return false;
-      }
-    }
-    return true;
   }
 
   function inyectarEstilos() {
@@ -680,7 +688,7 @@
     const panelEl = dock.querySelector(".mbc-np-dock-panel");
     const pillBtn = dock.querySelector(".mbc-np-dock-pill");
 
-    function sincronizarEstadoApuntes() {
+    function sincronizarEstadoApuntes(forzarRender = false) {
       const clave = obtenerClaveApuntesActual();
       if (clave !== ultimaClaveApuntes) {
         panelApuntesAbierto = false;
@@ -711,11 +719,11 @@
 
       if (panelApuntesAbierto) {
         const drawerActual = panelEl.querySelector(".mbc-np-drawer");
-        if (
-          drawerActual &&
-          drawerActual.getAttribute("data-np-clave") === clave &&
-          estaEditandoActivo(drawerActual)
-        ) {
+        const firma = firmaEntrada(entrada);
+        const mismaClave = drawerActual && drawerActual.getAttribute("data-np-clave") === clave;
+        const mismaFirma = drawerActual && drawerActual.getAttribute("data-np-firma") === firma;
+
+        if (!forzarRender && mismaClave && (estaEditandoActivo(drawerActual) || mismaFirma)) {
           return;
         }
 
@@ -730,7 +738,7 @@
             clave,
             (nuevaEntrada) => {
               estadoCombinado[clave] = nuevaEntrada;
-              sincronizarEstadoApuntes();
+              sincronizarEstadoApuntes(true);
             },
             () => {
               panelApuntesAbierto = false;
@@ -738,20 +746,20 @@
               panelEl.setAttribute("aria-hidden", "true");
               panelEl.innerHTML = "";
             },
-            sincronizarEstadoApuntes
+            () => sincronizarEstadoApuntes(true)
           );
         }
       } else {
         panelEl.classList.remove("open");
         panelEl.setAttribute("aria-hidden", "true");
-        panelEl.innerHTML = "";
+        if (panelEl.innerHTML) panelEl.innerHTML = "";
       }
     }
 
     pillBtn.addEventListener("click", () => {
       if (!obtenerClaveApuntesActual()) return;
       panelApuntesAbierto = !panelApuntesAbierto;
-      sincronizarEstadoApuntes();
+      sincronizarEstadoApuntes(true);
     });
 
     const selTema = document.getElementById("select-tema");
@@ -760,119 +768,123 @@
       if (sel) {
         sel.addEventListener("change", () => {
           panelApuntesAbierto = false;
-          requestAnimationFrame(sincronizarEstadoApuntes);
+          requestAnimationFrame(() => sincronizarEstadoApuntes(false));
         });
       }
     }
 
     let timerDoc = null;
-    const obsDoc = new MutationObserver((mutations) => {
-      if (mutacionSoloDentroDeDrawer(mutations)) return;
+    const obsDoc = new MutationObserver(() => {
       if (timerDoc) clearTimeout(timerDoc);
-      timerDoc = setTimeout(sincronizarEstadoApuntes, 120);
+      timerDoc = setTimeout(() => sincronizarEstadoApuntes(false), 150);
     });
     obsDoc.observe(docContent, { childList: true, subtree: true });
 
-    sincronizarEstadoApuntes();
+    sincronizarEstadoApuntes(false);
   }
 
   function initLeyes() {
     const docShell = document.getElementById("doc-shell");
     if (!docShell) return;
 
-    const paramsIniciales = new URLSearchParams(window.location.search);
-    if (!paramsIniciales.get("ley")) return;
-
     let timerDebounce = null;
+    let observer = null;
 
-    async function sincronizarTarjetasArticulos() {
+    async function sincronizarTarjetasArticulos(forzarRender = false) {
       const cards = docShell.querySelectorAll(".art-card[id^='card-']");
       if (cards.length === 0) return;
 
       const params = new URLSearchParams(window.location.search);
-      const leyId = params.get("ley");
+      const leyId = params.get("ley") || document.getElementById("select-ley")?.value;
       if (!leyId) return;
 
       await cargarDatos(false);
 
-      for (const card of cards) {
-        const artId = card.id.replace(/^card-/, "");
-        if (!artId) continue;
-        const clave = `leyes.html?ley=${encodeURIComponent(leyId)}&art=${encodeURIComponent(artId)}`;
-        const entrada = estadoCombinado?.[clave] || null;
-        const hayNota = tieneContenidoUtil(entrada);
-        const estaAbierto = clavesAbiertas.has(clave);
+      if (observer) observer.disconnect();
+      try {
+        for (const card of cards) {
+          const artId = card.id.replace(/^card-/, "");
+          if (!artId) continue;
 
-        const toolbar = card.querySelector(".art-card-toolbar");
-        let triggerBtn = toolbar ? toolbar.querySelector(".mbc-np-trigger-btn") : null;
+          const clave = `leyes.html?ley=${encodeURIComponent(leyId)}&art=${encodeURIComponent(artId)}`;
+          const entrada = estadoCombinado?.[clave] || null;
+          const hayNota = tieneContenidoUtil(entrada);
+          const estaAbierto = clavesAbiertas.has(clave);
 
-        const textoBtn = hayNota ? "📝 Ver notas" : "➕ Nota";
-        if (!triggerBtn && toolbar) {
-          triggerBtn = document.createElement("button");
-          triggerBtn.type = "button";
-          triggerBtn.className = "mbc-np-trigger-btn";
-          triggerBtn.setAttribute("data-nosnippet", "");
-          const copyBtn = toolbar.querySelector(".btn-copy-art");
-          if (copyBtn) toolbar.insertBefore(triggerBtn, copyBtn);
-          else toolbar.appendChild(triggerBtn);
-        }
+          const toolbar = card.querySelector(".art-card-toolbar");
+          let triggerBtn = toolbar ? toolbar.querySelector(".mbc-np-trigger-btn") : null;
 
-        if (triggerBtn) {
-          triggerBtn.textContent = textoBtn;
-          triggerBtn.classList.toggle("has-notes", hayNota);
-          triggerBtn.classList.toggle("open", estaAbierto);
-          triggerBtn.onclick = () => {
-            if (clavesAbiertas.has(clave)) clavesAbiertas.delete(clave);
-            else clavesAbiertas.add(clave);
-            sincronizarTarjetasArticulos();
-          };
-        }
-
-        const existenteDrawer = card.querySelector(".mbc-np-drawer");
-        if (estaAbierto) {
-          if (
-            existenteDrawer &&
-            existenteDrawer.getAttribute("data-np-clave") === clave &&
-            estaEditandoActivo(existenteDrawer)
-          ) {
-            continue;
+          const textoBtn = hayNota ? "📝 Ver notas" : "➕ Nota";
+          if (!triggerBtn && toolbar) {
+            triggerBtn = document.createElement("button");
+            triggerBtn.type = "button";
+            triggerBtn.className = "mbc-np-trigger-btn";
+            triggerBtn.setAttribute("data-nosnippet", "");
+            const copyBtn = toolbar.querySelector(".btn-copy-art");
+            if (copyBtn) toolbar.insertBefore(triggerBtn, copyBtn);
+            else toolbar.appendChild(triggerBtn);
           }
 
-          const histAbierto = Boolean(existenteDrawer?.querySelector("details.mbc-np-hist")?.open);
-          const temp = document.createElement("div");
-          temp.innerHTML = construirHtmlPanelDesplegado(clave, entrada, !hayNota, histAbierto);
-          const nuevoDrawer = temp.firstElementChild;
+          if (triggerBtn) {
+            if (triggerBtn.textContent !== textoBtn) triggerBtn.textContent = textoBtn;
+            triggerBtn.classList.toggle("has-notes", hayNota);
+            triggerBtn.classList.toggle("open", estaAbierto);
+            triggerBtn.onclick = () => {
+              if (clavesAbiertas.has(clave)) clavesAbiertas.delete(clave);
+              else clavesAbiertas.add(clave);
+              sincronizarTarjetasArticulos(false);
+            };
+          }
 
-          if (existenteDrawer) existenteDrawer.replaceWith(nuevoDrawer);
-          else card.appendChild(nuevoDrawer);
+          const existenteDrawer = card.querySelector(".mbc-np-drawer");
+          if (estaAbierto) {
+            const firma = firmaEntrada(entrada);
+            const mismaClave =
+              existenteDrawer && existenteDrawer.getAttribute("data-np-clave") === clave;
+            const mismaFirma =
+              existenteDrawer && existenteDrawer.getAttribute("data-np-firma") === firma;
 
-          enlazarEventosDrawer(
-            nuevoDrawer,
-            clave,
-            (nuevaEntrada) => {
-              estadoCombinado[clave] = nuevaEntrada;
-              sincronizarTarjetasArticulos();
-            },
-            () => {
-              clavesAbiertas.delete(clave);
-              sincronizarTarjetasArticulos();
-            },
-            sincronizarTarjetasArticulos
-          );
-        } else if (existenteDrawer) {
-          existenteDrawer.remove();
+            if (!forzarRender && mismaClave && (estaEditandoActivo(existenteDrawer) || mismaFirma)) {
+              continue;
+            }
+
+            const histAbierto = Boolean(existenteDrawer?.querySelector("details.mbc-np-hist")?.open);
+            const temp = document.createElement("div");
+            temp.innerHTML = construirHtmlPanelDesplegado(clave, entrada, !hayNota, histAbierto);
+            const nuevoDrawer = temp.firstElementChild;
+
+            if (existenteDrawer) existenteDrawer.replaceWith(nuevoDrawer);
+            else card.appendChild(nuevoDrawer);
+
+            enlazarEventosDrawer(
+              nuevoDrawer,
+              clave,
+              (nuevaEntrada) => {
+                estadoCombinado[clave] = nuevaEntrada;
+                sincronizarTarjetasArticulos(true);
+              },
+              () => {
+                clavesAbiertas.delete(clave);
+                sincronizarTarjetasArticulos(false);
+              },
+              () => sincronizarTarjetasArticulos(true)
+            );
+          } else if (existenteDrawer) {
+            existenteDrawer.remove();
+          }
         }
+      } finally {
+        if (observer) observer.observe(docShell, { childList: true, subtree: true });
       }
     }
 
-    const observer = new MutationObserver((mutations) => {
-      if (mutacionSoloDentroDeDrawer(mutations)) return;
+    observer = new MutationObserver(() => {
       if (timerDebounce) clearTimeout(timerDebounce);
-      timerDebounce = setTimeout(sincronizarTarjetasArticulos, 180);
+      timerDebounce = setTimeout(() => sincronizarTarjetasArticulos(false), 180);
     });
 
     observer.observe(docShell, { childList: true, subtree: true });
-    sincronizarTarjetasArticulos();
+    sincronizarTarjetasArticulos(false);
   }
 
   function arrancar() {
