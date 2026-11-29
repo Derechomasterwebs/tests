@@ -1,0 +1,35 @@
+name: Archivar notas públicas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archivar-notas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Absorber bin de npoint.io y actualizar notas.js
+        run: python scripts/archivar_notas.py
+
+      - name: Guardar cambios en notas.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add notas.js
+          if git diff --cached --quiet; then
+            echo "Sin cambios en notas.js."
+          else
+            git commit -m "chore: archivar notas públicas en notas.js"
+            git push
+          fi
