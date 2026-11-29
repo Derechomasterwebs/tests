@@ -767,9 +767,9 @@
 
       await cargarDatos(false);
 
-      cards.forEach((card) => {
+      for (const card of cards) {
         const artId = card.id.replace(/^card-/, "");
-        if (!artId) return;
+        if (!artId) continue;
         const clave = `leyes.html?ley=${encodeURIComponent(leyId)}&art=${encodeURIComponent(artId)}`;
         const entrada = estadoCombinado?.[clave] || null;
         const hayNota = tieneContenidoUtil(entrada);
@@ -806,7 +806,7 @@
             existenteDrawer.getAttribute("data-np-clave") === clave &&
             estaEditandoActivo(existenteDrawer)
           ) {
-            return;
+            continue;
           }
 
           const temp = document.createElement("div");
@@ -832,7 +832,7 @@
         } else if (existenteDrawer) {
           existenteDrawer.remove();
         }
-      });
+      }
     }
 
     const observer = new MutationObserver(() => {
