@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 NPOINT_URL = "https://api.npoint.io/5ba2e564baff1104efab"
-SALIDA_JS = Path("notas.js")
+SALIDA_JS = Path("comunity/notas.js")
 TIMEOUT_SEG = 15
 
 
@@ -97,7 +97,6 @@ def fusionar_entradas(base: dict | None, entrante: dict | None) -> dict | None:
     if not candidatos:
         return None
 
-    # Deduplicar por clave (fecha, contenido) manteniendo la primera aparición
     vistos = set()
     unicos = []
     for item in candidatos:
@@ -106,7 +105,6 @@ def fusionar_entradas(base: dict | None, entrante: dict | None) -> dict | None:
             vistos.add(clave_dedup)
             unicos.append(item)
 
-    # Ordenar de más antigua a más reciente según fecha/hora
     unicos.sort(key=lambda x: (parsear_fecha(x["fecha"]), x["fecha"]))
 
     ultima = unicos[-1]
@@ -119,6 +117,15 @@ def fusionar_entradas(base: dict | None, entrante: dict | None) -> dict | None:
     }
 
 
+def guardar_notas_js(ruta_js: Path, datos: dict) -> None:
+    ruta_js.parent.mkdir(parents=True, exist_ok=True)
+    contenido_js = (
+        "// Archivo generado automáticamente por archivar_notas.py. No editar a mano.\n"
+        f"window.NOTAS_ARCHIVADAS = {json.dumps(datos, ensure_ascii=False, indent=2)};\n"
+    )
+    ruta_js.write_text(contenido_js, encoding="utf-8")
+
+
 def main() -> None:
     archivadas = cargar_notas_js_previas(SALIDA_JS)
     bin_actual = descargar_bin(NPOINT_URL)
@@ -126,10 +133,7 @@ def main() -> None:
     if not bin_actual:
         print("El bin está vacío; no hay novedades que archivar.")
         if not SALIDA_JS.exists():
-            SALIDA_JS.write_text(
-                "// Archivo generado automáticamente. No editar a mano.\nwindow.NOTAS_ARCHIVADAS = {};\n",
-                encoding="utf-8",
-            )
+            guardar_notas_js(SALIDA_JS, {})
         return
 
     todas_las_claves = sorted(set(archivadas.keys()) | set(bin_actual.keys()))
@@ -140,11 +144,7 @@ def main() -> None:
         if fusionada is not None:
             resultado[clave] = fusionada
 
-    contenido_js = (
-        "// Archivo generado automáticamente por archivar_notas.py. No editar a mano.\n"
-        f"window.NOTAS_ARCHIVADAS = {json.dumps(resultado, ensure_ascii=False, indent=2)};\n"
-    )
-    SALIDA_JS.write_text(contenido_js, encoding="utf-8")
+    guardar_notas_js(SALIDA_JS, resultado)
     vaciar_bin(NPOINT_URL)
     print(f"Archivadas {len(resultado)} rutas en {SALIDA_JS} y bin vaciado correctamente.")
 
