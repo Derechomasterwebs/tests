@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const NPOINT_URL = "https://api.npoint.io/5ba2e564baff1104efab";
+  const NPOINT_URL = "https://api.npoint.io/a9fc9280bf5d74201ed4";
   const CACHE_KEY = "mbc_notas_publicas_cache_v2";
   const MAX_HISTORIAL = 20;
   const FETCH_TIMEOUT_MS = 5000;
