@@ -4,7 +4,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-NPOINT_URL = "https://api.npoint.io/5ba2e564baff1104efab"
+NPOINT_URL = "https://api.npoint.io/a9fc9280bf5d74201ed4"
 SALIDA_JS = Path("comunity/notas.js")
 TIMEOUT_SEG = 15
 
