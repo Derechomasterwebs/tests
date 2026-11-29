@@ -1,1 +1,1 @@
-
+window.NOTAS_ARCHIVADAS = {};
