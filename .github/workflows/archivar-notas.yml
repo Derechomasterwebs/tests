@@ -6,6 +6,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: archivar-notas-publicas
+  cancel-in-progress: false
+
 jobs:
   archivar-notas:
     runs-on: ubuntu-latest
@@ -13,23 +17,27 @@ jobs:
     steps:
       - name: Clonar repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Absorber bin de npoint.io y actualizar notas.js
-        run: python scripts/archivar_notas.py
+      - name: Absorber bin de npoint.io sin vaciar todavía
+        run: python scripts/archivar_notas.py --no-vaciar
 
-      - name: Guardar cambios en notas.js
+      - name: Guardar cambios y vaciar bin si el push es correcto
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notas.js
+          git add comunity/notas.js
           if git diff --cached --quiet; then
-            echo "Sin cambios en notas.js."
+            echo "Sin cambios en comunity/notas.js."
           else
             git commit -m "chore: archivar notas públicas en notas.js"
+            git pull --rebase --autostash
             git push
+            python scripts/archivar_notas.py --solo-vaciar
           fi
