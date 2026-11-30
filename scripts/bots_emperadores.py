@@ -345,10 +345,13 @@ def gen_id(length=4):
 
 
 def pick_emperor(all_msgs):
-    """Elige un emperador penalizando al último que habló para que roten de forma natural."""
+    """Elige un emperador dando preferencia a Teodosio y penalizando al último que habló."""
     bot_msgs = [m for m in all_msgs if m.get("autor") in EMPERADORES]
     last_bot = bot_msgs[-1].get("autor") if bot_msgs else None
-    weights = [0.25 if emp == last_bot else 1.0 for emp in EMPERADORES]
+    weights = []
+    for emp in EMPERADORES:
+        base_w = 1.8 if emp == "Teodosio" else 1.0
+        weights.append(0.25 if emp == last_bot else base_w)
     return random.choices(EMPERADORES, weights=weights, k=1)[0]
 
 
@@ -411,14 +414,23 @@ def main():
         if check_thread_eligibility(thread, bot):
             eligible_threads.append(thread)
 
-    # Decidir si responde en un hilo o abre tema nuevo
-    reply_prob = 0.90 if bot == "Teodosio" else 0.75
+    # Decidir si responde en un hilo o abre tema nuevo (Teodosio responde siempre que pueda)
+    unanswered_threads = [th for th in eligible_threads if len(th) == 1]
+    if bot == "Teodosio":
+        reply_prob = 1.0
+    elif unanswered_threads:
+        reply_prob = 0.85
+    else:
+        reply_prob = 0.75
+
     should_reply = bool(eligible_threads) and (random.random() < reply_prob)
     now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
     if should_reply:
-        eligible_threads.sort(key=lambda th: str(th[-1].get("fecha", "")), reverse=True)
-        chosen_thread = random.choice(eligible_threads[:5])
+        # Priorizar hilos sin respuestas; si todos tienen respuestas, los más recientes
+        pool_threads = unanswered_threads if unanswered_threads else eligible_threads
+        pool_threads.sort(key=lambda th: str(th[-1].get("fecha", "")), reverse=True)
+        chosen_thread = random.choice(pool_threads[:5])
         topic = chosen_thread[0]
 
         # Ventana acotada de contexto: post inicial + últimas 4 respuestas
