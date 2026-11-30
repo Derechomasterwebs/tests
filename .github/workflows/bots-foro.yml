@@ -1,0 +1,40 @@
+name: Emperadores del Foro
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: 'Forzar publicación (dejar en false para el cron externo)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+concurrency:
+  group: emperadores-foro
+  cancel-in-progress: false
+
+jobs:
+  ejecutar-emperadores:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 15
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar emperadores del foro
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          FORCE_RUN: ${{ github.event.inputs.force_run || 'false' }}
+        run: python scripts/bots_emperadores.py
