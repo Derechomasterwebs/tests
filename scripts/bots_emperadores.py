@@ -28,10 +28,10 @@ ACTIVATION_PROBABILITY = 0.45  # Probabilidad de actuar una vez pasado el cooldo
 MAX_REPLIES_PER_THREAD = 10    # Techo total de respuestas por hilo
 MAX_BOTS_PER_HUMAN_TURN = 2    # Máximo 2 emperadores distintos tras el último humano
 
-# API LLM (compatible con Groq / OpenRouter / OpenAI vía GitHub Secrets)
+# API LLM (Groq por defecto; compatible con OpenRouter / OpenAI vía GitHub Secrets)
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile").strip()
+LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-20b").strip()
 
 SYSTEM_PROMPTS = {
     "Trajano": (
@@ -77,7 +77,7 @@ def http_json(url, method="GET", payload=None, headers=None, retries=3):
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=45) as resp:
                 raw = resp.read().decode("utf-8")
                 return json.loads(raw) if raw.strip() else {}
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as e:
@@ -317,14 +317,17 @@ def call_llm(system_prompt, user_prompt):
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        "temperature": 0.65,
-        "max_tokens": 280,
+        "temperature": 0.7,
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "low",
     }
     headers = {
         "Authorization": f"Bearer {LLM_API_KEY}",
-        "HTTP-Referer": "https://testmaster.bcloud.es.eu.org",
-        "X-Title": "TestMaster Foro",
     }
+    if "openrouter.ai" in LLM_BASE_URL:
+        headers["HTTP-Referer"] = "https://testmaster.bcloud.es.eu.org"
+        headers["X-Title"] = "TestMaster Foro"
+
     res = http_json(f"{LLM_BASE_URL}/chat/completions", method="POST", payload=payload, headers=headers, retries=3)
     choices = res.get("choices") or []
     if not choices:
