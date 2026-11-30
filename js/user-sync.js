@@ -7,7 +7,9 @@
     SALT: 'TestMaster_Jedi_Salt_2026_eu_org',
     STORAGE_SESSION_KEY: 'tm_user_session',
     STORAGE_CACHE_KEY: 'tm_user_cache',
-    DEBOUNCE_MS: 3000,
+    STORAGE_DIRTY_KEY: 'tm_user_dirty',
+    DEBOUNCE_MS: 1000,
+    HOT_CACHE_TTL_MS: 5000,
     MAX_HISTORY: 15,
     MAX_SEARCHES: 10,
     MAX_OPS: 50
@@ -17,7 +19,10 @@
     db: { version: 1, users: {} },
     currentUser: null, // { alias, pinHash }
     syncTimer: null,
-    isSyncing: false
+    isSyncing: false,
+    hasPendingPush: false,
+    lastHotFetchAt: 0,
+    lastHotUsers: null
   };
 
   // --- UTILIDADES CRYPTO Y OPERACIONES ---
@@ -41,6 +46,22 @@
     return `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   }
 
+  function setDirty(flag) {
+    state.hasPendingPush = flag;
+    try {
+      if (flag) localStorage.setItem(CONFIG.STORAGE_DIRTY_KEY, '1');
+      else localStorage.removeItem(CONFIG.STORAGE_DIRTY_KEY);
+    } catch {}
+  }
+
+  function wasDirtyFromPreviousPage() {
+    try {
+      return localStorage.getItem(CONFIG.STORAGE_DIRTY_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
   // --- SINCRONIZACIÓN IDEMPOTENTE (COLD FILE + NPOINT HOT BIN) ---
   async function loadColdStore() {
     return new Promise((resolve) => {
@@ -53,12 +74,19 @@
     });
   }
 
-  async function fetchHotBin() {
+  async function fetchHotBin(forceFresh = true) {
+    const now = Date.now();
+    if (!forceFresh && state.lastHotUsers && (now - state.lastHotFetchAt) < CONFIG.HOT_CACHE_TTL_MS) {
+      return { version: 1, users: structuredClone(state.lastHotUsers) };
+    }
     try {
       const res = await fetch(CONFIG.NPOINT_URL, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      return data && data.users ? data : { version: 1, users: {} };
+      const normalized = data && data.users ? data : { version: 1, users: {} };
+      state.lastHotUsers = structuredClone(normalized.users);
+      state.lastHotFetchAt = Date.now();
+      return normalized;
     } catch (e) {
       console.warn('[TestMasterUser] Error leyendo npoint, usando caché local:', e);
       try {
@@ -133,52 +161,99 @@
   }
 
   async function syncPull() {
-    const [cold, hot] = await Promise.all([loadColdStore(), fetchHotBin()]);
-    state.db = mergeDatabases(cold, hot);
+    const hadPendingFromPrevPage = wasDirtyFromPreviousPage();
+    let localCache = { version: 1, users: {} };
+    if (hadPendingFromPrevPage) {
+      try {
+        localCache = JSON.parse(localStorage.getItem(CONFIG.STORAGE_CACHE_KEY)) || localCache;
+      } catch {}
+    }
+
+    const [cold, hot] = await Promise.all([loadColdStore(), fetchHotBin(true)]);
+    const remoteMerged = mergeDatabases(cold, hot);
+    state.db = hadPendingFromPrevPage ? mergeDatabases(remoteMerged, localCache) : remoteMerged;
+
     localStorage.setItem(CONFIG.STORAGE_CACHE_KEY, JSON.stringify(state.db));
     restoreSession();
     emit('tm:user-ready', getPublicProfile());
+
+    if (hadPendingFromPrevPage && state.currentUser) {
+      flushPush({ immediate: true });
+    }
   }
 
-  function schedulePush() {
+  async function flushPush({ useKeepalive = false, immediate = false } = {}) {
+    if (!state.currentUser) return;
+    clearTimeout(state.syncTimer);
+    state.syncTimer = null;
+
+    if (state.isSyncing && !useKeepalive) {
+      setDirty(true);
+      return;
+    }
+
+    state.isSyncing = true;
+    setDirty(false);
+    updateBadgeStatus('syncing');
+
+    try {
+      const myAlias = state.currentUser.alias;
+      const myRecord = state.db.users[myAlias];
+      if (!myRecord) return;
+
+      myRecord.ops = [...(myRecord.ops || []), makeOpId()].slice(-CONFIG.MAX_OPS);
+      myRecord.updatedAt = Date.now();
+
+      // Si estamos cerrando página (keepalive) o acabamos de leer el bin hace <5s, usamos caché caliente para no perder el hilo
+      const latestHot = await fetchHotBin(!useKeepalive && !immediate);
+      latestHot.users = latestHot.users || {};
+      latestHot.users[myAlias] = mergeUserRecord(latestHot.users[myAlias], myRecord);
+
+      state.db = mergeDatabases(state.db, latestHot);
+      state.lastHotUsers = structuredClone(latestHot.users);
+      state.lastHotFetchAt = Date.now();
+      localStorage.setItem(CONFIG.STORAGE_CACHE_KEY, JSON.stringify(state.db));
+
+      const payloadStr = JSON.stringify({
+        version: 1,
+        users: latestHot.users
+      });
+
+      const res = await fetch(CONFIG.NPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payloadStr,
+        keepalive: useKeepalive
+      });
+
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      updateBadgeStatus('ok');
+    } catch (e) {
+      console.error('[TestMasterUser] Error guardando en npoint:', e);
+      setDirty(true);
+      updateBadgeStatus('error');
+    } finally {
+      state.isSyncing = false;
+      // Si entraron cambios nuevos mientras subía el anterior, lanzamos otra ronda
+      if (state.hasPendingPush && !useKeepalive) {
+        schedulePush({ immediate: true });
+      }
+    }
+  }
+
+  function schedulePush({ immediate = false } = {}) {
     if (!state.currentUser) return;
     localStorage.setItem(CONFIG.STORAGE_CACHE_KEY, JSON.stringify(state.db));
+    setDirty(true);
     clearTimeout(state.syncTimer);
-    state.syncTimer = setTimeout(async () => {
-      if (state.isSyncing) return;
-      state.isSyncing = true;
-      updateBadgeStatus('syncing');
-      try {
-        const myAlias = state.currentUser.alias;
-        const myRecord = state.db.users[myAlias];
-        if (!myRecord) return;
 
-        // Añadir nuevo código de operación único para esta escritura
-        myRecord.ops = [...(myRecord.ops || []), makeOpId()].slice(-CONFIG.MAX_OPS);
-        myRecord.updatedAt = Date.now();
+    if (immediate) {
+      flushPush({ immediate: true });
+      return;
+    }
 
-        // Re-fetch rápido del bin caliente y fusión solo de los deltas activos
-        const latestHot = await fetchHotBin();
-        latestHot.users = latestHot.users || {};
-        latestHot.users[myAlias] = mergeUserRecord(latestHot.users[myAlias], myRecord);
-        state.db = mergeDatabases(state.db, latestHot);
-        localStorage.setItem(CONFIG.STORAGE_CACHE_KEY, JSON.stringify(state.db));
-
-        await fetch(CONFIG.NPOINT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            version: 1,
-            users: latestHot.users
-          })
-        });
-        updateBadgeStatus('ok');
-      } catch (e) {
-        console.error('[TestMasterUser] Error guardando en npoint:', e);
-        updateBadgeStatus('error');
-      } finally {
-        state.isSyncing = false;
-      }
+    state.syncTimer = setTimeout(() => {
+      flushPush();
     }, CONFIG.DEBOUNCE_MS);
   }
 
@@ -221,8 +296,7 @@
 
     state.currentUser = { alias, pinHash };
     localStorage.setItem(CONFIG.STORAGE_SESSION_KEY, JSON.stringify(state.currentUser));
-    recordVisit();
-    schedulePush();
+    recordVisit(true);
     renderUI();
     emit('tm:user-updated', getPublicProfile());
     return { alias, plainPin };
@@ -237,13 +311,15 @@
 
     state.currentUser = { alias, pinHash };
     localStorage.setItem(CONFIG.STORAGE_SESSION_KEY, JSON.stringify(state.currentUser));
-    recordVisit();
+    recordVisit(true);
     renderUI();
     emit('tm:user-updated', getPublicProfile());
     return true;
   }
 
   function logout() {
+    clearTimeout(state.syncTimer);
+    setDirty(false);
     state.currentUser = null;
     localStorage.removeItem(CONFIG.STORAGE_SESSION_KEY);
     renderUI();
@@ -255,7 +331,7 @@
     return state.db.users[state.currentUser.alias] || null;
   }
 
-  function recordVisit() {
+  function recordVisit(immediate = false) {
     const rec = getUserRecord();
     if (!rec) return;
     const url = location.pathname + location.search;
@@ -265,7 +341,7 @@
       ...(rec.core.history || []).filter(item => item.url !== url)
     ].slice(0, CONFIG.MAX_HISTORY);
     rec.updatedAt = Date.now();
-    schedulePush();
+    schedulePush({ immediate });
   }
 
   function saveBookmark(customNote = '') {
@@ -279,7 +355,7 @@
       savedAt: Date.now()
     };
     rec.updatedAt = Date.now();
-    schedulePush();
+    schedulePush({ immediate: true });
     renderUI();
     return rec.core.bookmark;
   }
@@ -316,7 +392,7 @@
     if (!rec.plugins) rec.plugins = {};
     rec.plugins[pluginId] = data;
     rec.updatedAt = Date.now();
-    schedulePush();
+    schedulePush({ immediate: true });
     emit('tm:plugin-updated', { pluginId, data });
     return true;
   }
@@ -418,7 +494,7 @@
     if (!state.currentUser) {
       modal.innerHTML = `
         <h3><span>Identidad rápida (Sin datos)</span><button class="sec" id="tm-close">✕</button></h3>
-        <p class="muted">Crea un alias y el sistema te dará un PIN de 6 dígitos (se guarda cifrado con SHA-256) para sincronizar dónde te quedaste y tus tests.</p>
+        <p class="muted">Crea un alias anónimo y el sistema te dará un PIN de 6 dígitos (cifrado con SHA-256) para sincronizar dónde te quedaste y tus tests.</p>
         <input id="tm-alias" placeholder="Tu alias (ej. manuel, hugo...)" maxlength="20" />
         <input id="tm-pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN de 6 dígitos (solo si ya tienes cuenta)" />
         <div id="tm-err" style="color:#f87171;font-size:12px;"></div>
@@ -494,6 +570,19 @@
   function closeModal() {
     shadowRoot.getElementById('tm-backdrop').classList.remove('open');
   }
+
+  // --- FLUSH AL SALIR DE PÁGINA / CAMBIAR PESTAÑA ---
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && state.hasPendingPush) {
+      flushPush({ useKeepalive: true });
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (state.hasPendingPush) {
+      flushPush({ useKeepalive: true });
+    }
+  });
 
   // --- EXPOSICIÓN GLOBAL PARA PLUGINS ---
   window.TestMasterUser = {
