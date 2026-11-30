@@ -6,58 +6,48 @@
   const NPOINT_URL = "https://api.npoint.io/f975a659b3c80828a75d";
   const STATIC_DATA_SRC = "comunity/foro.js";
 
-  // 1. Detección real de usuario (compatible con user-sync.js, localStorage y la píldora @usuario)
+  // 1. Detección real de usuario (compatible con user-sync.js, Storage y la píldora inferior izquierda)
   function getCurrentUser() {
-    if (window.UserSync) {
-      if (typeof window.UserSync.getUser === "function") {
-        const u = window.UserSync.getUser();
-        if (u) return typeof u === "object" ? (u.username || u.user || u.name || u.id) : String(u);
-      }
-      if (window.UserSync.currentUser) {
-        const u = window.UserSync.currentUser;
-        return typeof u === "object" ? (u.username || u.user || u.name) : String(u);
-      }
-    }
-
-    // Buscar en localStorage cualquier clave usada por user-sync.js
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!key) continue;
-      if (/user|sync|auth|perfil|cuenta|session/i.test(key)) {
-        const val = localStorage.getItem(key);
+    // 1. Buscar en cualquier clave de localStorage o sessionStorage
+    for (const store of [localStorage, sessionStorage]) {
+      for (let i = 0; i < store.length; i++) {
+        const key = store.key(i);
+        if (!key) continue;
+        const val = store.getItem(key);
         if (!val) continue;
         try {
           const parsed = JSON.parse(val);
-          if (typeof parsed === "string" && parsed.trim() && parsed.length < 40) {
-            return parsed.replace(/^@/, "").trim();
-          }
           if (parsed && typeof parsed === "object") {
-            const candidate = parsed.username || parsed.user || parsed.usuario || parsed.nombre || parsed.name;
-            if (candidate && typeof candidate === "string") {
-              return candidate.replace(/^@/, "").trim();
+            const u =
+              parsed.username ||
+              parsed.user ||
+              parsed.usuario ||
+              parsed.nombre ||
+              parsed.name ||
+              parsed.alias;
+            if (u && typeof u === "string" && u.length < 40) {
+              return u.replace(/^@/, "").trim();
             }
           }
         } catch {
-          if (val.trim().length > 1 && val.trim().length < 40 && !val.includes("{")) {
+          if (/user|sync|auth|perfil|login|cuenta/i.test(key) && val.length > 1 && val.length < 40) {
             return val.replace(/^@/, "").trim();
           }
         }
       }
     }
 
-    // Respaldo: leer "@usuario" SOLO fuera del contenedor del foro/portada para evitar falsos positivos
+    // 2. Leer directamente la píldora fija inferior izquierda (@usuario)
     if (document.body) {
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        const parent = node.parentElement;
-        if (parent && parent.closest("#cp-main-view, #cp-home-topics, #cp-right-pill, .container")) {
-          continue;
-        }
-        const match = node.nodeValue && node.nodeValue.match(/^\s*@([a-zA-Z0-9_.-]+)\s*$/);
-        if (match && match[1]) {
-          return match[1];
-        }
+      const fixedEls = Array.from(document.querySelectorAll("div, button, span, a")).filter((el) => {
+        if (el.closest("#cp-right-pill, #cp-main-view, #cp-home-topics")) return false;
+        const st = window.getComputedStyle(el);
+        return st.position === "fixed" && parseInt(st.left, 10) <= 50 && parseInt(st.bottom, 10) <= 50;
+      });
+
+      for (const el of fixedEls) {
+        const m = (el.textContent || "").match(/@([a-zA-Z0-9_.-]+)/);
+        if (m && m[1]) return m[1];
       }
     }
 
@@ -83,8 +73,11 @@
   function formatTime(iso) {
     if (!iso) return "";
     const d = new Date(iso);
-    return d.toLocaleDateString("es-ES", { day: "2-digit", month: "short" }) + " " +
-           d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+    return (
+      d.toLocaleDateString("es-ES", { day: "2-digit", month: "short" }) +
+      " " +
+      d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })
+    );
   }
 
   function genId(len = 6) {
@@ -361,7 +354,6 @@
       return;
     }
 
-    // Respaldo si cambiara la estructura de index.html
     const footer = Array.from(document.body.children).find(isFooter);
     Array.from(document.body.children).forEach((child) => {
       if (
@@ -394,7 +386,6 @@
     );
     const modBlock = headings[0]?.closest("section, div[class]");
 
-    // Esperar un instante si index_cambios.js (defer) aún está pintando "Últimas modificaciones"
     if (!modBlock && attempt < 5) {
       setTimeout(() => renderHomeLatestTopics(allForo, attempt + 1), 250);
       return;
@@ -406,18 +397,21 @@
       block.className = modBlock.className;
       block.style.marginTop = "16px";
     } else {
-      block.style.cssText = "background:var(--surface,#fff);padding:18px 20px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-top:20px;";
+      block.style.cssText =
+        "background:var(--surface,#fff);padding:18px 20px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-top:20px;";
     }
 
-    const rowsHTML = topics.map((t) => {
-      const repliesCount = allForo.filter((m) => m.parent_id === t.id).length;
-      return `
+    const rowsHTML = topics
+      .map((t) => {
+        const repliesCount = allForo.filter((m) => m.parent_id === t.id).length;
+        return `
         <a href="?foro=${encodeURIComponent(t.id)}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;text-decoration:none;color:inherit;border-bottom:1px solid rgba(148,163,184,0.15);">
           <span>💬 <strong>${escapeHTML(t.titulo)}</strong> <small style="opacity:.65;">(@${escapeHTML(t.autor)} · ${repliesCount} resp.)</small></span>
           <span style="font-size:.8rem;opacity:.65;">${formatTime(t.fecha)}</span>
         </a>
       `;
-    }).join("");
+      })
+      .join("");
 
     block.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -492,13 +486,17 @@
             <a href="./" class="cp-btn cp-btn-sec">← Volver</a>
           </div>
           <div style="padding:24px;">
-            ${!user ? `<p style="opacity:.8;">Debes iniciar sesión en el portal para crear enlaces abreviados.</p>` : `
+            ${
+              !user
+                ? `<p style="opacity:.8;">Debes iniciar sesión en el portal para crear enlaces abreviados.</p>`
+                : `
               <form id="cp-short-form" style="display:flex;gap:10px;flex-wrap:wrap;">
                 <input type="url" id="cp-short-url" class="cp-input" placeholder="https://ejemplo.com/documento-largo..." required>
                 <button type="submit" class="cp-btn">Acortar enlace</button>
               </form>
               <div id="cp-short-result" style="margin-top:16px;"></div>
-            `}
+            `
+            }
           </div>
         </div>`;
       mountViewContainer(container);
@@ -554,15 +552,18 @@
       const messages = [topic, ...data.allForo.filter((m) => m.parent_id === foroId)];
       const user = getCurrentUser();
 
-      const renderMessages = (list) => list.map((m) => {
-        const isMine = user && m.autor.toLowerCase() === user.toLowerCase();
-        return `
+      const renderMessages = (list) =>
+        list
+          .map((m) => {
+            const isMine = user && m.autor.toLowerCase() === user.toLowerCase();
+            return `
           <div class="cp-msg ${isMine ? "mine" : ""}">
             <div class="cp-msg-author">@${escapeHTML(m.autor)}</div>
             <div>${linkify(m.contenido)}</div>
             <div class="cp-msg-time">${formatTime(m.fecha)}</div>
           </div>`;
-      }).join("");
+          })
+          .join("");
 
       container.innerHTML = `
         <div class="cp-card">
@@ -577,14 +578,18 @@
             </div>
           </div>
           <div class="cp-chat-box" id="cp-chat-box">${renderMessages(messages)}</div>
-          ${user ? `
+          ${
+            user
+              ? `
             <form class="cp-chat-input" id="cp-reply-form">
               <input type="text" id="cp-reply-text" class="cp-input" placeholder="Escribe un mensaje en el hilo..." required autocomplete="off">
               <button type="submit" class="cp-btn">Enviar</button>
             </form>
-          ` : `
+          `
+              : `
             <div class="cp-readonly-banner">🔒 Modo lectura: inicia sesión desde el botón inferior izquierdo para participar en el chat.</div>
-          `}
+          `
+          }
         </div>`;
 
       mountViewContainer(container);
@@ -634,9 +639,10 @@
     const topics = data.allForo.filter((m) => !m.parent_id).reverse();
 
     const topicsHTML = topics.length
-      ? topics.map((t) => {
-          const count = data.allForo.filter((m) => m.parent_id === t.id).length;
-          return `
+      ? topics
+          .map((t) => {
+            const count = data.allForo.filter((m) => m.parent_id === t.id).length;
+            return `
             <a class="cp-topic-row" href="?foro=${encodeURIComponent(t.id)}">
               <div>
                 <div class="cp-topic-title">${escapeHTML(t.titulo)}</div>
@@ -644,7 +650,8 @@
               </div>
               <span style="font-size:.85rem;opacity:.8;white-space:nowrap;">💬 ${count}</span>
             </a>`;
-        }).join("")
+          })
+          .join("")
       : `<div style="padding:32px;text-align:center;opacity:.7;">Aún no hay temas abiertos. ¡Sé el primero en abrir uno!</div>`;
 
     container.innerHTML = `
@@ -656,15 +663,19 @@
             <a href="./" class="cp-btn cp-btn-sec">← Portal</a>
           </div>
         </div>
-        ${user ? `
+        ${
+          user
+            ? `
           <form id="cp-new-topic-form" style="display:none;padding:20px;border-bottom:1px solid var(--border,#dee2e6);background:rgba(13,110,253,0.03);">
             <input type="text" id="cp-topic-title" class="cp-input" style="width:100%;margin-bottom:10px;box-sizing:border-box;" placeholder="Título del tema..." required>
             <textarea id="cp-topic-body" class="cp-input" style="width:100%;min-height:80px;margin-bottom:10px;box-sizing:border-box;" placeholder="Escribe el primer mensaje (puedes pegar enlaces)..." required></textarea>
             <button type="submit" class="cp-btn">Publicar tema</button>
           </form>
-        ` : `
+        `
+            : `
           <div class="cp-readonly-banner">👀 Estás navegando como invitado. Inicia sesión abajo a la izquierda para crear temas o responder.</div>
-        `}
+        `
+        }
         <div>${topicsHTML}</div>
       </div>`;
 
