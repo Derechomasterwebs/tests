@@ -15,6 +15,10 @@
     return (h >>> 0).toString(16).padStart(8, '0');
   }
 
+  function normalizeText(str) {
+    return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
   function getDefaultStats() {
     return {
       totalExams: 0,
@@ -22,7 +26,7 @@
       totalOk: 0,
       totalFail: 0,
       lastScore: null,
-      // Diccionario compacto: { [qHash]: { a: aHash, t: tema, c: vecesFallada, ts: timestamp } }
+      // { [qHash]: { a: aHash, asig: asignatura, t: tema, c: vecesFallada, ts: timestamp } }
       failed: {}
     };
   }
@@ -35,7 +39,6 @@
 
   function saveStats(stats) {
     if (!window.TestMasterUser || !window.TestMasterUser.getProfile()) return;
-    // Recortar si supera el máximo manteniendo los más recientes
     const entries = Object.entries(stats.failed || {});
     if (entries.length > MAX_FAILED_HASHES) {
       entries.sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
@@ -45,7 +48,78 @@
     refreshStatsButton();
   }
 
-  // --- CAPTURA AUTOMÁTICA DESDE EL DOM DE REVISIÓN ---
+  // --- ÍNDICE BAJO DEMANDA DE LOS ARCHIVOS ORIGINALES DE CONFIG_TESTS ---
+  let originalBankPromise = null;
+  let originalBankIndex = null; // Map<qHash, { q, asig, tema, norm }>
+
+  async function loadOriginalQuestionsIndex() {
+    if (originalBankIndex) return originalBankIndex;
+    if (originalBankPromise) return originalBankPromise;
+
+    originalBankPromise = (async () => {
+      const config = window.CONFIG_TESTS;
+      const index = new Map();
+      if (!config || typeof config !== 'object') return index;
+
+      const origRegistrar = window.registrarPreguntas;
+      let currentBatch = [];
+
+      window.registrarPreguntas = function(preguntas) {
+        if (Array.isArray(preguntas)) {
+          currentBatch.push(...preguntas);
+        }
+        if (typeof origRegistrar === 'function') {
+          origRegistrar(preguntas);
+        }
+      };
+
+      try {
+        for (const [asig, files] of Object.entries(config)) {
+          if (!Array.isArray(files)) continue;
+          for (const ruta of files) {
+            currentBatch = [];
+            await new Promise((res) => {
+              const s = document.createElement('script');
+              s.src = ruta.replace(/^\//, '');
+              s.onload = () => { s.remove(); res(); };
+              s.onerror = () => { s.remove(); res(); };
+              document.body.appendChild(s);
+            });
+
+            for (const rawQ of currentBatch) {
+              if (!rawQ || typeof rawQ.pregunta !== 'string' || !Array.isArray(rawQ.opciones)) continue;
+              const tema = (typeof rawQ.tema === 'string' && rawQ.tema.trim())
+                ? rawQ.tema.trim()
+                : (typeof rawQ.Tema === 'string' && rawQ.Tema.trim())
+                  ? rawQ.Tema.trim()
+                  : 'General';
+
+              const qObj = { ...rawQ, tema };
+              const h = shortHash(rawQ.pregunta);
+
+              if (!index.has(h)) {
+                index.set(h, {
+                  q: qObj,
+                  asig,
+                  tema,
+                  norm: normalizeText(rawQ.pregunta)
+                });
+              }
+            }
+          }
+        }
+      } finally {
+        window.registrarPreguntas = origRegistrar;
+      }
+
+      originalBankIndex = index;
+      return index;
+    })();
+
+    return originalBankPromise;
+  }
+
+  // --- CAPTURA AUTOMÁTICA DESDE EL DOM SIN DISPARAR CARGA PESADA ---
   function recordResultsFromReviewContainer(containerId, isTrivial = false) {
     if (!window.TestMasterUser?.getProfile()) return;
     const container = document.getElementById(containerId);
@@ -58,6 +132,12 @@
     let ok = 0;
     let fail = 0;
 
+    // Detectar asignatura activa si viene en la cabecera del test (#label-category)
+    const labelCat = document.getElementById('label-category')?.textContent || '';
+    const activeAsigFromHeader = !isTrivial
+      ? (Object.keys(window.CONFIG_TESTS || {}).find(cat => labelCat.startsWith(cat)) || null)
+      : null;
+
     items.forEach(item => {
       const isOk = item.classList.contains('ok');
       const isBlank = item.classList.contains('blank');
@@ -66,22 +146,35 @@
       const pTags = item.querySelectorAll('p');
       if (pTags.length < 2) return;
 
-      // Extraer enunciado quitando el número inicial ("1. ") y el [Tema]
       const strongQ = pTags[0].querySelector('strong');
       const spanTema = pTags[0].querySelector('span');
       const rawPregunta = (strongQ ? strongQ.textContent : pTags[0].textContent).replace(/^\d+\.\s*/, '');
-      const tema = spanTema ? spanTema.textContent.replace(/^\[|\]$/g, '').trim() : 'General';
+      const domTema = spanTema ? spanTema.textContent.replace(/^\[|\]$/g, '').trim() : 'General';
 
-      // Extraer respuesta marcada por el usuario
       const strongAns = pTags[1].querySelector('strong');
       const rawRespuesta = strongAns ? strongAns.textContent : '';
 
-      const qHash = shortHash(rawPregunta);
+      let qHash = shortHash(rawPregunta);
+      let bankEntry = originalBankIndex ? originalBankIndex.get(qHash) : null;
+
+      // Si el índice ya estaba cargado en memoria, aprovechamos también su coincidencia exacta
+      if (!bankEntry && originalBankIndex && originalBankIndex.size > 0) {
+        const normDom = normalizeText(rawPregunta);
+        for (const [h, entry] of originalBankIndex.entries()) {
+          if (entry.norm === normDom) {
+            qHash = h;
+            bankEntry = entry;
+            break;
+          }
+        }
+      }
+
       const aHash = shortHash(rawRespuesta);
+      const resolvedAsig = bankEntry?.asig || activeAsigFromHeader || 'Sin clasificar';
+      const resolvedTema = bankEntry?.tema || domTema || 'General';
 
       if (isOk) {
         ok++;
-        // Si antes la tenía fallada y ahora la acierta, la borramos de fallos pendientes
         if (stats.failed[qHash]) {
           delete stats.failed[qHash];
         }
@@ -90,7 +183,8 @@
         const prev = stats.failed[qHash];
         stats.failed[qHash] = {
           a: aHash,
-          t: tema.slice(0, 40),
+          asig: resolvedAsig.slice(0, 45),
+          t: resolvedTema.slice(0, 45),
           c: (prev?.c || 0) + 1,
           ts: Date.now()
         };
@@ -138,6 +232,7 @@
   // --- INTERFAZ DISCRETA PARA VER STATS Y REPASAR FALLOS ---
   let statsBtn = null;
   let statsPanel = null;
+  let isRenderingPanel = false;
 
   function injectStatsUI() {
     const footerBox = document.querySelector('.trivial-footer-box');
@@ -178,110 +273,177 @@
     statsBtn.classList.remove('hide');
   }
 
-  function renderStatsPanel() {
-    if (!statsPanel) return;
-    const stats = getStats();
-    const failedEntries = Object.entries(stats.failed || {});
-    const accuracy = stats.totalAnswered > 0
-      ? ((stats.totalOk / stats.totalAnswered) * 100).toFixed(1)
-      : '0.0';
+  async function renderStatsPanel() {
+    if (!statsPanel || isRenderingPanel) return;
+    isRenderingPanel = true;
 
-    // Agrupar fallos por tema
-    const byTopic = {};
-    failedEntries.forEach(([, info]) => {
-      const t = info.t || 'General';
-      byTopic[t] = (byTopic[t] || 0) + 1;
-    });
+    try {
+      const stats = getStats();
+      const failedEntries = Object.entries(stats.failed || {});
+      const accuracy = stats.totalAnswered > 0
+        ? ((stats.totalOk / stats.totalAnswered) * 100).toFixed(1)
+        : '0.0';
 
-    const topicsHtml = Object.entries(byTopic)
-      .sort((a, b) => b[1] - a[1])
-      .map(([t, cnt]) => `<li><strong>${t}</strong>: ${cnt} fallo(s) pendiente(s)</li>`)
-      .join('');
+      if (failedEntries.length === 0) {
+        statsPanel.innerHTML = `
+          <div style="font-size: 0.9rem; line-height: 1.6;">
+            <strong>Resumen sincronizado:</strong> ${stats.totalExams} test(s) · 
+            ✅ ${stats.totalOk} aciertos · ❌ ${stats.totalFail} fallos (${accuracy}% precisión)
+            ${stats.lastScore ? `· Última nota: <strong>${stats.lastScore}</strong>` : ''}
+          </div>
+          <p style="font-size: 0.85rem; color: var(--neutral); margin: 8px 0 0;">No tienes fallos pendientes registrados.</p>
+        `;
+        return;
+      }
 
-    statsPanel.innerHTML = `
-      <div style="font-size: 0.9rem; line-height: 1.6;">
-        <strong>Resumen sincronizado:</strong> ${stats.totalExams} test(s) · 
-        ✅ ${stats.totalOk} aciertos · ❌ ${stats.totalFail} fallos (${accuracy}% precisión)
-        ${stats.lastScore ? `· Última nota: <strong>${stats.lastScore}</strong>` : ''}
-      </div>
-      ${failedEntries.length > 0 ? `
-        <div style="margin-top: 8px; font-size: 0.86rem;">
-          <strong>Temas con fallos por limpiar:</strong>
-          <ul style="margin: 4px 0 10px; padding-left: 18px;">${topicsHtml}</ul>
-          <button type="button" id="btn-launch-failed-exam" class="btn" style="background: var(--danger); padding: 8px 14px; font-size: 0.85rem;">
-            🎯 Repasar mis ${failedEntries.length} preguntas falladas
-          </button>
+      // Mostrar aviso de carga solo si todavía no tenemos indexados los archivos originales
+      if (!originalBankIndex) {
+        statsPanel.innerHTML = `
+          <div style="font-size: 0.9rem; line-height: 1.6;">
+            <strong>Resumen sincronizado:</strong> ${stats.totalExams} test(s) · 
+            ✅ ${stats.totalOk} aciertos · ❌ ${stats.totalFail} fallos (${accuracy}% precisión)
+            ${stats.lastScore ? `· Última nota: <strong>${stats.lastScore}</strong>` : ''}
+          </div>
+          <p style="font-size: 0.88rem; color: var(--accent); font-weight: 600; margin: 10px 0 2px;">
+            ⏳ Cargando tus errores...
+          </p>
+        `;
+      }
+
+      const bankIndex = await loadOriginalQuestionsIndex();
+
+      // Desglose jerárquico: Asignatura -> Tema -> Hashes[]
+      const byAsig = {};
+      let needsBackfill = false;
+
+      failedEntries.forEach(([hash, info]) => {
+        const bankEntry = bankIndex.get(hash);
+        const asig = bankEntry?.asig || info.asig || 'Sin clasificar';
+        const tema = bankEntry?.tema || info.t || 'General';
+
+        if (bankEntry && (info.asig !== bankEntry.asig || info.t !== bankEntry.tema)) {
+          info.asig = bankEntry.asig;
+          info.t = bankEntry.tema;
+          needsBackfill = true;
+        }
+
+        if (!byAsig[asig]) {
+          byAsig[asig] = { total: 0, hashes: [], topics: {} };
+        }
+        byAsig[asig].total += 1;
+        byAsig[asig].hashes.push(hash);
+        byAsig[asig].topics[tema] = (byAsig[asig].topics[tema] || 0) + 1;
+      });
+
+      if (needsBackfill) {
+        saveStats(stats);
+      }
+
+      const breakdownHtml = Object.entries(byAsig)
+        .sort((a, b) => b[1].total - a[1].total)
+        .map(([asig, data]) => {
+          const topicsList = Object.entries(data.topics)
+            .sort((a, b) => b[1] - a[1])
+            .map(([t, cnt]) => `<li>${t}: <strong>${cnt}</strong></li>`)
+            .join('');
+
+          return `
+            <div style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span>📘 <strong>${asig}</strong> (${data.total} fallo${data.total === 1 ? '' : 's'})</span>
+                <button type="button" class="btn btn-review-asig" data-asig="${encodeURIComponent(asig)}" style="padding: 5px 10px; font-size: 0.8rem;">
+                  Repasar ${asig} (${data.total})
+                </button>
+              </div>
+              <ul style="margin: 6px 0 0; padding-left: 20px; font-size: 0.84rem; color: var(--neutral);">
+                ${topicsList}
+              </ul>
+            </div>
+          `;
+        })
+        .join('');
+
+      statsPanel.innerHTML = `
+        <div style="font-size: 0.9rem; line-height: 1.6;">
+          <strong>Resumen sincronizado:</strong> ${stats.totalExams} test(s) · 
+          ✅ ${stats.totalOk} aciertos · ❌ ${stats.totalFail} fallos (${accuracy}% precisión)
+          ${stats.lastScore ? `· Última nota: <strong>${stats.lastScore}</strong>` : ''}
         </div>
-      ` : `<p style="font-size: 0.85rem; color: var(--neutral); margin: 8px 0 0;">No tienes fallos pendientes registrados.</p>`}
-    `;
+        <div style="margin-top: 10px; font-size: 0.86rem;">
+          <strong>Desglose de fallos pendientes por asignatura y tema:</strong>
+          ${breakdownHtml}
+          <div style="margin-top: 12px;">
+            <button type="button" id="btn-launch-failed-exam" class="btn" style="background: var(--danger); padding: 8px 14px; font-size: 0.85rem;">
+              🎯 Repasar todas mis ${failedEntries.length} preguntas falladas
+            </button>
+          </div>
+        </div>
+      `;
 
-    const launchBtn = statsPanel.querySelector('#btn-launch-failed-exam');
-    if (launchBtn) {
-      launchBtn.onclick = () => launchFailedQuestionsExam(new Set(Object.keys(stats.failed)));
+      const launchAllBtn = statsPanel.querySelector('#btn-launch-failed-exam');
+      if (launchAllBtn) {
+        launchAllBtn.onclick = () => launchFailedQuestionsExam(
+          new Set(Object.keys(stats.failed)),
+          `Repaso de Fallos (${failedEntries.length})`,
+          launchAllBtn
+        );
+      }
+
+      statsPanel.querySelectorAll('.btn-review-asig').forEach(btn => {
+        btn.onclick = () => {
+          const asigName = decodeURIComponent(btn.dataset.asig || '');
+          const hashes = byAsig[asigName]?.hashes || [];
+          launchFailedQuestionsExam(
+            new Set(hashes),
+            `Repaso Fallos · ${asigName} (${hashes.length})`,
+            btn
+          );
+        };
+      });
+    } finally {
+      isRenderingPanel = false;
     }
   }
 
-  // Carga todos los archivos de CONFIG_TESTS, filtra por los hashes fallados y lanza el examen
-  async function launchFailedQuestionsExam(targetHashesSet) {
+  // Recupera las preguntas desde el índice original (cargándolo si hiciera falta) y lanza el examen
+  async function launchFailedQuestionsExam(targetHashesSet, customTitle, triggerBtn = null) {
     const config = window.CONFIG_TESTS;
     if (!config) return alert('No se encontró CONFIG_TESTS.');
 
-    const btn = document.getElementById('btn-launch-failed-exam');
-    if (btn) { btn.disabled = true; btn.textContent = 'Buscando preguntas falladas...'; }
-
-    // Interceptar registrarPreguntas temporalmente para capturar lo que carguen los scripts
-    const origRegistrar = window.registrarPreguntas;
-    const collected = [];
-    window.registrarPreguntas = function(preguntas) {
-      if (Array.isArray(preguntas)) {
-        collected.push(...preguntas.map(q => ({
-          ...q,
-          tema: (typeof q.tema === 'string' && q.tema.trim())
-            ? q.tema.trim()
-            : (typeof q.Tema === 'string' && q.Tema.trim())
-              ? q.Tema.trim()
-              : 'General'
-        })));
-      }
-      if (typeof origRegistrar === 'function') origRegistrar(preguntas);
-    };
+    const origText = triggerBtn ? triggerBtn.textContent : '';
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = '⏳ Cargando tus errores...';
+    }
 
     try {
-      const allFiles = [...new Set(Object.values(config).flat())];
-      await Promise.all(allFiles.map(ruta => new Promise((res) => {
-        const s = document.createElement('script');
-        s.src = ruta.replace(/^\//, '');
-        s.onload = () => { s.remove(); res(); };
-        s.onerror = () => { s.remove(); res(); };
-        document.body.appendChild(s);
-      })));
-
-      // Deduplicar preguntas y quedarnos solo con las que coinciden con los hashes fallados
-      const seen = new Set();
+      const bankIndex = await loadOriginalQuestionsIndex();
       const matched = [];
-      for (const q of collected) {
-        if (!q || typeof q.pregunta !== 'string') continue;
-        const h = shortHash(q.pregunta);
-        if (targetHashesSet.has(h) && !seen.has(h)) {
+      const seen = new Set();
+
+      for (const h of targetHashesSet) {
+        const entry = bankIndex.get(h);
+        if (entry && !seen.has(h)) {
           seen.add(h);
-          matched.push(q);
+          matched.push(entry.q);
         }
       }
 
       if (matched.length === 0) {
-        alert('No se encontraron coincidencias en los archivos actuales.');
+        alert('No se encontraron coincidencias en los archivos actuales de preguntas.');
         return;
       }
 
-      // Usamos tu propia función launchExam si es accesible o simulamos el inicio
       if (typeof window.launchExam === 'function') {
-        window.launchExam(`Repaso de Fallos (${matched.length})`, matched, matched.length);
+        window.launchExam(customTitle || `Repaso de Fallos (${matched.length})`, matched, matched.length);
       } else {
-        alert(`Se encontraron ${matched.length} preguntas falladas. Para lanzarlas directo con menos de 10 preguntas, expón window.launchExam = launchExam en tu HTML.`);
+        alert(`Se encontraron ${matched.length} preguntas falladas, pero window.launchExam no está disponible.`);
       }
     } finally {
-      window.registrarPreguntas = origRegistrar;
-      if (btn) { btn.disabled = false; btn.textContent = `🎯 Repasar mis ${targetHashesSet.size} preguntas falladas`; }
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.textContent = origText;
+      }
     }
   }
 
