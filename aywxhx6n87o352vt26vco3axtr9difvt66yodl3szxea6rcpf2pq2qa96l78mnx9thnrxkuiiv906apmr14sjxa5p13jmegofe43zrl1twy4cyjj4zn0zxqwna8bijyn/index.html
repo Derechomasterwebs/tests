@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crónicas ASCII — Mesa de Rol Multijugador</title>
+
+  <!-- Librerías externas -->
+  <script src="https://cdn.jsdelivr.net/npm/rot-js@2/dist/rot.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0a0c10;
+      --bg-panel: #131720;
+      --bg-card: #1a202c;
+      --bg-hover: #242c3d;
+      --border: #2b3446;
+      --gold: #d4af37;
+      --gold-dim: #8f7422;
+      --crimson: #e05252;
+      --emerald: #38b27b;
+      --azure: #4a90e2;
+      --purple: #9b6dff;
+      --text: #e2e8f0;
+      --muted: #8a96ad;
+      --font-title: 'Cinzel', serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-deep);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbars oscuros */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: #2f384a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #44516b; }
+
+    .hidden { display: none !important; }
+
+    h1, h2, h3, .fantasy-title {
+      font-family: var(--font-title);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    /* Botones e Inputs */
+    button, input, select, textarea {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      outline: none;
+    }
+    input, select, textarea { padding: 7px 10px; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    button {
+      padding: 7px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-weight: 600;
+    }
+    button:hover:not(:disabled) { background: var(--bg-hover); border-color: #4a5772; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-gold { background: linear-gradient(135deg, #b89128, #8c6a15); border-color: var(--gold); color: #fff; }
+    .btn-gold:hover:not(:disabled) { background: linear-gradient(135deg, #cfa636, #a37d1d); border-color: #f0cf65; }
+    .btn-danger { background: #4a1c1c; border-color: #8f3030; color: #ffcece; }
+    .btn-danger:hover:not(:disabled) { background: #6b2525; border-color: var(--crimson); }
+    .btn-emerald { background: #184231; border-color: #2b7a58; color: #c7f9e2; }
+    .btn-emerald:hover:not(:disabled) { background: #215c44; border-color: var(--emerald); }
+    .btn-purple { background: #2d1e4a; border-color: #5f3dc4; color: #e5d8ff; }
+    .btn-purple:hover:not(:disabled) { background: #3e2966; border-color: var(--purple); }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+    .btn-active { border-color: var(--gold) !important; box-shadow: 0 0 0 1px var(--gold) inset; background: #2c2514 !important; color: #ffe48f !important; }
+
+    /* Pantallas centradas (Carga / Crear / Lobby) */
+    .center-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #171e2e 0%, #0a0c10 70%);
+    }
+
+    .card-box {
+      width: 100%;
+      max-width: 660px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-subtitle {
+      color: var(--muted);
+      margin-top: 6px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Lista de alias en el Lobby */
+    .alias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .alias-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .alias-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: var(--bg-hover);
+    }
+    .alias-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .alias-symbol {
+      width: 26px; height: 26px;
+      border-radius: 5px;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+    }
+    .status-online { background: var(--emerald); box-shadow: 0 0 6px var(--emerald); }
+    .status-offline { background: #5a6578; }
+
+    /* Layout principal del juego */
+    #screen-game {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .badge-gold { border-color: var(--gold-dim); color: #f6d877; background: #262010; }
+    .badge-turn { border-color: var(--emerald); color: #a7f3d0; background: #113022; }
+    .badge-gm { border-color: var(--purple); color: #ddd6fe; background: #251942; }
+
+    .game-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 275px 1fr 310px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .sidebar.right {
+      border-right: none;
+      border-left: 1px solid var(--border);
+    }
+
+    .panel-section {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .panel-section.grow { flex: 1; min-height: 0; overflow-y: auto; }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Zona central del mapa */
+    .map-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #080a0e;
+      min-height: 0;
+      overflow: auto;
+      padding: 10px;
+      gap: 8px;
+    }
+
+    #canvas-wrapper {
+      position: relative;
+      border: 2px solid #2c3547;
+      border-radius: 6px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
+      background: #07090d;
+      line-height: 0;
+      cursor: crosshair;
+      max-width: 100%;
+      overflow: auto;
+    }
+
+    .inspector-bar {
+      width: 100%;
+      max-width: 1020px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .toolbar-row {
+      width: 100%;
+      max-width: 1020px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Barras de vida / mana */
+    .bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: #0c0f15;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #252d3d;
+    }
+    .bar-fill { height: 100%; transition: width 0.25s ease; }
+    .bar-hp { background: linear-gradient(90deg, #b83232, #e05252); }
+    .bar-mp { background: linear-gradient(90deg, #2b6cb0, #4a90e2); }
+
+    /* Tarjeta de jugador en sidebar */
+    .party-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .party-item:hover { border-color: #4b5a78; }
+    .party-item.active-turn { border-color: var(--emerald); box-shadow: 0 0 8px rgba(56, 178, 123, 0.25); }
+    .party-item.is-offline { opacity: 0.72; border-style: dashed; }
+
+    .tag-pill {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #2f2020;
+      color: #fca5a5;
+      border: 1px solid #6b2c2c;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .stat-box {
+      background: #10141c;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .stat-box:hover { border-color: var(--gold); }
+    .stat-label { font-size: 10px; color: var(--muted); }
+    .stat-val { font-size: 13px; font-weight: 700; color: #fff; }
+    .stat-mod { font-size: 10.5px; color: var(--gold); }
+
+    /* Dados */
+    .dice-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .dice-btn {
+      flex: 1;
+      min-width: 40px;
+      padding: 5px 4px;
+      font-size: 11.5px;
+      background: #1e2536;
+    }
+
+    /* Log / Chat */
+    .log-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .log-entry {
+      padding: 6px 8px;
+      border-radius: 5px;
+      background: #10141d;
+      border-left: 3px solid #3c4861;
+      word-break: break-word;
+    }
+    .log-entry.type-gm { border-left-color: var(--gold); background: #1d180e; color: #fce7a2; }
+    .log-entry.type-combat { border-left-color: var(--crimson); background: #211215; color: #fecaca; }
+    .log-entry.type-dice { border-left-color: var(--purple); background: #181426; color: #ddd6fe; }
+    .log-entry.type-system { border-left-color: var(--azure); color: #bfdbfe; font-size: 11.5px; }
+    .log-entry.type-chat { border-left-color: var(--emerald); }
+    .log-meta { font-size: 10px; color: var(--muted); margin-bottom: 2px; display: flex; justify-content: space-between; }
+
+    .chat-box {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      background: var(--bg-panel);
+    }
+    .chat-box input { flex: 1; min-width: 0; }
+
+    /* D-Pad táctil para móvil / ratón */
+    .dpad-mini {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 28px);
+      gap: 3px;
+    }
+    .dpad-mini button { padding: 3px; height: 26px; }
+
+    /* SweetAlert2 dark override */
+    .swal2-popup {
+      background: #151a24 !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+      font-family: var(--font-mono) !important;
+      font-size: 13px !important;
+    }
+    .swal2-title { font-family: var(--font-title) !important; color: var(--gold) !important; }
+    .swal2-input, .swal2-select, .swal2-textarea {
+      background: #0e121a !important;
+      color: #fff !important;
+      border: 1px solid #364157 !important;
+      font-size: 13px !important;
+    }
+
+    @media (max-width: 1150px) {
+      #screen-game { height: auto; overflow: visible; }
+      .game-layout { grid-template-columns: 1fr; overflow: visible; }
+      .sidebar { border: none; border-bottom: 1px solid var(--border); max-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PANTALLA DE CARGA -->
+  <div id="screen-loading" class="center-screen">
+    <div class="card-box" style="text-align:center; max-width: 440px;">
+      <h1 style="color:var(--gold); font-size:1.6rem;">⚔️ Crónicas ASCII</h1>
+      <p class="card-subtitle" id="loading-msg">Conectando con la mesa remota...</p>
+      <div style="color:var(--muted); font-size:11px; word-break:break-all;">
+        Bin: https://api.npoint.io/ee02d0ea740a82e64c85
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PANTALLA CREAR NUEVA PARTIDA (cuando el bin está vacío) -->
+  <div id="screen-create" class="center-screen hidden">
+    <div class="card-box">
+      <h1 style="color:var(--gold); font-size:1.7rem;">🗺️ Forjar Nueva Campaña</h1>
+      <p class="card-subtitle">
+        No hay ninguna partida activa en el servidor compartido. Configura la semilla y las reglas del mundo para iniciar una aventura multijugador instantánea.
+      </p>
+
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>Nombre de la Campaña</label>
+          <input type="text" id="new-campaign-name" value="Crónicas de Eldoria" placeholder="Ej: Las Tierras Quebradas" />
+        </div>
+        <div class="form-field">
+          <label>Semilla del Mundo (Determinista)</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="new-seed" value="Eldoria_774" style="flex:1;" />
+            <button type="button" onclick="randomizeNewSeed()" title="Semilla aleatoria">🎲</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Tipo de Mundo</label>
+          <select id="new-biome-style">
+            <option value="classic">Reino Clásico (Continente, Bosques, Aldeas)</option>
+            <option value="archipelago">Archipiélago (Islas y Mares)</option>
+            <option value="frontier">Frontera Salvaje (Montañas y Ruinas)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Niebla de Guerra Inicial</label>
+          <select id="new-fog">
+            <option value="false">Desactivada (Mapa clásico visible)</option>
+            <option value="true">Activada (Exploración por visión)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Ritmo de Juego Inicial</label>
+          <select id="new-turn-mode">
+            <option value="false">Exploración Libre (Tiempo real)</option>
+            <option value="true">Por Turnos (Salta desconectados)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+        <button onclick="bootApp()">🔄 Comprobar Bin de nuevo</button>
+        <button class="btn-gold" onclick="createCampaign()">✨ Crear Mundo y Abrir Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PANTALLA LOBBY (SELECCIÓN DE ALIAS POR CONFIANZA) -->
+  <div id="screen-lobby" class="center-screen hidden">
+    <div class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h1 style="color:var(--gold); font-size:1.6rem;" id="lobby-title">Crónicas de Eldoria</h1>
+          <div style="color:var(--muted); font-size:12px; margin-top:4px;">
+            Semilla: <strong id="lobby-seed" style="color:#fff;">-</strong> &nbsp;|&nbsp;
+            Ronda: <strong id="lobby-round" style="color:#fff;">1</strong>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-sm" onclick="refreshLobby()">🔄 Actualizar</button>
+          <button class="btn-sm btn-danger" onclick="confirmClearCampaign()">🗑️ Clear</button>
+        </div>
+      </div>
+
+      <p class="card-subtitle" style="margin-bottom:10px;">
+        Haz clic en tu alias para unirte al instante (sistema por confianza), crea un personaje nuevo o entra como Game Master.
+      </p>
+
+      <div class="section-title" style="margin-top:12px;">
+        <span>Personajes en la Partida</span>
+        <span id="lobby-player-count" style="color:var(--muted);">0 héroes</span>
+      </div>
+
+      <div id="lobby-alias-list" class="alias-grid"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+        <button class="btn-emerald" style="flex:1;" onclick="openAddPlayerModal()">
+          <i data-lucide="user-plus" style="width:15px;height:15px;"></i> Añadir Nuevo Jugador
+        </button>
+        <button class="btn-purple" style="flex:1;" onclick="enterAsGM()">
+          <i data-lucide="crown" style="width:15px;height:15px;"></i> Entrar como Game Master
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PANTALLA PRINCIPAL DE JUEGO -->
+  <div id="screen-game" class="hidden">
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+      <div class="topbar-group">
+        <span class="fantasy-title" style="color:var(--gold); font-size:1.05rem;" id="hud-campaign">Campaña</span>
+        <span class="badge" id="hud-sync" title="Clic para sincronizar ahora" style="cursor:pointer;" onclick="forceSyncNow()">
+          <span class="status-dot status-online" id="sync-dot"></span>
+          <span id="sync-text">Sincronizado</span>
+        </span>
+        <span class="badge badge-gold" id="hud-weather">☀️ Día despejado</span>
+        <span class="badge" id="hud-role-badge">Jugador</span>
+      </div>
+
+      <div class="topbar-group">
+        <span class="badge badge-turn hidden" id="hud-turn-banner">Turno: -</span>
+        <button class="btn-sm btn-emerald hidden" id="btn-end-turn" onclick="endMyTurn()">⏭️ Fin Turno</button>
+        <button class="btn-sm" id="btn-sound" onclick="toggleSound()" title="Sonidos sintéticos">🔊</button>
+        <button class="btn-sm" onclick="returnToLobby()">🚪 Cambiar Alias</button>
+        <button class="btn-sm btn-danger" onclick="confirmClearCampaign()" title="Borrar partida y empezar de cero">🗑️ Clear</button>
+      </div>
+    </header>
+
+    <!-- CUERPO 3 COLUMNAS -->
+    <main class="game-layout">
+
+      <!-- COLUMNA IZQUIERDA: GRUPO + FICHA -->
+      <aside class="sidebar">
+        <div class="panel-section">
+          <div class="section-title">
+            <span>Grupo de Aventureros</span>
+            <button class="btn-sm" style="padding:2px 6px; font-size:10.5px;" onclick="openAddPlayerModal()">+ Nuevo</button>
+          </div>
+          <div id="party-list" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- Ficha del personaje activo (o resumen GM) -->
+        <div class="panel-section grow" id="sheet-panel">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </aside>
+
+      <!-- COLUMNA CENTRAL: MAPA + INSPECTOR + CONTROLES -->
+      <section class="map-stage">
+        <div id="canvas-wrapper"></div>
+
+        <!-- Barra de inspección de casilla -->
+        <div class="inspector-bar">
+          <div id="tile-inspector" style="color:var(--text);">
+            Mueve el ratón sobre el mapa para inspeccionar terreno, distancias o entidades.
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="color:var(--muted); font-size:11px;">Leyenda:</span>
+            <span title="Aldea" style="color:#ffd700;">⌂</span>
+            <span title="Castillo" style="color:#f59e0b;">╬</span>
+            <span title="Ruinas/Mazmorra" style="color:#c084fc;">Ω</span>
+            <span title="Santuario" style="color:#67e8f9;">†</span>
+            <span title="Bosque" style="color:#2d8a5e;">♣</span>
+            <span title="Montaña" style="color:#94a3b8;">▲</span>
+            <span title="Agua" style="color:#3b82f6;">≈</span>
+            <span title="Evento/Entidad GM" style="color:#ff5555;">!</span>
+          </div>
+        </div>
+
+        <!-- Barra de acciones rápidas (Jugador) -->
+        <div class="toolbar-row" id="player-toolbar">
+          <div class="dpad-mini" title="Moverse (también WASD o Flechas)">
+            <div></div><button onclick="movePlayer(0,-1)">▲</button><div></div>
+            <button onclick="movePlayer(-1,0)">◀</button><button onclick="centerInfo()">●</button><button onclick="movePlayer(1,0)">▶</button>
+            <div></div><button onclick="movePlayer(0,1)">▼</button><div></div>
+          </div>
+          <button class="btn-sm" onclick="playerRest()">⛺ Descansar (+2 HP/MP)</button>
+          <button class="btn-sm" onclick="playerPing()">📍 Ping de Posición</button>
+          <button class="btn-sm" onclick="openInventoryModal()">🎒 Inventario</button>
+          <span style="margin-left:auto; color:var(--muted); font-size:11px;">
+            Usa <strong>WASD / Flechas</strong> o haz clic en casillas adyacentes
+          </span>
+        </div>
+
+        <!-- Barra exclusiva del GAME MASTER -->
+        <div class="toolbar-row hidden" id="gm-toolbar" style="border-color: var(--purple); background: #161326;">
+          <span style="color:var(--purple); font-weight:700; font-size:11.5px; margin-right:4px;">👑 GM:</span>
+          <button class="btn-sm btn-active" id="gm-tool-inspect" onclick="setGmTool('inspect')">🔍 Seleccionar</button>
+          <button class="btn-sm" id="gm-tool-spawn" onclick="setGmTool('spawn')">👹 Invocar Entidad</button>
+          <button class="btn-sm" id="gm-tool-aoe" onclick="setGmTool('aoe')">💥 Daño AoE</button>
+          <button class="btn-sm" id="gm-tool-terrain" onclick="setGmTool('terrain')">🖌️ Pintar Terreno</button>
+          <button class="btn-sm" id="gm-tool-teleport" onclick="setGmTool('teleport')">🌀 Mover Héroe</button>
+          <span style="border-left:1px solid #3c3261; height:18px; margin:0 2px;"></span>
+          <button class="btn-sm" onclick="gmQuickEncounter()">⚡ Evento Rápido</button>
+          <button class="btn-sm" onclick="gmToggleTurnMode()" id="btn-gm-turnmode">⏱️ Turnos: OFF</button>
+          <button class="btn-sm" onclick="gmNextTurn()" id="btn-gm-nextturn" title="Avanzar turno (salta desconectados)">⏭️ Sig. Turno</button>
+          <button class="btn-sm" onclick="gmToggleFog()" id="btn-gm-fog">🌫️ Niebla: OFF</button>
+          <button class="btn-sm" onclick="gmCycleWeather()">🌦️ Clima</button>
+          <button class="btn-sm btn-gold" onclick="copyAIContext()" title="Copia estado actual formateado para pegar en una IA como Game Master">🤖 Contexto IA</button>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: DADOS + DIARIO Y CHAT -->
+      <aside class="sidebar right">
+        <div class="panel-section">
+          <div class="section-title">
+            <span>Tirador de Dados</span>
+            <span style="color:var(--muted); font-size:10px;">Visible para todos</span>
+          </div>
+          <div class="dice-row">
+            <button class="dice-btn" onclick="rollDice('1d4')">d4</button>
+            <button class="dice-btn" onclick="rollDice('1d6')">d6</button>
+            <button class="dice-btn" onclick="rollDice('1d8')">d8</button>
+            <button class="dice-btn" onclick="rollDice('1d10')">d10</button>
+            <button class="dice-btn" onclick="rollDice('1d12')">d12</button>
+            <button class="dice-btn btn-gold" onclick="rollDice('1d20')">d20</button>
+            <button class="dice-btn" onclick="rollDice('1d100')">d100</button>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <input type="text" id="custom-dice" placeholder="Ej: 2d6+3" style="flex:1; padding:4px 8px;" />
+            <button class="btn-sm" onclick="rollCustomDice()">Tirar</button>
+            <button class="btn-sm" onclick="rollAdvantage(true)" title="d20 con Ventaja">Adv</button>
+            <button class="btn-sm" onclick="rollAdvantage(false)" title="d20 con Desventaja">Des</button>
+          </div>
+        </div>
+
+        <div class="panel-section" style="padding-bottom:6px; border-bottom:none;">
+          <div class="section-title">
+            <span>Diario de Aventura</span>
+            <span id="log-count" style="color:var(--muted); font-size:10px;">0 notas</span>
+          </div>
+        </div>
+
+        <div id="log-feed" class="log-feed"></div>
+
+        <form class="chat-box" onsubmit="sendChatMessage(event)">
+          <select id="chat-type" class="hidden" style="width:92px; padding:4px;">
+            <option value="gm">📜 Narrar</option>
+            <option value="chat">💬 Chat</option>
+          </select>
+          <input type="text" id="chat-input" placeholder="Escribe acción o diálogo..." autocomplete="off" />
+          <button type="submit" class="btn-gold btn-sm">Enviar</button>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       CONFIGURACIÓN GLOBAL Y CONSTANTES
+    ========================================================================= */
+    const BIN_URL = "https://api.npoint.io/ee02d0ea740a82e64c85";
+    const MAP_W = 80;
+    const MAP_H = 34;
+    const POLL_MS = 3500;
+    const HEARTBEAT_MS = 18000;
+    const ONLINE_TIMEOUT_MS = 45000; // Si pasan 45s sin actividad/latido, pasa a Offline
+    const MAX_LOGS = 70;
+
+    const CLASSES = {
+      Guerrero:   { hp: 28, mp: 6,  ac: 15, char: "@", color: "#f87171", stats: { FUE:16, DES:12, CON:15, INT:9,  SAB:10, CAR:11 }, items: ["Espada larga", "Escudo de roble", "Raciones (3)"] },
+      Mago:       { hp: 16, mp: 24, ac: 11, char: "@", color: "#60a5fa", stats: { FUE:8,  DES:12, CON:11, INT:17, SAB:14, CAR:12 }, items: ["Báculo rúnico", "Grimorio", "Poción de maná"] },
+      Pícaro:     { hp: 20, mp: 10, ac: 14, char: "@", color: "#fbbf24", stats: { FUE:10, DES:17, CON:12, INT:13, SAB:11, CAR:14 }, items: ["Dagas gemelas", "Ganzúas", "Capa oscura"] },
+      Clérigo:    { hp: 24, mp: 20, ac: 14, char: "@", color: "#34d399", stats: { FUE:12, DES:10, CON:14, INT:11, SAB:16, CAR:13 }, items: ["Maza sagrada", "Amuleto solar", "Vendas"] },
+      Explorador: { hp: 22, mp: 12, ac: 13, char: "@", color: "#a3e635", stats: { FUE:13, DES:16, CON:13, INT:11, SAB:14, CAR:10 }, items: ["Arco largo", "Carcaj (20)", "Brújula"] },
+      Bardo:      { hp: 19, mp: 18, ac: 12, char: "@", color: "#e879f9", stats: { FUE:9,  DES:14, CON:11, INT:13, SAB:11, CAR:17 }, items: ["Laúd tallado", "Estoque", "Vino especiado"] }
+    };
+
+    const WEATHERS = [
+      { id: "day",   label: "☀️ Día despejado",    tint: "#07090d", visionBonus: 0 },
+      { id: "dusk",  label: "🌅 Atardecer rojizo", tint: "#120c0c", visionBonus: -1 },
+      { id: "night", label: "🌙 Noche cerrada",    tint: "#050712", visionBonus: -3 },
+      { id: "storm", label: "⛈️ Tormenta eléctrica", tint: "#080d14", visionBonus: -2 }
+    ];
+
+    const TERRAIN_BRUSHES = [
+      { key: "road",     label: "Camino (.)",     tile: { char: ".", fg: "#c2a878", walkable: true,  opaque: false, name: "Camino empedrado" } },
+      { key: "camp",     label: "Hoguera (^)",    tile: { char: "^", fg: "#ff7b00", walkable: true,  opaque: false, name: "Campamento con hoguera" } },
+      { key: "bridge",   label: "Puente (=)",     tile: { char: "=", fg: "#a47148", walkable: true,  opaque: false, name: "Puente de madera" } },
+      { key: "portal",   label: "Portal (O)",     tile: { char: "O", fg: "#c084fc", walkable: true,  opaque: false, name: "Portal arcano" } },
+      { key: "fire",     label: "Fuego/Lava (~)", tile: { char: "~", fg: "#ef4444", walkable: false, opaque: false, name: "Llamas / Lava" } },
+      { key: "rubble",   label: "Derrumbe (#)",   tile: { char: "#", fg: "#78716c", walkable: false, opaque: true,  name: "Muro / Derrumbe" } },
+      { key: "clear",    label: "Restaurar base", tile: null }
+    ];
+
+    /* =========================================================================
+       ESTADO LOCAL EN MEMORIA
+    ========================================================================= */
+    let gameState = null;       // Último JSON sincronizado del bin
+    let baseMap = {};           // Mapa base determinista ("x,y": tile)
+    let pois = [];              // Puntos de interés generados por semilla
+    let currentSeedKey = "";    // Para regenerar mapa base solo si cambia semilla/estilo
+    let display = null;         // Instancia ROT.Display
+
+    let session = {
+      role: null,               // "player" | "gm"
+      playerId: null,
+      gmTool: "inspect",        // inspect | spawn | aoe | terrain | teleport
+      gmBrush: "camp",
+      gmTeleportTargetId: null,
+      hoverTile: null,
+      pingFx: null              // { x, y, until }
+    };
+
+    let syncLock = false;
+    let moveDebounceTimer = null;
+    let pendingLocalPos = null;
+    let pollInterval = null;
+    let heartbeatInterval = null;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    /* =========================================================================
+       UTILIDADES (Seguridad HTML, Hash, Audio, Bitset Niebla)
+    ========================================================================= */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (Math.abs(h) % 2147483640) + 1;
+    }
+
+    function statMod(val) {
+      const m = Math.floor((val - 10) / 2);
+      return m >= 0 ? `+${m}` : `${m}`;
+    }
+
+    function isPlayerOnline(p) {
+      return !!(p && p.lastSeen && (Date.now() - p.lastSeen < ONLINE_TIMEOUT_MS));
+    }
+
+    function getMe() {
+      if (!gameState || session.role !== "player") return null;
+      return gameState.players.find(p => p.id === session.playerId) || null;
+    }
+
+    function playTone(freq, duration = 0.08, type = "triangle", vol = 0.06) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("btn-sound").textContent = soundEnabled ? "🔊" : "🔇";
+    }
+
+    // Compresión de Niebla de Guerra explorada (2720 bits -> 680 caracteres hex)
+    const EXPLORED_HEX_LEN = Math.ceil((MAP_W * MAP_H) / 4);
+    function emptyExploredHex() { return "0".repeat(EXPLORED_HEX_LEN); }
+
+    function decodeExplored(hex) {
+      const arr = new Uint8Array(MAP_W * MAP_H);
+      if (!hex || hex.length !== EXPLORED_HEX_LEN) return arr;
+      for (let i = 0; i < hex.length; i++) {
+        const nibble = parseInt(hex[i], 16) || 0;
+        const base = i * 4;
+        for (let b = 0; b < 4; b++) {
+          if (base + b < arr.length) arr[base + b] = (nibble >> b) & 1;
+        }
+      }
+      return arr;
+    }
+
+    function encodeExplored(arr) {
+      let out = "";
+      for (let i = 0; i < arr.length; i += 4) {
+        let nibble = 0;
+        for (let b = 0; b < 4; b++) {
+          if (i + b < arr.length && arr[i + b]) nibble |= (1 << b);
+        }
+        out += nibble.toString(16);
+      }
+      return out;
+    }
+
+    function addLogEntry(state, type, author, text) {
+      if (!state.logs) state.logs = [];
+      state.logs.push({
+        id: "log_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+        ts: Date.now(),
+        type, // "gm" | "combat" | "dice" | "system" | "chat"
+        author,
+        text
+      });
+      if (state.logs.length > MAX_LOGS) {
+        state.logs = state.logs.slice(state.logs.length - MAX_LOGS);
+      }
+    }
+
+    /* =========================================================================
+       MOTOR DE SINCRONIZACIÓN REMOTA (npoint.io)
+    ========================================================================= */
+    function setSyncUI(status, text) {
+      const dot = document.getElementById("sync-dot");
+      const lbl = document.getElementById("sync-text");
+      if (!dot || !lbl) return;
+      lbl.textContent = text;
+      dot.style.background = status === "ok" ? "var(--emerald)" : status === "busy" ? "var(--gold)" : "var(--crimson)";
+      dot.style.boxShadow = status === "ok" ? "0 0 6px var(--emerald)" : "none";
+    }
+
+    async function fetchRemoteState() {
+      const res = await fetch(BIN_URL, { method: "GET", cache: "no-store" });
+      if (!res.ok) throw new Error("Error HTTP " + res.status);
+      return await res.json();
+    }
+
+    async function writeRemoteState(payload) {
+      const res = await fetch(BIN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("Error al guardar HTTP " + res.status);
+      return await res.json();
+    }
+
+    // Patrón Read-Modify-Write para evitar sobrescribir acciones simultáneas de otros jugadores
+    async function mutateState(mutatorFn, silent = false) {
+      // Espera breve si ya hay una escritura en curso
+      let tries = 0;
+      while (syncLock && tries < 25) {
+        await new Promise(r => setTimeout(r, 120));
+        tries++;
+      }
+      syncLock = true;
+      if (!silent) setSyncUI("busy", "Guardando...");
+      try {
+        const fresh = await fetchRemoteState();
+        if (!fresh || !fresh.seed) {
+          // Alguien hizo Clear en remoto
+          gameState = null;
+          stopLoops();
+          showScreen("create");
+          Swal.fire("Partida reiniciada", "El servidor fue limpiado. Puedes crear una nueva campaña.", "info");
+          return false;
+        }
+        const proceed = await mutatorFn(fresh);
+        if (proceed === false) {
+          gameState = fresh;
+          renderAll();
+          return false;
+        }
+        fresh.updatedAt = Date.now();
+        fresh.rev = (fresh.rev || 0) + 1;
+        await writeRemoteState(fresh);
+        gameState = fresh;
+        ensureWorldGenerated();
+        renderAll();
+        setSyncUI("ok", "Sincronizado");
+        return true;
+      } catch (err) {
+        console.error(err);
+        setSyncUI("err", "Error red");
+        if (!silent) {
+          Swal.fire({ toast: true, position: "top-end", icon: "error", title: "Error de conexión con npoint.io", timer: 2600, showConfirmButton: false });
+        }
+        return false;
+      } finally {
+        syncLock = false;
+      }
+    }
+
+    async function forceSyncNow() {
+      if (syncLock) return;
+      setSyncUI("busy", "Actualizando...");
+      try {
+        const fresh = await fetchRemoteState();
+        if (!fresh || !fresh.seed) {
+          gameState = null;
+          stopLoops();
+          showScreen("create");
+          return;
+        }
+        // Si tenemos un movimiento pendiente aún sin enviar, preservamos nuestra posición local visual
+        const prevRev = gameState ? gameState.rev : -1;
+        gameState = fresh;
+        if (pendingLocalPos && session.role === "player") {
+          const me = getMe();
+          if (me) { me.x = pendingLocalPos.x; me.y = pendingLocalPos.y; }
+        }
+        ensureWorldGenerated();
+        if (prevRev !== gameState.rev || document.getElementById("screen-game").classList.contains("hidden") === false) {
+          renderAll();
+        }
+        setSyncUI("ok", "Sincronizado");
+      } catch (err) {
+        setSyncUI("err", "Sin conexión");
+      }
+    }
+
+    function startLoops() {
+      stopLoops();
+      pollInterval = setInterval(() => {
+        if (!syncLock && !moveDebounceTimer) forceSyncNow();
+      }, POLL_MS);
+
+      heartbeatInterval = setInterval(() => {
+        if (session.role === "player" && session.playerId && !syncLock && !moveDebounceTimer) {
+          mutateState((st) => {
+            const p = st.players.find(pl => pl.id === session.playerId);
+            if (!p) return false;
+            p.lastSeen = Date.now();
+          }, true);
+        }
+      }, HEARTBEAT_MS);
+    }
+
+    function stopLoops() {
+      if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
+      if (heartbeatInterval) { clearInterval(heartbeatInterval); heartbeatInterval = null; }
+    }
+
+    /* =========================================================================
+       GENERADOR PROCEDURAL DETERMINISTA POR SEMILLA (ROT.js)
+    ========================================================================= */
+    function generateFantasyName(rng, type) {
+      const pre = ["Val", "Eld", "Mor", "Kar", "Syl", "Dra", "Bel", "Thor", "Ash", "Nor", "Vyr", "Oakh", "Dun", "Cal"];
+      const sufTown = ["oria", "haven", "stead", "gard", "bridge", "ford", "vale", "holm", "crest"];
+      const sufRuin = ["crypt", "fall", "doom", "maw", "spire", "tomb", "scar", "deep"];
+      const sufCast = ["keep", "hold", "citadel", "watch", "fort", "bastion"];
+      const p = pre[Math.floor(rng.getUniform() * pre.length)];
+      const list = type === "ruin" ? sufRuin : type === "castle" ? sufCast : sufTown;
+      return p + list[Math.floor(rng.getUniform() * list.length)];
+    }
+
+    function ensureWorldGenerated() {
+      if (!gameState || !gameState.seed) return;
+      const key = `${gameState.seed}__${gameState.biomeStyle || "classic"}`;
+      if (currentSeedKey === key) return;
+      currentSeedKey = key;
+
+      const numericSeed = hashSeed(key);
+      ROT.RNG.setSeed(numericSeed);
+
+      const noise = new ROT.Noise.Simplex();
+      const style = gameState.biomeStyle || "classic";
+      baseMap = {};
+      pois = [];
+      const candidates = [];
+
+      for (let y = 0; y < MAP_H; y++) {
+        for (let x = 0; x < MAP_W; x++) {
+          // Suave caída en bordes para sensación de mapa/continente
+          const nx = (x / MAP_W) * 2 - 1;
+          const ny = (y / MAP_H) * 2 - 1;
+          const edgeDist = Math.max(Math.abs(nx), Math.abs(ny));
+          const falloff = style === "archipelago" ? edgeDist * 0.45 : Math.pow(edgeDist, 3) * 0.48;
+
+          let elev = noise.get(x / 20, y / 13) + 0.35 * noise.get(x / 8, y / 6) - falloff;
+          if (style === "frontier") elev += 0.22;
+          if (style === "archipelago") elev -= 0.14;
+
+          const moist = noise.get((x + 412) / 14, (y + 412) / 14);
+          let tile;
+
+          if (elev < -0.26) {
+            tile = { char: "≈", fg: "#2563eb", walkable: false, opaque: false, name: "Océano profundo" };
+          } else if (elev < -0.14) {
+            tile = { char: "~", fg: "#38bdf8", walkable: false, opaque: false, name: "Aguas costeras" };
+          } else if (elev < -0.05) {
+            tile = { char: ".", fg: "#d6b87c", walkable: true, opaque: false, name: "Costa arenosa" };
+          } else if (elev < 0.36) {
+            if (moist > 0.28) {
+              tile = { char: "♠", fg: "#1b5e3a", walkable: true, opaque: true, name: "Bosque denso" };
+            } else if (moist > 0.02) {
+              tile = { char: "♣", fg: "#2d8a5e", walkable: true, opaque: false, name: "Bosque templado" };
+            } else if (moist < -0.32) {
+              tile = { char: "░", fg: "#b89f6d", walkable: true, opaque: false, name: "Yermo seco" };
+            } else {
+              tile = { char: '"', fg: "#4d9e45", walkable: true, opaque: false, name: "Pradera abierta" };
+            }
+          } else if (elev < 0.56) {
+            tile = { char: "∩", fg: "#8f9982", walkable: true, opaque: false, name: "Colinas rocosas" };
+          } else if (elev < 0.72) {
+            tile = { char: "▲", fg: "#94a3b8", walkable: true, opaque: true, name: "Paso de montaña" };
+          } else {
+            tile = { char: "∆", fg: "#e2e8f0", walkable: false, opaque: true, name: "Cumbre infranqueable" };
+          }
+
+          baseMap[`${x},${y}`] = tile;
+          if (tile.walkable && elev > -0.04 && elev < 0.42 && x > 3 && x < MAP_W - 4 && y > 3 && y < MAP_H - 4) {
+            candidates.push({ x, y });
+          }
+        }
+      }
+
+      // Colocar Puntos de Interés (Aldeas, Castillo, Ruinas, Santuarios) separados entre sí
+      const poiBlueprints = [
+        { type: "castle", char: "╬", fg: "#f59e0b", prefix: "Fortaleza" },
+        { type: "town",   char: "⌂", fg: "#ffd700", prefix: "Aldea" },
+        { type: "town",   char: "⌂", fg: "#ffd700", prefix: "Villa" },
+        { type: "town",   char: "⌂", fg: "#ffd700", prefix: "Posada" },
+        { type: "ruin",   char: "Ω", fg: "#c084fc", prefix: "Ruinas de" },
+        { type: "ruin",   char: "Ω", fg: "#c084fc", prefix: "Cripta de" },
+        { type: "shrine", char: "†", fg: "#67e8f9", prefix: "Santuario de" }
+      ];
+
+      for (const bp of poiBlueprints) {
+        let placed = null;
+        for (let attempt = 0; attempt < 80 && candidates.length > 0; attempt++) {
+          const idx = Math.floor(ROT.RNG.getUniform() * candidates.length);
+          const c = candidates[idx];
+          const tooClose = pois.some(p => Math.hypot(p.x - c.x, p.y - c.y) < 11);
+          if (!tooClose) {
+            placed = c;
+            break;
+          }
+        }
+        if (placed) {
+          const fullName = `${bp.prefix} ${generateFantasyName(ROT.RNG, bp.type)}`;
+          pois.push({ ...bp, x: placed.x, y: placed.y, name: fullName });
+          baseMap[`${placed.x},${placed.y}`] = {
+            char: bp.char,
+            fg: bp.fg,
+            walkable: true,
+            opaque: false,
+            name: fullName,
+            isPoi: true
+          };
+        }
+      }
+
+      // Conectar Aldeas y Castillos con carreteras usando ROT.Path.AStar
+      const settlements = pois.filter(p => p.type === "castle" || p.type === "town");
+      for (let i = 0; i < settlements.length - 1; i++) {
+        const a = settlements[i];
+        const b = settlements[i + 1];
+        const astar = new ROT.Path.AStar(b.x, b.y, (x, y) => {
+          const t = baseMap[`${x},${y}`];
+          return !!(t && t.walkable);
+        }, { topology: 4 });
+
+        astar.compute(a.x, a.y, (rx, ry) => {
+          const t = baseMap[`${rx},${ry}`];
+          if (t && !t.isPoi) {
+            baseMap[`${rx},${ry}`] = {
+              char: "·",
+              fg: "#b89f6d",
+              walkable: true,
+              opaque: false,
+              name: "Camino real"
+            };
+          }
+        });
+      }
+    }
+
+    function getTileAt(x, y) {
+      const key = `${x},${y}`;
+      if (gameState && gameState.mapOverrides && gameState.mapOverrides[key]) {
+        return gameState.mapOverrides[key];
+      }
+      return baseMap[key] || null;
+    }
+
+    function getDefaultSpawn() {
+      const firstTown = pois.find(p => p.type === "town" || p.type === "castle");
+      if (firstTown) return { x: firstTown.x, y: firstTown.y };
+      for (let y = 5; y < MAP_H - 5; y++) {
+        for (let x = 5; x < MAP_W - 5; x++) {
+          const t = getTileAt(x, y);
+          if (t && t.walkable) return { x, y };
+        }
+      }
+      return { x: Math.floor(MAP_W / 2), y: Math.floor(MAP_H / 2) };
+    }
+
+    /* =========================================================================
+       VISIÓN Y NIEBLA DE GUERRA (ROT.FOV)
+    ========================================================================= */
+    function computeVisibleSet() {
+      const visible = new Set();
+      if (!gameState || !gameState.fogOfWar) return null; // null = todo visible
+
+      const weather = WEATHERS.find(w => w.id === gameState.weather) || WEATHERS[0];
+      const radius = Math.max(4, 8 + weather.visionBonus);
+
+      const fov = new ROT.FOV.PreciseShadowcasting((x, y) => {
+        const t = getTileAt(x, y);
+        return !!(t && !t.opaque);
+      });
+
+      // Visión compartida por todos los jugadores vivos (online y offline mantienen presencia)
+      const sources = gameState.players.filter(p => p.hp > 0);
+      for (const p of sources) {
+        fov.compute(p.x, p.y, radius, (vx, vy) => {
+          if (vx >= 0 && vx < MAP_W && vy >= 0 && vy < MAP_H) {
+            visible.add(`${vx},${vy}`);
+          }
+        });
+      }
+      return visible;
+    }
+
+    function revealAroundPlayerInState(state, px, py) {
+      if (!state.fogOfWar) return;
+      const arr = decodeExplored(state.exploredHex);
+      const weather = WEATHERS.find(w => w.id === state.weather) || WEATHERS[0];
+      const radius = Math.max(4, 8 + weather.visionBonus);
+      const fov = new ROT.FOV.PreciseShadowcasting((x, y) => {
+        const key = `${x},${y}`;
+        const t = (state.mapOverrides && state.mapOverrides[key]) || baseMap[key];
+        return !!(t && !t.opaque);
+      });
+      fov.compute(px, py, radius, (vx, vy) => {
+        if (vx >= 0 && vx < MAP_W && vy >= 0 && vy < MAP_H) {
+          arr[vy * MAP_W + vx] = 1;
+        }
+      });
+      state.exploredHex = encodeExplored(arr);
+    }
+
+    /* =========================================================================
+       RENDERIZADO DEL MAPA ASCII (ROT.Display)
+    ========================================================================= */
+    function initDisplay() {
+      const wrap = document.getElementById("canvas-wrapper");
+      wrap.innerHTML = "";
+      display = new ROT.Display({
+        width: MAP_W,
+        height: MAP_H,
+        fontSize: 15,
+        fontFamily: "'JetBrains Mono', 'Courier New', monospace",
+        bg: "#07090d",
+        spacing: 1.05
+      });
+      const canvas = display.getContainer();
+      wrap.appendChild(canvas);
+
+      canvas.addEventListener("mousemove", (e) => {
+        const pos = display.eventToPosition(e);
+        if (pos[0] >= 0 && pos[0] < MAP_W && pos[1] >= 0 && pos[1] < MAP_H) {
+          session.hoverTile = { x: pos[0], y: pos[1] };
+          updateInspectorBar(pos[0], pos[1]);
+        }
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        session.hoverTile = null;
+      });
+
+      canvas.addEventListener("click", (e) => {
+        const pos = display.eventToPosition(e);
+        if (pos[0] >= 0 && pos[0] < MAP_W && pos[1] >= 0 && pos[1] < MAP_H) {
+          handleMapClick(pos[0], pos[1]);
+        }
+      });
+    }
+
+    function renderMap() {
+      if (!display || !gameState) return;
+      const weather = WEATHERS.find(w => w.id === gameState.weather) || WEATHERS[0];
+      display.setOptions({ bg: weather.tint });
+      display.clear();
+
+      const visibleSet = computeVisibleSet();
+      const exploredArr = gameState.fogOfWar ? decodeExplored(gameState.exploredHex) : null;
+      const isGM = session.role === "gm";
+
+      // 1. Terreno base + overrides
+      for (let y = 0; y < MAP_H; y++) {
+        for (let x = 0; x < MAP_W; x++) {
+          const key = `${x},${y}`;
+          const tile = getTileAt(x, y);
+          if (!tile) continue;
+
+          if (visibleSet) {
+            const isVis = visibleSet.has(key);
+            const isExp = exploredArr[y * MAP_W + x] === 1;
+            if (!isVis && !isExp) {
+              if (isGM) {
+                display.draw(x, y, tile.char, "#2a3140", weather.tint);
+              } else {
+                display.draw(x, y, " ", "#000", "#050609");
+              }
+              continue;
+            }
+            if (!isVis && isExp) {
+              display.draw(x, y, tile.char, "#3a4354", weather.tint);
+              continue;
+            }
+          }
+          display.draw(x, y, tile.char, tile.fg, weather.tint);
+        }
+      }
+
+      // 2. Entidades / Eventos / Monstruos del GM
+      for (const ent of (gameState.entities || [])) {
+        if (ent.hidden && !isGM) continue;
+        const key = `${ent.x},${ent.y}`;
+        if (visibleSet && !isGM && !visibleSet.has(key)) continue;
+        const bg = ent.hidden ? "#2b193d" : weather.tint;
+        display.draw(ent.x, ent.y, ent.char || "!", ent.color || "#ff5555", bg);
+      }
+
+      // 3. Jugadores (Online y Offline visibles en el mapa)
+      for (const p of (gameState.players || [])) {
+        const online = isPlayerOnline(p);
+        const isActiveTurn = gameState.turnMode && gameState.turn && gameState.turn.activePlayerId === p.id;
+        const isDead = p.hp <= 0;
+        const char = isDead ? "✝" : (p.char || "@");
+        const fg = isDead ? "#991b1b" : (online ? p.color : "#7c889e");
+        const bg = isActiveTurn ? "#153d2a" : (p.id === session.playerId ? "#2a2310" : weather.tint);
+        display.draw(p.x, p.y, char, fg, bg);
+      }
+
+      // 4. Ping visual temporal
+      if (gameState.lastPing && (Date.now() - gameState.lastPing.ts < 5500)) {
+        const { x, y } = gameState.lastPing;
+        const t = getTileAt(x, y);
+        display.draw(x, y, t ? t.char : "X", "#ffffff", "#b89128");
+      }
+    }
+
+    function updateInspectorBar(x, y) {
+      const bar = document.getElementById("tile-inspector");
+      if (!bar || !gameState) return;
+
+      const tile = getTileAt(x, y);
+      const isGM = session.role === "gm";
+      const visibleSet = computeVisibleSet();
+      const exploredArr = gameState.fogOfWar ? decodeExplored(gameState.exploredHex) : null;
+
+      if (visibleSet && !isGM && !visibleSet.has(`${x},${y}`) && exploredArr[y * MAP_W + x] !== 1) {
+        bar.innerHTML = `<span style="color:var(--muted);">(${x}, ${y}) — Territorio inexplorado</span>`;
+        return;
+      }
+
+      const parts = [`<strong>(${x}, ${y})</strong> ${escapeHtml(tile ? tile.name : "Vacío")}`];
+
+      const me = getMe();
+      if (me) {
+        const dist = Math.round(Math.hypot(me.x - x, me.y - y));
+        parts.push(`<span style="color:var(--muted);">Dist: ${dist} casillas</span>`);
+      }
+
+      const playersHere = (gameState.players || []).filter(p => p.x === x && p.y === y);
+      for (const p of playersHere) {
+        const st = isPlayerOnline(p) ? "🟢" : "⚫ Offline";
+        parts.push(`<span style="color:${p.color}; font-weight:700;">[${escapeHtml(p.name)} ${p.hp}/${p.maxHp}HP ${st}]</span>`);
+      }
+
+      const entsHere = (gameState.entities || []).filter(e => e.x === x && e.y === y && (!e.hidden || isGM));
+      for (const e of entsHere) {
+        const tag = e.hidden ? " (Oculto GM)" : "";
+        parts.push(`<span style="color:${e.color}; font-weight:700;">[${escapeHtml(e.name)}${e.hp != null ? ` ${e.hp}HP` : ""}${tag}]</span>`);
+      }
+
+      bar.innerHTML = parts.join(" &nbsp;|&nbsp; ");
+    }
+
+    /* =========================================================================
+       ARRANQUE, PANTALLAS Y LOBBY
+    ========================================================================= */
+    function showScreen(name) {
+      ["loading", "create", "lobby", "game"].forEach(s => {
+        document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
+      });
+      lucide.createIcons();
+    }
+
+    async function bootApp() {
+      showScreen("loading");
+      document.getElementById("loading-msg").textContent = "Consultando estado de la partida en npoint.io...";
+      try {
+        const data = await fetchRemoteState();
+        if (!data || !data.seed) {
+          gameState = null;
+          showScreen("create");
+        } else {
+          gameState = data;
+          ensureWorldGenerated();
+          renderLobby();
+          showScreen("lobby");
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById("loading-msg").innerHTML =
+          `<span style="color:var(--crimson);">No se pudo conectar con npoint.io.</span><br><br><button onclick="bootApp()">Reintentar</button>`;
+      }
+    }
+
+    function randomizeNewSeed() {
+      const words = ["Eldoria", "Drakkar", "Bruma", "Valhalla", "Ceniza", "Obsidiana", "Alba", "Norte", "Cripta", "Solaria"];
+      document.getElementById("new-seed").value =
+        words[Math.floor(Math.random() * words.length)] + "_" + Math.floor(100 + Math.random() * 899);
+    }
+
+    async function createCampaign() {
+      const name = document.getElementById("new-campaign-name").value.trim() || "Crónicas ASCII";
+      const seed = document.getElementById("new-seed").value.trim() || ("Mundo_" + Math.floor(Math.random() * 9999));
+      const biomeStyle = document.getElementById("new-biome-style").value;
+      const fogOfWar = document.getElementById("new-fog").value === "true";
+      const turnMode = document.getElementById("new-turn-mode").value === "true";
+
+      const freshCampaign = {
+        version: 2,
+        rev: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        campaignName: name,
+        seed,
+        biomeStyle,
+        fogOfWar,
+        exploredHex: emptyExploredHex(),
+        weather: "day",
+        turnMode,
+        turn: { round: 1, activePlayerId: null },
+        players: [],
+        entities: [],
+        mapOverrides: {},
+        lastPing: null,
+        logs: [{
+          id: "init",
+          ts: Date.now(),
+          type: "gm",
+          author: "Crónica",
+          text: `Ha nacido el mundo "${name}" (Semilla: ${seed}). ¡Que comience la aventura!`
+        }]
+      };
+
+      showScreen("loading");
+      document.getElementById("loading-msg").textContent = "Guardando el nuevo mundo en el servidor...";
+      try {
+        await writeRemoteState(freshCampaign);
+        gameState = freshCampaign;
+        currentSeedKey = "";
+        ensureWorldGenerated();
+        renderLobby();
+        showScreen("lobby");
+        playTone(520, 0.14);
+      } catch (err) {
+        Swal.fire("Error", "No se pudo guardar en npoint.io: " + err.message, "error");
+        showScreen("create");
+      }
+    }
+
+    async function refreshLobby() {
+      try {
+        const data = await fetchRemoteState();
+        if (!data || !data.seed) {
+          gameState = null;
+          showScreen("create");
+          return;
+        }
+        gameState = data;
+        ensureWorldGenerated();
+        renderLobby();
+      } catch (err) {
+        Swal.fire("Error", "No se pudo actualizar el lobby.", "error");
+      }
+    }
+
+    function renderLobby() {
+      if (!gameState) return;
+      document.getElementById("lobby-title").textContent = gameState.campaignName || "Campaña ASCII";
+      document.getElementById("lobby-seed").textContent = gameState.seed;
+      document.getElementById("lobby-round").textContent = (gameState.turn && gameState.turn.round) || 1;
+
+      const list = document.getElementById("lobby-alias-list");
+      const players = gameState.players || [];
+      document.getElementById("lobby-player-count").textContent = `${players.length} héroe${players.length === 1 ? "" : "s"}`;
+
+      if (players.length === 0) {
+        list.innerHTML = `<div style="grid-column:1/-1; padding:18px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:6px;">
+          Aún no hay personajes creados. Pulsa <strong>Añadir Nuevo Jugador</strong> o entra como <strong>Game Master</strong>.
+        </div>`;
+        return;
+      }
+
+      list.innerHTML = players.map(p => {
+        const online = isPlayerOnline(p);
+        return `
+          <div class="alias-card" onclick="enterAsPlayer('${escapeHtml(p.id)}')">
+            <div class="alias-head">
+              <div style="display:flex; align-items:center; gap:7px;">
+                <span class="alias-symbol" style="color:${escapeHtml(p.color)};">${escapeHtml(p.char || "@")}</span>
+                <div>
+                  <div style="font-weight:700; color:#fff;">${escapeHtml(p.name)}</div>
+                  <div style="font-size:11px; color:var(--muted);">${escapeHtml(p.role)} · Nv.${p.level || 1}</div>
+                </div>
+              </div>
+              <span class="status-dot ${online ? "status-online" : "status-offline"}" title="${online ? "En línea" : "Desconectado (en el mapa)"}"></span>
+            </div>
+            <div style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between;">
+              <span>❤️ ${p.hp}/${p.maxHp}</span>
+              <span>💧 ${p.mp}/${p.maxMp}</span>
+              <span>${online ? "Online" : "Offline"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function openAddPlayerModal() {
+      const classOptions = Object.keys(CLASSES).map(c => `<option value="${c}">${c}</option>`).join("");
+      const { value: formValues } = await Swal.fire({
+        title: "Nuevo Aventurero",
+        html: `
+          <div style="text-align:left; display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <label style="font-size:11px; color:#8a96ad;">ALIAS / NOMBRE DEL PERSONAJE</label>
+              <input id="sw-p-name" class="swal2-input" style="width:100%; margin:4px 0 0;" placeholder="Ej: Thorin, Lyra, Kael..." maxlength="22">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div>
+                <label style="font-size:11px; color:#8a96ad;">CLASE</label>
+                <select id="sw-p-class" class="swal2-select" style="width:100%; margin:4px 0 0;">${classOptions}</select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:#8a96ad;">SÍMBOLO EN MAPA</label>
+                <input id="sw-p-char" class="swal2-input" style="width:100%; margin:4px 0 0;" value="@" maxlength="1">
+              </div>
+            </div>
+            <div>
+              <label style="font-size:11px; color:#8a96ad;">COLOR DEL HÉROE</label>
+              <input id="sw-p-color" type="color" value="#38bdf8" style="width:100%; height:36px; margin-top:4px; padding:2px; cursor:pointer;">
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: "Crear y Entrar",
+        cancelButtonText: "Cancelar",
+        preConfirm: () => {
+          const name = document.getElementById("sw-p-name").value.trim();
+          if (!name) {
+            Swal.showValidationMessage("Escribe un alias para tu personaje");
+            return false;
+          }
+          return {
+            name,
+            role: document.getElementById("sw-p-class").value,
+            char: (document.getElementById("sw-p-char").value.trim() || "@")[0],
+            color: document.getElementById("sw-p-color").value
+          };
+        }
+      });
+
+      if (!formValues) return;
+
+      const tpl = CLASSES[formValues.role] || CLASSES.Guerrero;
+      const spawn = getDefaultSpawn();
+      const newId = "p_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+
+      const newPlayer = {
+        id: newId,
+        name: formValues.name,
+        role: formValues.role,
+        char: formValues.char,
+        color: formValues.color,
+        level: 1,
+        hp: tpl.hp, maxHp: tpl.hp,
+        mp: tpl.mp, maxMp: tpl.mp,
+        ac: tpl.ac,
+        gold: 25,
+        ap: 6, maxAp: 6,
+        stats: { ...tpl.stats },
+        inventory: [...tpl.items],
+        conditions: [],
+        x: spawn.x,
+        y: spawn.y,
+        lastSeen: Date.now()
+      };
+
+      const ok = await mutateState((st) => {
+        st.players.push(newPlayer);
+        revealAroundPlayerInState(st, newPlayer.x, newPlayer.y);
+        addLogEntry(st, "system", "Sistema", `${newPlayer.name} (${newPlayer.role}) se ha unido a la expedición.`);
+        // Si estamos en modo turnos y nadie tenía el turno activo, se lo damos
+        if (st.turnMode && (!st.turn.activePlayerId || !st.players.some(p => p.id === st.turn.activePlayerId && isPlayerOnline(p)))) {
+          st.turn.activePlayerId = newPlayer.id;
+        }
+      });
+
+      if (ok) {
+        if (session.role !== "gm") {
+          enterAsPlayer(newId);
+        } else {
+          renderAll();
+        }
+      }
+    }
+
+    async function enterAsPlayer(playerId) {
+      session.role = "player";
+      session.playerId = playerId;
+      showScreen("game");
+      if (!display) initDisplay();
+
+      await mutateState((st) => {
+        const p = st.players.find(pl => pl.id === playerId);
+        if (!p) return false;
+        p.lastSeen = Date.now();
+        revealAroundPlayerInState(st, p.x, p.y);
+        addLogEntry(st, "system", "Conexión", `${p.name} ha entrado en la mesa.`);
+        // Si el modo turnos estaba huérfano (nadie conectado tenía el turno), asignarlo
+        if (st.turnMode) {
+          const active = st.players.find(pl => pl.id === st.turn.activePlayerId);
+          if (!active || !isPlayerOnline(active) || active.hp <= 0) {
+            st.turn.activePlayerId = p.id;
+            p.ap = p.maxAp || 6;
+          }
+        }
+      });
+      startLoops();
+      playTone(440, 0.1);
+    }
+
+    async function enterAsGM() {
+      session.role = "gm";
+      session.playerId = null;
+      showScreen("game");
+      if (!display) initDisplay();
+      await forceSyncNow();
+      renderAll();
+      startLoops();
+      playTone(330, 0.12);
+    }
+
+    async function returnToLobby() {
+      stopLoops();
+      if (moveDebounceTimer) {
+        clearTimeout(moveDebounceTimer);
+        moveDebounceTimer = null;
+        await flushPendingMove();
+      }
+      // Si salimos como jugador, marcamos inmediatamente Offline (pero sigue en el mapa)
+      if (session.role === "player" && session.playerId) {
+        const leavingId = session.playerId;
+        await mutateState((st) => {
+          const p = st.players.find(pl => pl.id === leavingId);
+          if (p) {
+            p.lastSeen = 0;
+            addLogEntry(st, "system", "Desconexión", `${p.name} se ha desconectado (permanece en el mapa y no consume turnos).`);
+            // Si tenía el turno activo, pasamos automáticamente al siguiente jugador online
+            if (st.turnMode && st.turn && st.turn.activePlayerId === leavingId) {
+              advanceTurnInState(st);
+            }
+          }
+        }, true);
+      }
+      session.role = null;
+      session.playerId = null;
+      await refreshLobby();
+      showScreen("lobby");
+    }
+
+    /* =========================================================================
+       BOTÓN CLEAR CON DOBLE CONFIRMACIÓN OBLIGATORIA
+    ========================================================================= */
+    async function confirmClearCampaign() {
+      // 1ª Confirmación
+      const step1 = await Swal.fire({
+        title: "¿Borrar la partida actual?",
+        text: "Esto eliminará el mapa, todos los personajes, eventos del GM y el historial del bin compartido.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#b83232",
+        confirmButtonText: "Sí, quiero borrarla",
+        cancelButtonText: "Cancelar"
+      });
+      if (!step1.isConfirmed) return;
+
+      // 2ª Confirmación obligatoria
+      const step2 = await Swal.fire({
+        title: "⚠️ SEGUNDA CONFIRMACIÓN",
+        html: `<strong>¿Estás completamente seguro?</strong><br><br>Se perderá <u>TODO</u> el progreso de todos los jugadores de forma irreversible y podrás generar una partida nueva.`,
+        icon: "error",
+        showCancelButton: true,
+        confirmButtonColor: "#dc2626",
+        confirmButtonText: "SÍ, BORRAR TODO DEFINITIVAMENTE",
+        cancelButtonText: "No, conservar partida"
+      });
+      if (!step2.isConfirmed) return;
+
+      stopLoops();
+      showScreen("loading");
+      document.getElementById("loading-msg").textContent = "Vaciando el bin compartido...";
+      try {
+        await writeRemoteState({});
+        gameState = null;
+        currentSeedKey = "";
+        session.role = null;
+        session.playerId = null;
+        randomizeNewSeed();
+        showScreen("create");
+        Swal.fire("Bin limpiado", "La partida anterior ha sido eliminada. Ya puedes forjar un mundo nuevo.", "success");
+      } catch (err) {
+        Swal.fire("Error", "No se pudo vaciar el bin: " + err.message, "error");
+        bootApp();
+      }
+    }
+
+    /* =========================================================================
+       MOVIMIENTO DE JUGADORES Y SISTEMA DE TURNOS (SALTA OFFLINE)
+    ========================================================================= */
+    function canIMove() {
+      const me = getMe();
+      if (!me) return false;
+      if (me.hp <= 0) {
+        Swal.fire({ toast: true, position: "top", icon: "error", title: "Estás inconsciente (0 HP)", timer: 1800, showConfirmButton: false });
+        return false;
+      }
+      if (gameState.turnMode) {
+        if (gameState.turn.activePlayerId !== me.id) {
+          Swal.fire({ toast: true, position: "top", icon: "info", title: "Espera a tu turno para moverte", timer: 1600, showConfirmButton: false });
+          return false;
+        }
+        if ((me.ap || 0) <= 0) {
+          Swal.fire({ toast: true, position: "top", icon: "warning", title: "Sin Puntos de Acción (pulsa Fin Turno)", timer: 1800, showConfirmButton: false });
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function movePlayer(dx, dy) {
+      if (session.role !== "player" || !gameState) return;
+      if (!canIMove()) return;
+
+      const me = getMe();
+      const nx = me.x + dx;
+      const ny = me.y + dy;
+      if (nx < 0 || nx >= MAP_W || ny < 0 || ny >= MAP_H) return;
+
+      const tile = getTileAt(nx, ny);
+      if (!tile || !tile.walkable) {
+        playTone(130, 0.06, "sawtooth", 0.04);
+        return;
+      }
+
+      // Movimiento optimista local instantáneo
+      me.x = nx;
+      me.y = ny;
+      me.lastSeen = Date.now();
+      if (gameState.turnMode) me.ap = Math.max(0, (me.ap || 0) - 1);
+      pendingLocalPos = { x: nx, y: ny, ap: me.ap };
+
+      playTone(260 + Math.random() * 40, 0.04, "sine", 0.03);
+      renderMap();
+      renderSheet();
+      updateInspectorBar(nx, ny);
+
+      // Comprobar eventos visibles en la casilla inmediatamente para feedback local
+      const ent = (gameState.entities || []).find(e => e.x === nx && e.y === ny && !e.hidden);
+      if (ent) {
+        Swal.fire({
+          toast: true, position: "bottom", icon: "info",
+          title: `${ent.name}: ${ent.description || "Evento en esta casilla"}`,
+          timer: 4200, showConfirmButton: false
+        });
+      }
+
+      // Agrupamos pasos rápidos antes de escribir en npoint.io
+      if (moveDebounceTimer) clearTimeout(moveDebounceTimer);
+      moveDebounceTimer = setTimeout(flushPendingMove, 450);
+    }
+
+    async function flushPendingMove() {
+      moveDebounceTimer = null;
+      if (!pendingLocalPos || session.role !== "player") return;
+      const posToSave = { ...pendingLocalPos };
+      pendingLocalPos = null;
+
+      await mutateState((st) => {
+        const p = st.players.find(pl => pl.id === session.playerId);
+        if (!p) return false;
+        p.x = posToSave.x;
+        p.y = posToSave.y;
+        p.lastSeen = Date.now();
+        if (st.turnMode && typeof posToSave.ap === "number") p.ap = posToSave.ap;
+        revealAroundPlayerInState(st, p.x, p.y);
+
+        const t = getTileAt(p.x, p.y);
+        if (t && t.isPoi) {
+          addLogEntry(st, "system", "Exploración", `${p.name} ha llegado a ${t.name}.`);
+        }
+      }, true);
+    }
+
+    // Lógica clave de turnos: omite automáticamente a jugadores Offline o Caídos
+    function advanceTurnInState(st) {
+      if (!st.turn) st.turn = { round: 1, activePlayerId: null };
+      const players = st.players || [];
+      const eligible = players.filter(p => isPlayerOnline(p) && p.hp > 0);
+
+      if (eligible.length === 0) {
+        st.turn.activePlayerId = null;
+        addLogEntry(st, "system", "Turnos", "No hay héroes conectados y activos en este momento.");
+        return;
+      }
+
+      const currentIdx = eligible.findIndex(p => p.id === st.turn.activePlayerId);
+      let nextIdx = currentIdx + 1;
+      if (nextIdx >= eligible.length || currentIdx === -1) {
+        nextIdx = 0;
+        if (currentIdx !== -1) {
+          st.turn.round = (st.turn.round || 1) + 1;
+          addLogEntry(st, "gm", `Ronda ${st.turn.round}`, "Comienza una nueva ronda de acción.");
+        }
+      }
+
+      const nextPlayer = eligible[nextIdx];
+      st.turn.activePlayerId = nextPlayer.id;
+      nextPlayer.ap = nextPlayer.maxAp || 6;
+
+      const offlineCount = players.filter(p => !isPlayerOnline(p) && p.hp > 0).length;
+      const skipNote = offlineCount > 0 ? ` (${offlineCount} desconectado${offlineCount > 1 ? "s" : ""} omitido${offlineCount > 1 ? "s" : ""})` : "";
+      addLogEntry(st, "system", "Turno", `Turno de ${nextPlayer.name} (${nextPlayer.ap} PA).${skipNote}`);
+    }
+
+    async function endMyTurn() {
+      if (moveDebounceTimer) {
+        clearTimeout(moveDebounceTimer);
+        await flushPendingMove();
+      }
+      await mutateState((st) => {
+        if (!st.turnMode || st.turn.activePlayerId !== session.playerId) return false;
+        advanceTurnInState(st);
+      });
+      playTone(580, 0.1);
+    }
+
+    /* =========================================================================
+       CLICS EN MAPA (JUGADOR Y GAME MASTER)
+    ========================================================================= */
+    async function handleMapClick(x, y) {
+      if (!gameState) return;
+
+      if (session.role === "player") {
+        const me = getMe();
+        if (!me) return;
+        const dx = x - me.x;
+        const dy = y - me.y;
+        // Si hace clic en una casilla adyacente, mueve 1 paso
+        if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1 && (dx !== 0 || dy !== 0)) {
+          movePlayer(dx, dy);
+          return;
+        }
+        // Si hace clic en una entidad visible, muestra detalles
+        const ent = (gameState.entities || []).find(e => e.x === x && e.y === y && !e.hidden);
+        if (ent) {
+          Swal.fire({
+            title: `${ent.char} ${ent.name}`,
+            html: `<p>${escapeHtml(ent.description || "Sin descripción.")}</p>` +
+                  (ent.hp != null ? `<p><strong>Salud estimada:</strong> ${ent.hp}/${ent.maxHp || ent.hp} HP</p>` : ""),
+            icon: "info"
+          });
+        }
+        return;
+      }
+
+      // === HERRAMIENTAS DEL GAME MASTER ===
+      if (session.role === "gm") {
+        if (session.gmTool === "inspect") {
+          const p = (gameState.players || []).find(pl => pl.x === x && pl.y === y);
+          if (p) return gmEditPlayerModal(p.id);
+          const e = (gameState.entities || []).find(en => en.x === x && en.y === y);
+          if (e) return gmEditEntityModal(e.id);
+          // Casilla libre -> ofrecer invocar ahí
+          return gmSpawnModal(x, y);
+        }
+        if (session.gmTool === "spawn") {
+          return gmSpawnModal(x, y);
+        }
+        if (session.gmTool === "aoe") {
+          return gmAoeModal(x, y);
+        }
+        if (session.gmTool === "terrain") {
+          return gmPaintTerrain(x, y);
+        }
+        if (session.gmTool === "teleport") {
+          return gmTeleportTo(x, y);
+        }
+      }
+    }
+
+    /* =========================================================================
+       ACCIONES DEL JUGADOR (Descanso, Ping, Inventario)
+    ========================================================================= */
+    async function playerRest() {
+      const me = getMe();
+      if (!me) return;
+      await mutateState((st) => {
+        const p = st.players.find(pl => pl.id === me.id);
+        if (!p) return false;
+        p.hp = Math.min(p.maxHp, p.hp + 2);
+        p.mp = Math.min(p.maxMp, p.mp + 2);
+        p.lastSeen = Date.now();
+        addLogEntry(st, "system", p.name, `${p.name} toma un respiro y recupera +2 HP / +2 MP.`);
+      });
+      playTone(490, 0.12);
+    }
+
+    async function playerPing() {
+      const me = getMe();
+      if (!me) return;
+      await mutateState((st) => {
+        st.lastPing = { x: me.x, y: me.y, by: me.name, ts: Date.now() };
+        addLogEntry(st, "system", "Señal", `📍 ${me.name} señala su posición en (${me.x}, ${me.y}).`);
+      });
+      playTone(660, 0.1);
+    }
+
+    async function openInventoryModal() {
+      const me = getMe();
+      if (!me) return;
+      const itemsText = (me.inventory || []).join("\n");
+      const { value: result } = await Swal.fire({
+        title: `🎒 Equipo de ${me.name}`,
+        html: `
+          <div style="text-align:left;">
+            <label style="font-size:11px; color:#8a96ad;">ORO (MONEDAS)</label>
+            <input id="sw-inv-gold" type="number" class="swal2-input" style="width:100%; margin:4px 0 12px;" value="${me.gold || 0}">
+            <label style="font-size:11px; color:#8a96ad;">OBJETOS (UNO POR LÍNEA)</label>
+            <textarea id="sw-inv-items" class="swal2-textarea" style="width:100%; height:130px; margin:4px 0 0;">${escapeHtml(itemsText)}</textarea>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: "Guardar Equipo",
+        preConfirm: () => ({
+          gold: parseInt(document.getElementById("sw-inv-gold").value, 10) || 0,
+          items: document.getElementById("sw-inv-items").value.split("\n").map(s => s.trim()).filter(Boolean)
+        })
+      });
+      if (!result) return;
+      await mutateState((st) => {
+        const p = st.players.find(pl => pl.id === me.id);
+        if (!p) return false;
+        p.gold = result.gold;
+        p.inventory = result.items;
+        p.lastSeen = Date.now();
+      });
+    }
+
+    function centerInfo() {
+      const me = getMe();
+      if (!me) return;
+      const t = getTileAt(me.x, me.y);
+      Swal.fire({
+        toast: true, position: "bottom", icon: "info",
+        title: `Estás en (${me.x}, ${me.y}): ${t ? t.name : "Desconocido"}`,
+        timer: 2500, showConfirmButton: false
+      });
+    }
+
+    /* =========================================================================
+       HERRAMIENTAS DEL GAME MASTER
+    ========================================================================= */
+    async function setGmTool(tool) {
+      session.gmTool = tool;
+      ["inspect", "spawn", "aoe", "terrain", "teleport"].forEach(t => {
+        const btn = document.getElementById("gm-tool-" + t);
+        if (btn) btn.classList.toggle("btn-active", t === tool);
+      });
+
+      if (tool === "terrain") {
+        const opts = {};
+        TERRAIN_BRUSHES.forEach(b => opts[b.key] = b.label);
+        const { value: brush } = await Swal.fire({
+          title: "Selecciona Pincel de Terreno",
+          input: "select",
+          inputOptions: opts,
+          inputValue: session.gmBrush,
+          showCancelButton: true,
+          confirmButtonText: "Usar pincel"
+        });
+        if (brush) session.gmBrush = brush;
+      }
+
+      if (tool === "teleport") {
+        if (!gameState.players.length) {
+          Swal.fire("Sin jugadores", "No hay héroes en el mapa para mover.", "info");
+          return setGmTool("inspect");
+        }
+        const opts = {};
+        gameState.players.forEach(p => opts[p.id] = `${p.name} (${isPlayerOnline(p) ? "Online" : "Offline"})`);
+        const { value: pid } = await Swal.fire({
+          title: "Elegir Héroe a Teletransportar",
+          text: "Luego haz clic en cualquier casilla del mapa para moverlo ahí (incluso si está desconectado).",
+          input: "select",
+          inputOptions: opts,
+          showCancelButton: true,
+          confirmButtonText: "Seleccionar"
+        });
+        if (pid) session.gmTeleportTargetId = pid;
+        else setGmTool("inspect");
+      }
+    }
+
+    async function gmSpawnModal(x, y) {
+      const { value: data } = await Swal.fire({
+        title: `Invocar en (${x}, ${y})`,
+        html: `
+          <div style="text-align:left; display:flex; flex-direction:column; gap:8px;">
+            <input id="sw-e-name" class="swal2-input" style="width:100%; margin:0;" placeholder="Nombre (Ej: Trasgo Arquero, Cofre, Emboscada)">
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+              <div><label style="font-size:10px;color:#8a96ad;">SÍMBOLO</label><input id="sw-e-char" class="swal2-input" style="width:100%;margin:2px 0 0;" value="!" maxlength="1"></div>
+              <div><label style="font-size:10px;color:#8a96ad;">HP (OPCIONAL)</label><input id="sw-e-hp" type="number" class="swal2-input" style="width:100%;margin:2px 0 0;" value="15"></div>
+              <div><label style="font-size:10px;color:#8a96ad;">COLOR</label><input id="sw-e-color" type="color" value="#ff5555" style="width:100%;height:36px;margin-top:2px;"></div>
+            </div>
+            <textarea id="sw-e-desc" class="swal2-textarea" style="width:100%;height:70px;margin:0;" placeholder="Descripción o nota narrativa del evento..."></textarea>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px; cursor:pointer;">
+              <input id="sw-e-hidden" type="checkbox"> Oculto para los jugadores (solo visible para el GM)
+            </label>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: "Colocar en Mapa",
+        preConfirm: () => {
+          const name = document.getElementById("sw-e-name").value.trim();
+          if (!name) { Swal.showValidationMessage("Ponle un nombre a la entidad o evento"); return false; }
+          const hpRaw = document.getElementById("sw-e-hp").value;
+          const hp = hpRaw === "" ? null : parseInt(hpRaw, 10);
+          return {
+            name,
+            char: (document.getElementById("sw-e-char").value.trim() || "!")[0],
+            color: document.getElementById("sw-e-color").value,
+            hp, maxHp: hp,
+            description: document.getElementById("sw-e-desc").value.trim(),
+            hidden: document.getElementById("sw-e-hidden").checked
+          };
+        }
+      });
+      if (!data) return;
+
+      await mutateState((st) => {
+        if (!st.entities) st.entities = [];
+        st.entities.push({ id: "ent_" + Date.now(), x, y, ...data });
+        if (!data.hidden) {
+          addLogEntry(st, "gm", "Game Master", `Ha aparecido "${data.name}" en (${x}, ${y}). ${data.description}`);
+        }
+      });
+      playTone(300, 0.1);
+    }
+
+    async function gmEditEntityModal(entId) {
+      const ent = (gameState.entities || []).find(e => e.id === entId);
+      if (!ent) return;
+
+      const { value: res, isDenied } = await Swal.fire({
+        title: `Editar: ${ent.name}`,
+        html: `
+          <div style="text-align:left; display:flex; flex-direction:column; gap:8px;">
+            <div><label style="font-size:10px;color:#8a96ad;">HP ACTUAL</label>
+              <input id="sw-ee-hp" type="number" class="swal2-input" style="width:100%;margin:2px 0 0;" value="${ent.hp ?? ""}"></div>
+            <div><label style="font-size:10px;color:#8a96ad;">DESCRIPCIÓN</label>
+              <textarea id="sw-ee-desc" class="swal2-textarea" style="width:100%;height:70px;margin:2px 0 0;">${escapeHtml(ent.description || "")}</textarea></div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px;">
+              <input id="sw-ee-hidden" type="checkbox" ${ent.hidden ? "checked" : ""}> Oculto para jugadores
+            </label>
+          </div>
+        `,
+        showCancelButton: true,
+        showDenyButton: true,
+        confirmButtonText: "Guardar",
+        denyButtonText: "Eliminar del mapa",
+        preConfirm: () => ({
+          hp: document.getElementById("sw-ee-hp").value === "" ? null : parseInt(document.getElementById("sw-ee-hp").value, 10),
+          description: document.getElementById("sw-ee-desc").value.trim(),
+          hidden: document.getElementById("sw-ee-hidden").checked
+        })
+      });
+
+      if (isDenied) {
+        await mutateState((st) => {
+          st.entities = (st.entities || []).filter(e => e.id !== entId);
+          addLogEntry(st, "gm", "Game Master", `"${ent.name}" ha desaparecido del mapa.`);
+        });
+      } else if (res) {
+        await mutateState((st) => {
+          const target = (st.entities || []).find(e => e.id === entId);
+          if (!target) return false;
+          const wasHidden = target.hidden;
+          target.hp = res.hp;
+          target.description = res.description;
+          target.hidden = res.hidden;
+          if (wasHidden && !target.hidden) {
+            addLogEntry(st, "gm", "Game Master", `¡Se revela "${target.name}" en (${target.x}, ${target.y})! ${target.description}`);
+          }
+        });
+      }
+    }
+
+    // Edición directa de cualquier jugador (Online u Offline) para aplicar consecuencias
+    async function gmEditPlayerModal(playerId) {
+      const p = (gameState.players || []).find(pl => pl.id === playerId);
+      if (!p) return;
+      const online = isPlayerOnline(p);
+
+      const { value: res, isDenied } = await Swal.fire({
+        title: `👑 ${p.name} (${online ? "Online" : "Offline"})`,
+        html: `
+          <div style="text-align:left; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:11.5px; color:${online ? "#34d399" : "#fca5a5"};">
+              ${online ? "Jugador conectado actualmente." : "Jugador desconectado: no consume turnos, pero sufre todas las consecuencias que apliques."}
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+              <div><label style="font-size:10px;color:#8a96ad;">HP (Máx ${p.maxHp})</label>
+                <input id="sw-gp-hp" type="number" class="swal2-input" style="width:100%;margin:2px 0 0;" value="${p.hp}"></div>
+              <div><label style="font-size:10px;color:#8a96ad;">MP (Máx ${p.maxMp})</label>
+                <input id="sw-gp-mp" type="number" class="swal2-input" style="width:100%;margin:2px 0 0;" value="${p.mp}"></div>
+              <div><label style="font-size:10px;color:#8a96ad;">ORO</label>
+                <input id="sw-gp-gold" type="number" class="swal2-input" style="width:100%;margin:2px 0 0;" value="${p.gold || 0}"></div>
+            </div>
+            <div>
+              <label style="font-size:10px;color:#8a96ad;">ESTADOS ALTERADOS (separados por coma)</label>
+              <input id="sw-gp-cond" class="swal2-input" style="width:100%;margin:2px 0 0;" value="${escapeHtml((p.conditions || []).join(", "))}" placeholder="Ej: Envenenado, Aturdido, Sangrando">
+            </div>
+            <div>
+              <label style="font-size:10px;color:#8a96ad;">MOTIVO PARA EL DIARIO (OPCIONAL)</label>
+              <input id="sw-gp-reason" class="swal2-input" style="width:100%;margin:2px 0 0;" placeholder="Ej: Flecha de emboscada, poción curativa...">
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        showDenyButton: true,
+        confirmButtonText: "Aplicar Cambios",
+        denyButtonText: "Expulsar/Borrar Héroe",
+        preConfirm: () => ({
+          hp: parseInt(document.getElementById("sw-gp-hp").value, 10) || 0,
+          mp: parseInt(document.getElementById("sw-gp-mp").value, 10) || 0,
+          gold: parseInt(document.getElementById("sw-gp-gold").value, 10) || 0,
+          conditions: document.getElementById("sw-gp-cond").value.split(",").map(s => s.trim()).filter(Boolean),
+          reason: document.getElementById("sw-gp-reason").value.trim()
+        })
+      });
+
+      if (isDenied) {
+        const confirmDel = await Swal.fire({ title: `¿Eliminar a ${p.name}?`, icon: "warning", showCancelButton: true, confirmButtonColor: "#dc2626", confirmButtonText: "Eliminar" });
+        if (!confirmDel.isConfirmed) return;
+        await mutateState((st) => {
+          st.players = st.players.filter(pl => pl.id !== playerId);
+          addLogEntry(st, "gm", "Game Master", `${p.name} ha sido retirado de la campaña.`);
+        });
+        return;
+      }
+
+      if (!res) return;
+      await mutateState((st) => {
+        const target = st.players.find(pl => pl.id === playerId);
+        if (!target) return false;
+        const hpDiff = res.hp - target.hp;
+        target.hp = Math.max(0, Math.min(target.maxHp, res.hp));
+        target.mp = Math.max(0, Math.min(target.maxMp, res.mp));
+        target.gold = res.gold;
+        target.conditions = res.conditions;
+
+        const offTag = isPlayerOnline(target) ? "" : " [Offline]";
+        const reasonStr = res.reason ? ` (${res.reason})` : "";
+        if (hpDiff < 0) {
+          addLogEntry(st, "combat", "Consecuencia", `${target.name}${offTag} sufre ${Math.abs(hpDiff)} de daño${reasonStr}. HP: ${target.hp}/${target.maxHp}.`);
+        } else if (hpDiff > 0) {
+          addLogEntry(st, "gm", "Curación", `${target.name}${offTag} recupera +${hpDiff} HP${reasonStr}.`);
+        } else if (res.reason) {
+          addLogEntry(st, "gm", "Game Master", `${target.name}${offTag}: ${res.reason}`);
+        }
+      });
+    }
+
+    // Daño / Efecto en Área (Afecta tanto a jugadores Online como Offline dentro del radio)
+    async function gmAoeModal(x, y) {
+      const { value: aoe } = await Swal.fire({
+        title: `💥 Efecto en Área en (${x}, ${y})`,
+        html: `
+          <div style="text-align:left; display:flex; flex-direction:column; gap:8px;">
+            <input id="sw-aoe-name" class="swal2-input" style="width:100%;margin:0;" value="Bola de Fuego" placeholder="Ej: Derrumbe, Gas Tóxico, Tormenta">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div><label style="font-size:10px;color:#8a96ad;">RADIO (CASILLAS)</label>
+                <input id="sw-aoe-rad" type="number" class="swal2-input" style="width:100%;margin:2px 0 0;" value="4" min="0" max="20"></div>
+              <div><label style="font-size:10px;color:#8a96ad;">DAÑO (- para curar)</label>
+                <input id="sw-aoe-dmg" type="number" class="swal2-input" style="width:100%;margin:2px 0 0;" value="6"></div>
+            </div>
+            <div><label style="font-size:10px;color:#8a96ad;">ESTADO APLICADO (OPCIONAL)</label>
+              <input id="sw-aoe-cond" class="swal2-input" style="width:100%;margin:2px 0 0;" placeholder="Ej: Quemado, Envenenado"></div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: "Detonar en Mapa",
+        preConfirm: () => ({
+          name: document.getElementById("sw-aoe-name").value.trim() || "Evento de Área",
+          radius: parseInt(document.getElementById("sw-aoe-rad").value, 10) || 0,
+          dmg: parseInt(document.getElementById("sw-aoe-dmg").value, 10) || 0,
+          cond: document.getElementById("sw-aoe-cond").value.trim()
+        })
+      });
+      if (!aoe) return;
+
+      await mutateState((st) => {
+        const hits = [];
+        for (const p of (st.players || [])) {
+          if (Math.hypot(p.x - x, p.y - y) <= aoe.radius) {
+            p.hp = Math.max(0, Math.min(p.maxHp, p.hp - aoe.dmg));
+            if (aoe.cond && !p.conditions.includes(aoe.cond)) p.conditions.push(aoe.cond);
+            const tag = isPlayerOnline(p) ? "" : " [Offline]";
+            hits.push(`${p.name}${tag} (${p.hp}/${p.maxHp}HP)`);
+          }
+        }
+        // También daña entidades/monstruos con HP
+        for (const e of (st.entities || [])) {
+          if (e.hp != null && Math.hypot(e.x - x, e.y - y) <= aoe.radius) {
+            e.hp = Math.max(0, e.hp - aoe.dmg);
+            hits.push(`${e.name} (${e.hp}HP)`);
+          }
+        }
+        st.lastPing = { x, y, by: "GM", ts: Date.now() };
+        const actionWord = aoe.dmg >= 0 ? `causa ${aoe.dmg} de daño` : `cura ${Math.abs(aoe.dmg)} HP`;
+        addLogEntry(
+          st,
+          aoe.dmg >= 0 ? "combat" : "gm",
+          `💥 ${aoe.name}`,
+          `Impacta en (${x}, ${y}) radio ${aoe.radius} y ${actionWord}. Afectados: ${hits.length ? hits.join(", ") : "Ninguno"}.`
+        );
+      });
+      playTone(110, 0.22, "sawtooth", 0.08);
+    }
+
+    async function gmPaintTerrain(x, y) {
+      const brush = TERRAIN_BRUSHES.find(b => b.key === session.gmBrush);
+      if (!brush) return;
+      await mutateState((st) => {
+        if (!st.mapOverrides) st.mapOverrides = {};
+        const key = `${x},${y}`;
+        if (!brush.tile) delete st.mapOverrides[key];
+        else st.mapOverrides[key] = { ...brush.tile };
+      }, true);
+      playTone(380, 0.05);
+    }
+
+    async function gmTeleportTo(x, y) {
+      if (!session.gmTeleportTargetId) return;
+      const targetId = session.gmTeleportTargetId;
+      await mutateState((st) => {
+        const p = st.players.find(pl => pl.id === targetId);
+        if (!p) return false;
+        p.x = x;
+        p.y = y;
+        revealAroundPlayerInState(st, x, y);
+        addLogEntry(st, "gm", "Game Master", `${p.name} ha sido desplazado a (${x}, ${y}).`);
+      });
+      setGmTool("inspect");
+    }
+
+    async function gmQuickEncounter() {
+      const presets = [
+        { name: "Emboscada de Trasgos", char: "g", color: "#84cc16", hp: 14, desc: "Tres trasgos con cuchillos oxidados surgen de la maleza." },
+        { name: "Mercader Errante",     char: "$", color: "#fbbf24", hp: 20, desc: "Un carro cargado de pociones, mapas y baratijas sospechosas." },
+        { name: "Lobo Huargo Alfa",     char: "W", color: "#cbd5e1", hp: 26, desc: "Un lobo colosal acecha hambriento entre las sombras." },
+        { name: "Cofre Antiguo",        char: "≡", color: "#f59e0b", hp: null, desc: "Un cofre herrumbroso con cerradura rúnica." },
+        { name: "Dragón Joven",         char: "D", color: "#ef4444", hp: 85, desc: "Escamas carmesí y un olor penetrante a azufre." }
+      ];
+      const opts = {};
+      presets.forEach((p, idx) => opts[idx] = `${p.char} ${p.name}`);
+      const { value: idx } = await Swal.fire({
+        title: "⚡ Invocar Encuentro Cerca del Grupo",
+        input: "select",
+        inputOptions: opts,
+        showCancelButton: true,
+        confirmButtonText: "Invocar"
+      });
+      if (idx === undefined) return;
+      const chosen = presets[idx];
+
+      // Posicionar cerca de un jugador al azar o en el centro
+      const ref = gameState.players.length ? gameState.players[Math.floor(Math.random() * gameState.players.length)] : getDefaultSpawn();
+      let sx = ref.x, sy = ref.y;
+      for (let t = 0; t < 30; t++) {
+        const cx = Math.max(1, Math.min(MAP_W - 2, ref.x + Math.floor(Math.random() * 9) - 4));
+        const cy = Math.max(1, Math.min(MAP_H - 2, ref.y + Math.floor(Math.random() * 9) - 4));
+        const tile = getTileAt(cx, cy);
+        if (tile && tile.walkable && (cx !== ref.x || cy !== ref.y)) { sx = cx; sy = cy; break; }
+      }
+
+      await mutateState((st) => {
+        if (!st.entities) st.entities = [];
+        st.entities.push({
+          id: "ent_" + Date.now(), x: sx, y: sy,
+          name: chosen.name, char: chosen.char, color: chosen.color,
+          hp: chosen.hp, maxHp: chosen.hp, description: chosen.desc, hidden: false
+        });
+        st.lastPing = { x: sx, y: sy, by: "GM", ts: Date.now() };
+        addLogEntry(st, "gm", "Encuentro", `¡${chosen.name} aparece en (${sx}, ${sy})! ${chosen.desc}`);
+      });
+    }
+
+    async function gmToggleTurnMode() {
+      await mutateState((st) => {
+        st.turnMode = !st.turnMode;
+        if (st.turnMode) {
+          addLogEntry(st, "gm", "Modo Combate", "El GM ha activado el MODO POR TURNOS (los usuarios offline no gastan turno).");
+          advanceTurnInState(st);
+        } else {
+          st.turn.activePlayerId = null;
+          addLogEntry(st, "gm", "Exploración Libre", "El GM ha reactivado el movimiento libre.");
+        }
+      });
+    }
+
+    async function gmNextTurn() {
+      await mutateState((st) => {
+        if (!st.turnMode) st.turnMode = true;
+        advanceTurnInState(st);
+      });
+    }
+
+    async function gmToggleFog() {
+      await mutateState((st) => {
+        st.fogOfWar = !st.fogOfWar;
+        if (st.fogOfWar) {
+          for (const p of st.players) revealAroundPlayerInState(st, p.x, p.y);
+        }
+        addLogEntry(st, "system", "Visión", `Niebla de guerra ${st.fogOfWar ? "ACTIVADA" : "DESACTIVADA"} por el GM.`);
+      });
+    }
+
+    async function gmCycleWeather() {
+      await mutateState((st) => {
+        const idx = WEATHERS.findIndex(w => w.id === st.weather);
+        const next = WEATHERS[(idx + 1) % WEATHERS.length];
+        st.weather = next.id;
+        addLogEntry(st, "gm", "Ambiente", `El cielo cambia a: ${next.label}.`);
+      });
+    }
+
+    // Preparado para conectar una IA como Game Master opcional
+    function copyAIContext() {
+      if (!gameState) return;
+      const summary = {
+        campana: gameState.campaignName,
+        semilla: gameState.seed,
+        clima: gameState.weather,
+        modoTurnos: gameState.turnMode,
+        ronda: gameState.turn?.round || 1,
+        jugadores: (gameState.players || []).map(p => ({
+          alias: p.name,
+          clase: p.role,
+          estadoConexion: isPlayerOnline(p) ? "Online" : "Offline (vulnerable en mapa)",
+          hp: `${p.hp}/${p.maxHp}`,
+          mp: `${p.mp}/${p.maxMp}`,
+          posicion: [p.x, p.y],
+          terrenoActual: getTileAt(p.x, p.y)?.name,
+          estados: p.conditions
+        })),
+        entidadesActivas: (gameState.entities || []).map(e => ({
+          nombre: e.name, pos: [e.x, e.y], hp: e.hp, oculto: !!e.hidden, desc: e.description
+        })),
+        ultimosEventos: (gameState.logs || []).slice(-10).map(l => `[${l.author}] ${l.text}`)
+      };
+      const promptText = `Actúa como Game Master de rol clásico. Aquí tienes el estado actual del tablero ASCII:\n\n${JSON.stringify(summary, null, 2)}\n\nPropón la siguiente narración y, si procede, un evento o tirada para los jugadores.`;
+      navigator.clipboard.writeText(promptText).then(() => {
+        Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Contexto copiado para IA GM", timer: 2400, showConfirmButton: false });
+      });
+    }
+
+    /* =========================================================================
+       MOTOR DE DADOS Y CHAT COMPARTIDO
+    ========================================================================= */
+    async function rollDice(formula, label = "") {
+      const m = formula.trim().toLowerCase().match(/^(\d*)d(\d+)([+-]\d+)?$/);
+      if (!m) {
+        Swal.fire({ toast: true, position: "top-end", icon: "warning", title: "Formato inválido (usa Ej: 2d6+3)", timer: 2000, showConfirmButton: false });
+        return;
+      }
+      const count = Math.min(20, Math.max(1, parseInt(m[1] || "1", 10)));
+      const sides = Math.min(1000, Math.max(2, parseInt(m[2], 10)));
+      const mod = parseInt(m[3] || "0", 10);
+
+      const rolls = [];
+      let sum = 0;
+      for (let i = 0; i < count; i++) {
+        const r = Math.floor(Math.random() * sides) + 1;
+        rolls.push(r);
+        sum += r;
+      }
+      const total = sum + mod;
+      const crit = (count === 1 && sides === 20 && rolls[0] === 20) ? " 🌟 ¡CRÍTICO!" :
+                   (count === 1 && sides === 20 && rolls[0] === 1)  ? " 💀 ¡PIFIA!" : "";
+      const modStr = mod !== 0 ? (mod > 0 ? `+${mod}` : `${mod}`) : "";
+      const author = session.role === "gm" ? "👑 Game Master" : (getMe()?.name || "Jugador");
+
+      playTone(crit.includes("CRÍTICO") ? 740 : 420, 0.1);
+      await mutateState((st) => {
+        addLogEntry(st, "dice", author, `🎲 ${label ? label + " " : ""}[${count}d${sides}${modStr}] → (${rolls.join(" + ")})${modStr} = ${total}${crit}`);
+      });
+    }
+
+    function rollCustomDice() {
+      const val = document.getElementById("custom-dice").value.trim();
+      if (val) rollDice(val);
+    }
+
+    async function rollAdvantage(isAdv) {
+      const r1 = Math.floor(Math.random() * 20) + 1;
+      const r2 = Math.floor(Math.random() * 20) + 1;
+      const chosen = isAdv ? Math.max(r1, r2) : Math.min(r1, r2);
+      const author = session.role === "gm" ? "👑 Game Master" : (getMe()?.name || "Jugador");
+      playTone(460, 0.1);
+      await mutateState((st) => {
+        addLogEntry(st, "dice", author, `🎲 1d20 (${isAdv ? "Ventaja" : "Desventaja"}) → [${r1}, ${r2}] = ${chosen}`);
+      });
+    }
+
+    async function sendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      const isGM = session.role === "gm";
+      const type = isGM ? document.getElementById("chat-type").value : "chat";
+      const author = isGM ? "👑 Game Master" : (getMe()?.name || "Jugador");
+
+      await mutateState((st) => {
+        if (session.role === "player") {
+          const p = st.players.find(pl => pl.id === session.playerId);
+          if (p) p.lastSeen = Date.now();
+        }
+        addLogEntry(st, type, author, text);
+      });
+    }
+
+    /* =========================================================================
+       RENDERIZADO COMPLETO DE LA INTERFAZ DE JUEGO
+    ========================================================================= */
+    function renderAll() {
+      if (!gameState) return;
+      renderTopbar();
+      renderPartyList();
+      renderSheet();
+      renderMap();
+      renderLogs();
+      lucide.createIcons();
+    }
+
+    function renderTopbar() {
+      document.getElementById("hud-campaign").textContent = gameState.campaignName || "Crónicas ASCII";
+      const weather = WEATHERS.find(w => w.id === gameState.weather) || WEATHERS[0];
+      document.getElementById("hud-weather").textContent = weather.label;
+
+      const isGM = session.role === "gm";
+      const me = getMe();
+      const roleBadge = document.getElementById("hud-role-badge");
+      if (isGM) {
+        roleBadge.className = "badge badge-gm";
+        roleBadge.textContent = "👑 Game Master";
+      } else if (me) {
+        roleBadge.className = "badge";
+        roleBadge.innerHTML = `<span style="color:${escapeHtml(me.color)};">${escapeHtml(me.char)}</span> ${escapeHtml(me.name)}`;
+      }
+
+      // Barras según rol
+      document.getElementById("gm-toolbar").classList.toggle("hidden", !isGM);
+      document.getElementById("player-toolbar").classList.toggle("hidden", isGM);
+      document.getElementById("chat-type").classList.toggle("hidden", !isGM);
+
+      if (isGM) {
+        document.getElementById("btn-gm-turnmode").textContent = `⏱️ Turnos: ${gameState.turnMode ? "ON" : "OFF"}`;
+        document.getElementById("btn-gm-fog").textContent = `🌫️ Niebla: ${gameState.fogOfWar ? "ON" : "OFF"}`;
+      }
+
+      // Banner de Turnos
+      const turnBanner = document.getElementById("hud-turn-banner");
+      const endTurnBtn = document.getElementById("btn-end-turn");
+      if (gameState.turnMode) {
+        const activeP = (gameState.players || []).find(p => p.id === gameState.turn?.activePlayerId);
+        turnBanner.classList.remove("hidden");
+        turnBanner.textContent = activeP
+          ? `⚔️ Ronda ${gameState.turn.round || 1} · Turno: ${activeP.name} (${activeP.ap ?? 0} PA)`
+          : `⚔️ Ronda ${gameState.turn?.round || 1} · Esperando jugadores online`;
+        endTurnBtn.classList.toggle("hidden", !(me && activeP && activeP.id === me.id));
+      } else {
+        turnBanner.classList.add("hidden");
+        endTurnBtn.classList.add("hidden");
+      }
+    }
+
+    function renderPartyList() {
+      const container = document.getElementById("party-list");
+      const players = gameState.players || [];
+      const isGM = session.role === "gm";
+
+      if (players.length === 0) {
+        container.innerHTML = `<div style="color:var(--muted); font-size:11.5px; padding:6px;">Sin héroes aún.</div>`;
+        return;
+      }
+
+      container.innerHTML = players.map(p => {
+        const online = isPlayerOnline(p);
+        const isTurn = gameState.turnMode && gameState.turn?.activePlayerId === p.id;
+        const hpPct = Math.max(0, Math.min(100, (p.hp / (p.maxHp || 1)) * 100));
+        const mpPct = Math.max(0, Math.min(100, (p.mp / (p.maxMp || 1)) * 100));
+        const conds = (p.conditions || []).map(c => `<span class="tag-pill">${escapeHtml(c)}</span>`).join(" ");
+
+        return `
+          <div class="party-item ${isTurn ? "active-turn" : ""} ${online ? "" : "is-offline"}"
+               onclick="${isGM ? `gmEditPlayerModal('${escapeHtml(p.id)}')` : `inspectPlayerToast('${escapeHtml(p.id)}')`}"
+               title="${isGM ? "Clic para editar HP/Estados (GM)" : "Clic para ver ubicación"}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="color:${escapeHtml(p.color)}; font-weight:700;">${p.hp <= 0 ? "✝" : escapeHtml(p.char)}</span>
+                <strong style="color:#fff;">${escapeHtml(p.name)}</strong>
+              </div>
+              <span style="font-size:10.5px; color:${online ? "var(--emerald)" : "var(--muted)"};">
+                <span class="status-dot ${online ? "status-online" : "status-offline"}"></span>
+                ${online ? "Online" : "Offline"}
+              </span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted);">
+              <span>${escapeHtml(p.role)} · (${p.x},${p.y})</span>
+              <span>❤️ ${p.hp}/${p.maxHp} · 💧 ${p.mp}/${p.maxMp}</span>
+            </div>
+            <div class="bar-wrap"><div class="bar-fill bar-hp" style="width:${hpPct}%;"></div></div>
+            <div class="bar-wrap" style="height:4px;"><div class="bar-fill bar-mp" style="width:${mpPct}%;"></div></div>
+            ${conds ? `<div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:2px;">${conds}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function inspectPlayerToast(pid) {
+      const p = (gameState.players || []).find(pl => pl.id === pid);
+      if (!p) return;
+      const t = getTileAt(p.x, p.y);
+      Swal.fire({
+        toast: true, position: "bottom", icon: "info",
+        title: `${p.name} (${p.role}) en (${p.x}, ${p.y}) — ${t ? t.name : ""}`,
+        timer: 2600, showConfirmButton: false
+      });
+    }
+
+    function renderSheet() {
+      const panel = document.getElementById("sheet-panel");
+      if (session.role === "gm") {
+        const ents = gameState.entities || [];
+        panel.innerHTML = `
+          <div class="section-title">
+            <span>Entidades y Eventos (${ents.length})</span>
+            <span style="color:var(--muted); font-size:10px;">Clic para editar</span>
+          </div>
+          ${ents.length === 0
+            ? `<div style="color:var(--muted); font-size:11.5px;">Haz clic en el mapa o usa <strong>Invocar Entidad</strong> para poblar el mundo.</div>`
+            : ents.map(e => `
+                <div class="party-item" onclick="gmEditEntityModal('${escapeHtml(e.id)}')">
+                  <div style="display:flex; justify-content:space-between;">
+                    <span><strong style="color:${escapeHtml(e.color)};">${escapeHtml(e.char)}</strong> ${escapeHtml(e.name)}</span>
+                    <span style="font-size:10.5px; color:var(--muted);">(${e.x},${e.y}) ${e.hidden ? "👁️‍🗨️" : ""}</span>
+                  </div>
+                  ${e.hp != null ? `<div style="font-size:11px; color:#fca5a5;">❤️ ${e.hp}/${e.maxHp || e.hp} HP</div>` : ""}
+                </div>
+              `).join("")
+          }
+          <div class="section-title" style="margin-top:8px;"><span>Lugares del Mapa (${pois.length})</span></div>
+          <div style="font-size:11px; color:var(--muted); display:flex; flex-direction:column; gap:3px;">
+            ${pois.map(p => `<div><span style="color:${p.fg};">${p.char}</span> ${escapeHtml(p.name)} (${p.x},${p.y})</div>`).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      const me = getMe();
+      if (!me) {
+        panel.innerHTML = `<div style="color:var(--muted);">Personaje no encontrado en la partida.</div>`;
+        return;
+      }
+
+      const statsHtml = Object.entries(me.stats || {}).map(([k, v]) => {
+        const mod = statMod(v);
+        return `
+          <div class="stat-box" onclick="rollDice('1d20${mod}', 'Prueba de ${k}')" title="Clic para tirar 1d20${mod}">
+            <div class="stat-label">${k}</div>
+            <div class="stat-val">${v}</div>
+            <div class="stat-mod">${mod}</div>
+          </div>
+        `;
+      }).join("");
+
+      panel.innerHTML = `
+        <div class="section-title">
+          <span>Tu Ficha · ${escapeHtml(me.role)}</span>
+          <span style="color:var(--gold);">💰 ${me.gold || 0} oro</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; background:#10141c; padding:6px 8px; border-radius:5px; border:1px solid var(--border);">
+          <span>🛡️ CA: <strong>${me.ac || 12}</strong></span>
+          <span>⚡ PA: <strong>${gameState.turnMode ? (me.ap ?? 0) : "∞"}</strong></span>
+          <span>📍 <strong>${me.x},${me.y}</strong></span>
+        </div>
+        <div style="font-size:10.5px; color:var(--muted);">Clic en un atributo para lanzar 1d20 + mod:</div>
+        <div class="stats-grid">${statsHtml}</div>
+        <div class="section-title" style="margin-top:6px;">
+          <span>Mochila (${(me.inventory || []).length})</span>
+          <button class="btn-sm" style="padding:1px 6px; font-size:10px;" onclick="openInventoryModal()">Editar</button>
+        </div>
+        <ul style="margin:0; padding-left:16px; color:var(--muted); font-size:11.5px; line-height:1.5;">
+          ${(me.inventory || []).map(i => `<li>${escapeHtml(i)}</li>`).join("") || "<li>Vacía</li>"}
+        </ul>
+      `;
+    }
+
+    function renderLogs() {
+      const feed = document.getElementById("log-feed");
+      const logs = gameState.logs || [];
+      document.getElementById("log-count").textContent = `${logs.length} notas`;
+
+      const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 60;
+      feed.innerHTML = logs.map(l => {
+        const time = new Date(l.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        return `
+          <div class="log-entry type-${escapeHtml(l.type || "system")}">
+            <div class="log-meta">
+              <strong>${escapeHtml(l.author || "")}</strong>
+              <span>${time}</span>
+            </div>
+            <div>${escapeHtml(l.text)}</div>
+          </div>
+        `;
+      }).join("");
+
+      if (atBottom) feed.scrollTop = feed.scrollHeight;
+    }
+
+    /* =========================================================================
+       CONTROLES DE TECLADO
+    ========================================================================= */
+    window.addEventListener("keydown", (e) => {
+      if (session.role !== "player") return;
+      if (Swal.isVisible()) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      const map = {
+        ArrowUp: [0, -1], w: [0, -1], W: [0, -1],
+        ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
+        ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0],
+        ArrowRight: [1, 0], d: [1, 0], D: [1, 0]
+      };
+      const dir = map[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      movePlayer(dir[0], dir[1]);
+    });
+
+    // Arrancar al cargar la página
+    window.addEventListener("DOMContentLoaded", bootApp);
+  </script>
+</body>
+</html>
