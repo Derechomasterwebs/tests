@@ -6,19 +6,56 @@
   const NPOINT_URL = "https://api.npoint.io/f975a659b3c80828a75d";
   const STATIC_DATA_SRC = "comunity/foro.js";
 
-  // 1. Utilidades de usuario (adaptado a user-sync.js / localStorage)
+  // 1. Detección real de usuario (compatible con user-sync.js, localStorage y la píldora @usuario)
   function getCurrentUser() {
-    if (window.UserSync && typeof window.UserSync.getUser === "function") {
-      return window.UserSync.getUser();
+    if (window.UserSync) {
+      if (typeof window.UserSync.getUser === "function") {
+        const u = window.UserSync.getUser();
+        if (u) return typeof u === "object" ? (u.username || u.user || u.name || u.id) : String(u);
+      }
+      if (window.UserSync.currentUser) {
+        const u = window.UserSync.currentUser;
+        return typeof u === "object" ? (u.username || u.user || u.name) : String(u);
+      }
     }
-    try {
-      const raw = localStorage.getItem("user_sync_data") || localStorage.getItem("portal_user");
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return parsed.username || parsed.user || parsed.nombre || (typeof parsed === "string" ? parsed : null);
-    } catch {
-      return localStorage.getItem("username") || null;
+
+    // Buscar en localStorage cualquier clave usada por user-sync.js
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      if (/user|sync|auth|perfil|cuenta|session/i.test(key)) {
+        const val = localStorage.getItem(key);
+        if (!val) continue;
+        try {
+          const parsed = JSON.parse(val);
+          if (typeof parsed === "string" && parsed.trim() && parsed.length < 40) {
+            return parsed.replace(/^@/, "").trim();
+          }
+          if (parsed && typeof parsed === "object") {
+            const candidate = parsed.username || parsed.user || parsed.usuario || parsed.nombre || parsed.name;
+            if (candidate && typeof candidate === "string") {
+              return candidate.replace(/^@/, "").trim();
+            }
+          }
+        } catch {
+          if (val.trim().length > 1 && val.trim().length < 40 && !val.includes("{")) {
+            return val.replace(/^@/, "").trim();
+          }
+        }
+      }
     }
+
+    // Respaldo infalible: leer el texto "@usuario" de la píldora inferior izquierda de user-sync.js
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const match = node.nodeValue && node.nodeValue.match(/^\s*@([a-zA-Z0-9_.-]+)\s*$/);
+      if (match && match[1]) {
+        return match[1];
+      }
+    }
+
+    return null;
   }
 
   function escapeHTML(str) {
@@ -33,7 +70,7 @@
     const safe = escapeHTML(text);
     const urlRegex = /(https?:\/\/[^\s<]+)/g;
     return safe.replace(urlRegex, (url) => {
-      return `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;word-break:break-all;">${url}</a>`;
+      return `<a href="${url}" target="_blank" rel="ugc nofollow noopener noreferrer" style="color:inherit;text-decoration:underline;word-break:break-all;">${url}</a>`;
     });
   }
 
@@ -114,7 +151,7 @@
     return current;
   }
 
-  // 3. Estilos (incluyendo la píldora negra inferior derecha)
+  // 3. Estilos
   function injectStyles() {
     if (document.getElementById("comunity-plugin-styles")) return;
     const style = document.createElement("style");
@@ -158,8 +195,10 @@
 
       .cp-container {
         max-width: 860px;
-        margin: 24px auto 80px;
+        margin: 28px auto 60px;
         padding: 0 16px;
+        width: 100%;
+        box-sizing: border-box;
       }
       .cp-card {
         background: var(--card-bg, #ffffff);
@@ -303,7 +342,53 @@
     document.body.appendChild(pill);
   }
 
-  // 5. Renderizar bloque "Últimos temas" debajo de "Últimas modificaciones" en portada
+  // 5. Montar la vista sin destruir ni el footer ni las píldoras flotantes
+  function mountViewContainer(container) {
+    const existing = document.getElementById("cp-main-view");
+    if (existing) existing.remove();
+    container.id = "cp-main-view";
+
+    const footer = document.querySelector("footer");
+    const main = document.querySelector("main");
+
+    if (main) {
+      // Ocultar hijos directos de <main> excepto el footer si estuviera dentro de <main>
+      Array.from(main.children).forEach((child) => {
+        if (child.tagName !== "FOOTER" && child.id !== "cp-main-view") {
+          child.style.display = "none";
+        }
+      });
+      if (footer && footer.parentElement === main) {
+        main.insertBefore(container, footer);
+      } else {
+        main.appendChild(container);
+      }
+    } else {
+      // Si no hay <main>, ocultar contenedores de portada respetando footer, scripts y píldoras fixed
+      Array.from(document.body.children).forEach((child) => {
+        if (
+          child.tagName === "FOOTER" ||
+          child.tagName === "SCRIPT" ||
+          child.tagName === "STYLE" ||
+          child.id === "cp-right-pill" ||
+          child.id === "cp-main-view"
+        ) {
+          return;
+        }
+        const st = window.getComputedStyle(child);
+        if (st.position === "fixed") return;
+        child.style.display = "none";
+      });
+
+      if (footer && footer.parentElement === document.body) {
+        document.body.insertBefore(container, footer);
+      } else {
+        document.body.appendChild(container);
+      }
+    }
+  }
+
+  // 6. Renderizar bloque "Últimos temas" debajo de "Últimas modificaciones" en portada
   function renderHomeLatestTopics(allForo) {
     const topics = allForo.filter((m) => !m.parent_id).slice(-5).reverse();
     if (!topics.length) return;
@@ -339,7 +424,7 @@
     modBlock.insertAdjacentElement("afterend", clone);
   }
 
-  // 6. Vistas dinámicas en index.html (?foro=, ?foro=ID, ?acortador, ?l=CODE)
+  // 7. Vistas dinámicas en index.html (?foro=, ?foro=ID, ?acortador, ?l=CODE)
   async function handleRoutes() {
     const params = new URLSearchParams(window.location.search);
     const hasForo = params.has("foro");
@@ -354,7 +439,6 @@
       return;
     }
 
-    const mainTarget = document.querySelector("main") || document.body;
     const container = document.createElement("div");
     container.className = "cp-container";
 
@@ -383,8 +467,7 @@
             </div>
           </div>`;
       }
-      mainTarget.innerHTML = "";
-      mainTarget.appendChild(container);
+      mountViewContainer(container);
       return;
     }
 
@@ -407,8 +490,7 @@
             `}
           </div>
         </div>`;
-      mainTarget.innerHTML = "";
-      mainTarget.appendChild(container);
+      mountViewContainer(container);
 
       const form = document.getElementById("cp-short-form");
       if (form) {
@@ -453,8 +535,7 @@
             <h2>Tema no encontrado</h2>
             <a href="?foro=" class="cp-btn" style="margin-top:12px;">Volver al foro</a>
           </div>`;
-        mainTarget.innerHTML = "";
-        mainTarget.appendChild(container);
+        mountViewContainer(container);
         return;
       }
 
@@ -495,8 +576,7 @@
           `}
         </div>`;
 
-      mainTarget.innerHTML = "";
-      mainTarget.appendChild(container);
+      mountViewContainer(container);
 
       const chatBox = document.getElementById("cp-chat-box");
       chatBox.scrollTop = chatBox.scrollHeight;
@@ -577,8 +657,7 @@
         <div>${topicsHTML}</div>
       </div>`;
 
-    mainTarget.innerHTML = "";
-    mainTarget.appendChild(container);
+    mountViewContainer(container);
 
     document.getElementById("cp-toggle-new")?.addEventListener("click", () => {
       const f = document.getElementById("cp-new-topic-form");
@@ -613,10 +692,26 @@
     });
   }
 
+  // 8. Re-evaluar si el usuario inicia o cierra sesión en vivo desde la píldora de user-sync.js
+  function watchSessionChanges() {
+    let lastUser = getCurrentUser();
+    setInterval(() => {
+      const nowUser = getCurrentUser();
+      if (nowUser !== lastUser) {
+        lastUser = nowUser;
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("foro") || params.has("acortador")) {
+          handleRoutes();
+        }
+      }
+    }, 800);
+  }
+
   function initPlugin() {
     injectStyles();
     createRightPill();
     handleRoutes();
+    watchSessionChanges();
   }
 
   if (document.readyState === "loading") {
