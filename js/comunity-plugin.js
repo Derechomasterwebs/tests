@@ -1,6 +1,6 @@
 /**
- * Plugin de Foro (estilo chat) + Acortador de Enlaces con pantalla intermedia
- * Conectado nativamente a window.TestMasterUser (js/user-sync.js)
+- Plugin de Foro (estilo chat) + Acortador de Enlaces con pantalla intermedia
+- Conectado nativamente a window.TestMasterUser (js/user-sync.js)
  */
 (function () {
   'use strict';
@@ -159,6 +159,38 @@
         width: 1px;
         height: 14px;
         background: rgba(255,255,255,0.25);
+      }
+
+      /* Recuadro independiente en la portada */
+      #cp-home-topics {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        background: var(--surface, #ffffff);
+        color: var(--text, #212529);
+        border: 1px solid var(--border, #dee2e6);
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        padding: 16px 20px;
+        margin-top: 20px;
+        clear: both;
+      }
+      #cp-home-topics .cp-home-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 0;
+        text-decoration: none;
+        color: inherit;
+        border-bottom: 1px solid var(--border, rgba(148,163,184,0.2));
+      }
+      #cp-home-topics .cp-home-row:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+      #cp-home-topics .cp-home-row:hover strong {
+        color: var(--accent, #0d6efd);
       }
 
       .cp-container {
@@ -345,56 +377,69 @@
     }
   }
 
-  // 6. Renderizar bloque "Últimos temas" debajo de "Últimas modificaciones" en portada
+  // 6. Renderizar bloque independiente "Últimos temas del foro" debajo de los bloques de portada
   function renderHomeLatestTopics(allForo, attempt = 0) {
     const topics = allForo.filter((m) => !m.parent_id).slice(-5).reverse();
     if (!topics.length || document.getElementById("cp-home-topics")) return;
 
+    const homeContainer = document.querySelector(".container");
     const headings = Array.from(document.querySelectorAll("*")).filter(
       (el) => el.children.length === 0 && /últimas modificaciones/i.test(el.textContent)
     );
-    const modBlock = headings[0]?.closest("section, div[class]");
 
-    if (!modBlock && attempt < 5) {
+    if (!headings.length && !homeContainer && attempt < 5) {
       setTimeout(() => renderHomeLatestTopics(allForo, attempt + 1), 250);
       return;
     }
 
-    const block = document.createElement("div");
+    const block = document.createElement("section");
     block.id = "cp-home-topics";
-    if (modBlock) {
-      block.className = modBlock.className;
-      block.style.marginTop = "16px";
-    } else {
-      block.style.cssText =
-        "background:var(--surface,#fff);padding:18px 20px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-top:20px;";
-    }
 
     const rowsHTML = topics
       .map((t) => {
         const repliesCount = allForo.filter((m) => m.parent_id === t.id).length;
         return `
-        <a href="?foro=${encodeURIComponent(t.id)}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;text-decoration:none;color:inherit;border-bottom:1px solid rgba(148,163,184,0.15);">
-          <span>💬 <strong>${escapeHTML(t.titulo)}</strong> <small style="opacity:.65;">(@${escapeHTML(t.autor)} · ${repliesCount} resp.)</small></span>
-          <span style="font-size:.8rem;opacity:.65;">${formatTime(t.fecha)}</span>
+        <a class="cp-home-row" href="?foro=${encodeURIComponent(t.id)}">
+          <span>💬 <strong>${escapeHTML(t.titulo)}</strong> <small style="opacity:.68;">(@${escapeHTML(t.autor)} · ${repliesCount} resp.)</small></span>
+          <span style="font-size:.8rem;opacity:.68;white-space:nowrap;">${formatTime(t.fecha)}</span>
         </a>
       `;
       })
       .join("");
 
     block.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:0.78rem;font-weight:700;letter-spacing:.05em;opacity:.7;text-transform:uppercase;">💬 Últimos temas del foro</span>
-        <a href="?foro=" style="font-size:0.82rem;color:var(--accent,#0d6efd);text-decoration:none;">Ver todos →</a>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:0.78rem;font-weight:700;letter-spacing:.05em;opacity:.72;text-transform:uppercase;">💬 Últimos temas del foro</span>
+        <a href="?foro=" style="font-size:0.82rem;color:var(--accent,#0d6efd);text-decoration:none;font-weight:500;">Ver todos →</a>
       </div>
       <div>${rowsHTML}</div>
     `;
 
-    if (modBlock) {
-      modBlock.insertAdjacentElement("afterend", block);
+    // Buscar el hijo directo de .container (o de body) que contiene "Últimas modificaciones"
+    // para insertar el nuevo recuadro como hermano independiente justo debajo, nunca dentro.
+    let anchor = null;
+    if (headings[0]) {
+      let node = headings[0];
+      const stopParent = homeContainer || document.body;
+      while (node && node.parentElement && node.parentElement !== stopParent) {
+        node = node.parentElement;
+      }
+      if (node && node.parentElement === stopParent) {
+        anchor = node;
+      }
+    }
+
+    if (anchor) {
+      anchor.insertAdjacentElement("afterend", block);
+    } else if (homeContainer) {
+      homeContainer.appendChild(block);
     } else {
-      const homeContainer = document.querySelector(".container");
-      if (homeContainer) homeContainer.appendChild(block);
+      const footer = document.querySelector("footer");
+      if (footer) {
+        document.body.insertBefore(block, footer);
+      } else {
+        document.body.appendChild(block);
+      }
     }
   }
 
