@@ -1,0 +1,31 @@
+name: Archivar Foro y Enlaces
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archivar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ejecutar archivado y purga (>4h)
+        run: python scripts/archivar_foro.py
+
+      - name: Guardar cambios en comunity/foro.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add comunity/foro.js
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: archivar mensajes del foro y enlaces"
+            git push
+          fi
