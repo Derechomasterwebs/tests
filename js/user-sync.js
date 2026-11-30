@@ -10,6 +10,8 @@
     STORAGE_DIRTY_KEY: 'tm_user_dirty',
     DEBOUNCE_MS: 1000,
     HOT_CACHE_TTL_MS: 5000,
+    ROUTE_POLL_MS: 1500,
+    HEARTBEAT_MS: 15000,
     MAX_HISTORY: 15,
     MAX_SEARCHES: 10,
     MAX_OPS: 50
@@ -22,7 +24,9 @@
     isSyncing: false,
     hasPendingPush: false,
     lastHotFetchAt: 0,
-    lastHotUsers: null
+    lastHotUsers: null,
+    lastTrackedUrl: '',
+    lastTrackedTitle: ''
   };
 
   // --- UTILIDADES CRYPTO Y OPERACIONES ---
@@ -204,7 +208,6 @@
       myRecord.ops = [...(myRecord.ops || []), makeOpId()].slice(-CONFIG.MAX_OPS);
       myRecord.updatedAt = Date.now();
 
-      // Si estamos cerrando página (keepalive) o acabamos de leer el bin hace <5s, usamos caché caliente para no perder el hilo
       const latestHot = await fetchHotBin(!useKeepalive && !immediate);
       latestHot.users = latestHot.users || {};
       latestHot.users[myAlias] = mergeUserRecord(latestHot.users[myAlias], myRecord);
@@ -234,7 +237,6 @@
       updateBadgeStatus('error');
     } finally {
       state.isSyncing = false;
-      // Si entraron cambios nuevos mientras subía el anterior, lanzamos otra ronda
       if (state.hasPendingPush && !useKeepalive) {
         schedulePush({ immediate: true });
       }
@@ -321,6 +323,8 @@
     clearTimeout(state.syncTimer);
     setDirty(false);
     state.currentUser = null;
+    state.lastTrackedUrl = '';
+    state.lastTrackedTitle = '';
     localStorage.removeItem(CONFIG.STORAGE_SESSION_KEY);
     renderUI();
     emit('tm:user-updated', null);
@@ -336,12 +340,58 @@
     if (!rec) return;
     const url = location.pathname + location.search;
     const title = document.title || url;
+
+    state.lastTrackedUrl = url;
+    state.lastTrackedTitle = title;
+
     rec.core.history = [
       { url, title, ts: Date.now() },
       ...(rec.core.history || []).filter(item => item.url !== url)
     ].slice(0, CONFIG.MAX_HISTORY);
     rec.updatedAt = Date.now();
     schedulePush({ immediate });
+  }
+
+  // --- DETECCIÓN AUTOMÁTICA DE CAMBIO DE TEMA / PESTAÑA SIN RECARGAR (SPA) ---
+  function checkRouteOrTitleChange() {
+    if (!state.currentUser) return;
+    const currentUrl = location.pathname + location.search;
+    const currentTitle = document.title || currentUrl;
+
+    if (currentUrl !== state.lastTrackedUrl || currentTitle !== state.lastTrackedTitle) {
+      recordVisit(false);
+    }
+  }
+
+  function startRouteWatcher() {
+    // 1. Interceptar pushState / replaceState de tu SPA (puntes.html?asig=...&tema=...)
+    const origPush = history.pushState;
+    const origReplace = history.replaceState;
+
+    history.pushState = function (...args) {
+      const res = origPush.apply(this, args);
+      setTimeout(checkRouteOrTitleChange, 150);
+      return res;
+    };
+
+    history.replaceState = function (...args) {
+      const res = origReplace.apply(this, args);
+      setTimeout(checkRouteOrTitleChange, 150);
+      return res;
+    };
+
+    window.addEventListener('popstate', () => setTimeout(checkRouteOrTitleChange, 150));
+    window.addEventListener('hashchange', () => setTimeout(checkRouteOrTitleChange, 150));
+
+    // 2. Vigilar cambios de URL o título cada 1.5s sin tocar red ni DOM si no cambió nada
+    setInterval(checkRouteOrTitleChange, CONFIG.ROUTE_POLL_MS);
+
+    // 3. Latido de seguridad cada 15s por si quedó algo pendiente en cola
+    setInterval(() => {
+      if (state.currentUser && state.hasPendingPush && !state.isSyncing) {
+        flushPush({ immediate: true });
+      }
+    }, CONFIG.HEARTBEAT_MS);
   }
 
   function saveBookmark(customNote = '') {
@@ -595,10 +645,15 @@
   };
 
   // --- ARRANQUE ---
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { injectUI(); syncPull(); });
-  } else {
+  function initAll() {
     injectUI();
+    startRouteWatcher();
     syncPull();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
   }
 })();
