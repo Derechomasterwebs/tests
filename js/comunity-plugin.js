@@ -45,13 +45,19 @@
       }
     }
 
-    // Respaldo infalible: leer el texto "@usuario" de la píldora inferior izquierda de user-sync.js
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      const match = node.nodeValue && node.nodeValue.match(/^\s*@([a-zA-Z0-9_.-]+)\s*$/);
-      if (match && match[1]) {
-        return match[1];
+    // Respaldo: leer "@usuario" SOLO fuera del contenedor del foro/portada para evitar falsos positivos
+    if (document.body) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (parent && parent.closest("#cp-main-view, #cp-home-topics, #cp-right-pill, .container")) {
+          continue;
+        }
+        const match = node.nodeValue && node.nodeValue.match(/^\s*@([a-zA-Z0-9_.-]+)\s*$/);
+        if (match && match[1]) {
+          return match[1];
+        }
       }
     }
 
@@ -151,7 +157,7 @@
     return current;
   }
 
-  // 3. Estilos
+  // 3. Estilos integrados con las variables de index.html y darkmode.js
   function injectStyles() {
     if (document.getElementById("comunity-plugin-styles")) return;
     const style = document.createElement("style");
@@ -194,28 +200,22 @@
       }
 
       .cp-container {
-        max-width: 860px;
-        margin: 28px auto 60px;
-        padding: 0 16px;
         width: 100%;
+        max-width: 860px;
+        margin: 0 auto 40px;
         box-sizing: border-box;
       }
       .cp-card {
-        background: var(--card-bg, #ffffff);
-        color: var(--text-color, #1e293b);
-        border: 1px solid var(--border-color, #e2e8f0);
-        border-radius: 14px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        background: var(--surface, #ffffff);
+        color: var(--text, #212529);
+        border: 1px solid var(--border, #dee2e6);
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.05);
         overflow: hidden;
-      }
-      body.dark-mode .cp-card {
-        --card-bg: #1e293b;
-        --text-color: #f1f5f9;
-        --border-color: #334155;
       }
       .cp-header {
         padding: 16px 20px;
-        border-bottom: 1px solid var(--border-color, #e2e8f0);
+        border-bottom: 1px solid var(--border, #dee2e6);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -223,7 +223,7 @@
         flex-wrap: wrap;
       }
       .cp-btn {
-        background: #0d6efd;
+        background: var(--accent, #0d6efd);
         color: #fff !important;
         border: none;
         padding: 8px 14px;
@@ -236,11 +236,11 @@
         align-items: center;
         gap: 6px;
       }
-      .cp-btn:hover { background: #0b5ed7; }
+      .cp-btn:hover { opacity: 0.92; }
       .cp-btn-sec {
         background: transparent;
         color: inherit !important;
-        border: 1px solid var(--border-color, #cbd5e1);
+        border: 1px solid var(--border, #dee2e6);
       }
       .cp-btn-sec:hover { background: rgba(148,163,184,0.12); }
 
@@ -250,24 +250,25 @@
         justify-content: space-between;
         align-items: center;
         padding: 14px 20px;
-        border-bottom: 1px solid var(--border-color, #e2e8f0);
+        border-bottom: 1px solid var(--border, #dee2e6);
         text-decoration: none;
         color: inherit;
         transition: background .15s;
       }
+      .cp-topic-row:last-child { border-bottom: none; }
       .cp-topic-row:hover { background: rgba(13,110,253,0.04); }
       .cp-topic-title { font-weight: 600; font-size: 1rem; margin-bottom: 3px; }
-      .cp-topic-meta { font-size: 0.8rem; opacity: 0.7; }
+      .cp-topic-meta { font-size: 0.8rem; color: var(--muted, #6c757d); }
 
       /* Vista Chat (Hilo) */
       .cp-chat-box {
         padding: 20px;
-        max-height: 62vh;
+        max-height: 60vh;
         overflow-y: auto;
         display: flex;
         flex-direction: column;
         gap: 12px;
-        background: rgba(148,163,184,0.05);
+        background: rgba(148,163,184,0.06);
       }
       .cp-msg {
         max-width: 78%;
@@ -277,16 +278,16 @@
         line-height: 1.45;
         position: relative;
         box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-        background: var(--card-bg, #fff);
-        border: 1px solid var(--border-color, #e2e8f0);
+        background: var(--surface, #fff);
+        border: 1px solid var(--border, #dee2e6);
         align-self: flex-start;
         border-bottom-left-radius: 4px;
       }
       .cp-msg.mine {
         align-self: flex-end;
-        background: #0d6efd;
+        background: var(--accent, #0d6efd);
         color: #fff;
-        border-color: #0d6efd;
+        border-color: var(--accent, #0d6efd);
         border-bottom-left-radius: 14px;
         border-bottom-right-radius: 4px;
       }
@@ -306,13 +307,13 @@
         display: flex;
         gap: 10px;
         padding: 14px 20px;
-        border-top: 1px solid var(--border-color, #e2e8f0);
+        border-top: 1px solid var(--border, #dee2e6);
       }
       .cp-input {
         flex: 1;
         padding: 10px 14px;
         border-radius: 8px;
-        border: 1px solid var(--border-color, #cbd5e1);
+        border: 1px solid var(--border, #dee2e6);
         background: transparent;
         color: inherit;
         font-family: inherit;
@@ -322,8 +323,8 @@
         padding: 12px 20px;
         text-align: center;
         font-size: 0.88rem;
-        opacity: 0.8;
-        border-top: 1px solid var(--border-color, #e2e8f0);
+        color: var(--muted, #6c757d);
+        border-top: 1px solid var(--border, #dee2e6);
       }
     `;
     document.head.appendChild(style);
@@ -342,67 +343,71 @@
     document.body.appendChild(pill);
   }
 
-  // 5. Montar la vista sin destruir ni el footer ni las píldoras flotantes
+  // 5. Montar la vista ocultando solo .container y respetando <footer> y píldoras fixed
   function mountViewContainer(container) {
     const existing = document.getElementById("cp-main-view");
     if (existing) existing.remove();
     container.id = "cp-main-view";
 
-    const footer = document.querySelector("footer");
-    const main = document.querySelector("main");
+    const isFooter = (el) =>
+      el.tagName === "FOOTER" ||
+      /footer/i.test(el.className || "") ||
+      /derechos reservados/i.test(el.textContent || "");
 
-    if (main) {
-      // Ocultar hijos directos de <main> excepto el footer si estuviera dentro de <main>
-      Array.from(main.children).forEach((child) => {
-        if (child.tagName !== "FOOTER" && child.id !== "cp-main-view") {
-          child.style.display = "none";
-        }
-      });
-      if (footer && footer.parentElement === main) {
-        main.insertBefore(container, footer);
-      } else {
-        main.appendChild(container);
+    const homeContainer = document.querySelector(".container");
+    if (homeContainer) {
+      homeContainer.style.display = "none";
+      homeContainer.insertAdjacentElement("afterend", container);
+      return;
+    }
+
+    // Respaldo si cambiara la estructura de index.html
+    const footer = Array.from(document.body.children).find(isFooter);
+    Array.from(document.body.children).forEach((child) => {
+      if (
+        isFooter(child) ||
+        child.tagName === "SCRIPT" ||
+        child.tagName === "STYLE" ||
+        child.id === "cp-right-pill" ||
+        child.id === "cp-main-view"
+      ) {
+        return;
       }
+      if (window.getComputedStyle(child).position === "fixed") return;
+      child.style.display = "none";
+    });
+
+    if (footer) {
+      document.body.insertBefore(container, footer);
     } else {
-      // Si no hay <main>, ocultar contenedores de portada respetando footer, scripts y píldoras fixed
-      Array.from(document.body.children).forEach((child) => {
-        if (
-          child.tagName === "FOOTER" ||
-          child.tagName === "SCRIPT" ||
-          child.tagName === "STYLE" ||
-          child.id === "cp-right-pill" ||
-          child.id === "cp-main-view"
-        ) {
-          return;
-        }
-        const st = window.getComputedStyle(child);
-        if (st.position === "fixed") return;
-        child.style.display = "none";
-      });
-
-      if (footer && footer.parentElement === document.body) {
-        document.body.insertBefore(container, footer);
-      } else {
-        document.body.appendChild(container);
-      }
+      document.body.appendChild(container);
     }
   }
 
   // 6. Renderizar bloque "Últimos temas" debajo de "Últimas modificaciones" en portada
-  function renderHomeLatestTopics(allForo) {
+  function renderHomeLatestTopics(allForo, attempt = 0) {
     const topics = allForo.filter((m) => !m.parent_id).slice(-5).reverse();
-    if (!topics.length) return;
+    if (!topics.length || document.getElementById("cp-home-topics")) return;
 
     const headings = Array.from(document.querySelectorAll("*")).filter(
       (el) => el.children.length === 0 && /últimas modificaciones/i.test(el.textContent)
     );
     const modBlock = headings[0]?.closest("section, div[class]");
-    if (!modBlock || document.getElementById("cp-home-topics")) return;
 
-    const clone = document.createElement("div");
-    clone.id = "cp-home-topics";
-    clone.className = modBlock.className;
-    clone.style.marginTop = "16px";
+    // Esperar un instante si index_cambios.js (defer) aún está pintando "Últimas modificaciones"
+    if (!modBlock && attempt < 5) {
+      setTimeout(() => renderHomeLatestTopics(allForo, attempt + 1), 250);
+      return;
+    }
+
+    const block = document.createElement("div");
+    block.id = "cp-home-topics";
+    if (modBlock) {
+      block.className = modBlock.className;
+      block.style.marginTop = "16px";
+    } else {
+      block.style.cssText = "background:var(--surface,#fff);padding:18px 20px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-top:20px;";
+    }
 
     const rowsHTML = topics.map((t) => {
       const repliesCount = allForo.filter((m) => m.parent_id === t.id).length;
@@ -414,14 +419,20 @@
       `;
     }).join("");
 
-    clone.innerHTML = `
+    block.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <span style="font-size:0.78rem;font-weight:700;letter-spacing:.05em;opacity:.7;text-transform:uppercase;">💬 Últimos temas del foro</span>
-        <a href="?foro=" style="font-size:0.82rem;color:#0d6efd;text-decoration:none;">Ver todos →</a>
+        <a href="?foro=" style="font-size:0.82rem;color:var(--accent,#0d6efd);text-decoration:none;">Ver todos →</a>
       </div>
       <div>${rowsHTML}</div>
     `;
-    modBlock.insertAdjacentElement("afterend", clone);
+
+    if (modBlock) {
+      modBlock.insertAdjacentElement("afterend", block);
+    } else {
+      const homeContainer = document.querySelector(".container");
+      if (homeContainer) homeContainer.appendChild(block);
+    }
   }
 
   // 7. Vistas dinámicas en index.html (?foro=, ?foro=ID, ?acortador, ?l=CODE)
@@ -512,7 +523,7 @@
             document.getElementById("cp-short-result").innerHTML = `
               <div style="padding:14px;border-radius:8px;background:rgba(13,110,253,0.08);border:1px solid rgba(13,110,253,0.25);">
                 <strong>Enlace listo:</strong><br>
-                <a href="${shortUrl}" style="color:#0d6efd;font-weight:600;word-break:break-all;">${shortUrl}</a>
+                <a href="${shortUrl}" style="color:var(--accent,#0d6efd);font-weight:600;word-break:break-all;">${shortUrl}</a>
               </div>`;
             form.reset();
           } catch {
@@ -646,7 +657,7 @@
           </div>
         </div>
         ${user ? `
-          <form id="cp-new-topic-form" style="display:none;padding:20px;border-bottom:1px solid var(--border-color,#e2e8f0);background:rgba(13,110,253,0.03);">
+          <form id="cp-new-topic-form" style="display:none;padding:20px;border-bottom:1px solid var(--border,#dee2e6);background:rgba(13,110,253,0.03);">
             <input type="text" id="cp-topic-title" class="cp-input" style="width:100%;margin-bottom:10px;box-sizing:border-box;" placeholder="Título del tema..." required>
             <textarea id="cp-topic-body" class="cp-input" style="width:100%;min-height:80px;margin-bottom:10px;box-sizing:border-box;" placeholder="Escribe el primer mensaje (puedes pegar enlaces)..." required></textarea>
             <button type="submit" class="cp-btn">Publicar tema</button>
