@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
 
+# Directorios internos, comunidad, scripts y tests de desarrollo
+Disallow: /comunity/
+Disallow: /scripts/
+Disallow: /test/
+Disallow: /.github/
+
+# Archivos de configuración, fuentes Markdown crudas y analítica
+Disallow: /*.md$
+Disallow: /*.json$
+Disallow: /*.txt$
+Disallow: /*.py$
+Disallow: /count.html
+Disallow: /404.html
+
+# Rutas del acortador en la raíz (sin afectar a apuntes.html ni leyes.html)
+Disallow: /?acortador
+Disallow: /?l=
+Disallow: /?s=
+
 Sitemap: https://testmaster.bcloud.es.eu.org/sitemap.xml
