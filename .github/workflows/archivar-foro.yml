@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -27,5 +29,6 @@ jobs:
           git add comunity/foro.js
           if ! git diff --staged --quiet; then
             git commit -m "chore: archivar mensajes del foro y enlaces"
+            git pull --rebase --autostash
             git push
           fi
