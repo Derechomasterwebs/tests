@@ -6,7 +6,8 @@
   <title>Simulador Test by MBC</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/x-icon" sizes="96x96" href="/apple-touch-icon.ico">
-  <link rel="apple-touch-icon" sizes="96x96" href="/apple-touch-icon.ico">  <script src="darkmode.js"></script>
+  <link rel="apple-touch-icon" sizes="96x96" href="/apple-touch-icon.ico">
+  <script src="darkmode.js"></script>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -300,7 +301,7 @@
     <h3 id="question-text" style="line-height: 1.45; margin-bottom: 18px;"></h3>
     <div id="options-container"></div>
     <p style="font-size: 0.8rem; color: var(--neutral); margin-top: 6px;">
-- Clic sobre la opción marcada para desmarcarla y dejarla en blanco (no penaliza).
+      • Clic sobre la opción marcada para desmarcarla y dejarla en blanco (no penaliza).
     </p>
 
     <div class="nav-bar">
@@ -370,10 +371,11 @@
   let currentLoadRequestId = 0;
   const categoryCache = new Map();
 
-  function clampQuestionCount(rawValue) {
+  function clampQuestionCount(rawValue, allowBelowMin = false) {
     const num = parseInt(rawValue, 10);
     if (Number.isNaN(num)) return DEFAULT_QUESTIONS;
-    return Math.min(MAX_QUESTIONS, Math.max(MIN_QUESTIONS, num));
+    const minVal = allowBelowMin ? 1 : MIN_QUESTIONS;
+    return Math.min(MAX_QUESTIONS, Math.max(minVal, num));
   }
 
   function getQuestionCountFromUI() {
@@ -717,8 +719,8 @@
     initTrivialPlus(config, params);
   }
 
-  function launchExam(categoryTitle, sourceQuestions, numQuestions = DEFAULT_QUESTIONS) {
-    const limit = clampQuestionCount(numQuestions);
+  function launchExam(categoryTitle, sourceQuestions, numQuestions = DEFAULT_QUESTIONS, allowBelowMin = false) {
+    const limit = clampQuestionCount(numQuestions, allowBelowMin);
     const pool = shuffle(sourceQuestions).slice(0, limit);
 
     examQuestions = pool.map(q => {
@@ -742,6 +744,7 @@
     document.getElementById('label-category').textContent = categoryTitle;
     renderQuestion();
   }
+  window.launchExam = (title, questions, count) => launchExam(title, questions, count, true);
 
   function renderQuestion() {
     const q = examQuestions[currentIndex];
@@ -1251,5 +1254,7 @@
   © 2026 Manuel Bernal Carvajal. Todos los derechos reservados. Prohibida su reutilización con fines de lucro sin autorización previa.
 </footer>
 <script src="mobile.js" defer></script>
+<script src="/js/user-sync.js" defer></script>
+<script src="/js/plugin-tests.js" defer></script>
 </body>
 </html>
