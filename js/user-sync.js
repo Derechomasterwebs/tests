@@ -9,7 +9,8 @@
     STORAGE_CACHE_KEY: 'tm_user_cache',
     DEBOUNCE_MS: 3000,
     MAX_HISTORY: 15,
-    MAX_SEARCHES: 10
+    MAX_SEARCHES: 10,
+    MAX_OPS: 50
   };
 
   let state = {
@@ -19,7 +20,7 @@
     isSyncing: false
   };
 
-  // --- UTILIDADES CRYPTO ---
+  // --- UTILIDADES CRYPTO Y OPERACIONES ---
   async function hashPin(pin) {
     const enc = new TextEncoder().encode(CONFIG.SALT + ':' + String(pin).trim());
     const buf = await crypto.subtle.digest('SHA-256', enc);
@@ -36,7 +37,11 @@
     return String(alias || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
   }
 
-  // --- SINCRONIZACIÓN (COLD FILE + NPOINT HOT BIN) ---
+  function makeOpId() {
+    return `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  // --- SINCRONIZACIÓN IDEMPOTENTE (COLD FILE + NPOINT HOT BIN) ---
   async function loadColdStore() {
     return new Promise((resolve) => {
       const script = document.createElement('script');
@@ -64,6 +69,56 @@
     }
   }
 
+  function mergeUserRecord(coldUser, hotUser) {
+    if (!coldUser) return structuredClone(hotUser);
+    if (!hotUser) return structuredClone(coldUser);
+
+    const newer = (hotUser.updatedAt || 0) >= (coldUser.updatedAt || 0) ? hotUser : coldUser;
+    const older = newer === hotUser ? coldUser : hotUser;
+
+    // Fusión de historial deduplicando por URL (gana el timestamp más reciente)
+    const histMap = new Map();
+    [...(older.core?.history || []), ...(newer.core?.history || [])].forEach(item => {
+      if (!item?.url) return;
+      const prev = histMap.get(item.url);
+      if (!prev || (item.ts || 0) > (prev.ts || 0)) histMap.set(item.url, item);
+    });
+    const mergedHistory = Array.from(histMap.values())
+      .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+      .slice(0, CONFIG.MAX_HISTORY);
+
+    // Fusión de plugins (para tests_v1 combinamos también el mapa de fallos y máximos)
+    const mergedPlugins = { ...(older.plugins || {}), ...(newer.plugins || {}) };
+    if (older.plugins?.tests_v1 && newer.plugins?.tests_v1) {
+      const oldT = older.plugins.tests_v1;
+      const newT = newer.plugins.tests_v1;
+      mergedPlugins.tests_v1 = {
+        ...newT,
+        totalExams: Math.max(oldT.totalExams || 0, newT.totalExams || 0),
+        totalAnswered: Math.max(oldT.totalAnswered || 0, newT.totalAnswered || 0),
+        totalOk: Math.max(oldT.totalOk || 0, newT.totalOk || 0),
+        totalFail: Math.max(oldT.totalFail || 0, newT.totalFail || 0),
+        failed: { ...(oldT.failed || {}), ...(newT.failed || {}) }
+      };
+    }
+
+    // Unión de opIds ejecutados para deduplicación en el ciclo de 4+4h
+    const mergedOps = Array.from(new Set([...(older.ops || []), ...(newer.ops || [])])).slice(-CONFIG.MAX_OPS);
+
+    return {
+      pinHash: newer.pinHash || coldUser.pinHash,
+      updatedAt: Math.max(coldUser.updatedAt || 0, hotUser.updatedAt || 0),
+      ops: mergedOps,
+      core: {
+        bookmark: newer.core?.bookmark || older.core?.bookmark || null,
+        history: mergedHistory,
+        searches: Array.from(new Set([...(newer.core?.searches || []), ...(older.core?.searches || [])])).slice(0, CONFIG.MAX_SEARCHES),
+        notes: newer.core?.notes ?? older.core?.notes ?? ''
+      },
+      plugins: mergedPlugins
+    };
+  }
+
   function mergeDatabases(cold, hot) {
     const merged = { version: 1, users: {} };
     const allAliases = new Set([
@@ -72,13 +127,7 @@
     ]);
 
     for (const alias of allAliases) {
-      const cUser = cold.users?.[alias];
-      const hUser = hot.users?.[alias];
-      if (!cUser) merged.users[alias] = hUser;
-      else if (!hUser) merged.users[alias] = cUser;
-      else {
-        merged.users[alias] = (hUser.updatedAt || 0) >= (cUser.updatedAt || 0) ? hUser : cUser;
-      }
+      merged.users[alias] = mergeUserRecord(cold.users?.[alias], hot.users?.[alias]);
     }
     return merged;
   }
@@ -100,17 +149,28 @@
       state.isSyncing = true;
       updateBadgeStatus('syncing');
       try {
-        // Re-fetch rápido antes de escribir para minimizar colisiones entre usuarios
-        const latestHot = await fetchHotBin();
         const myAlias = state.currentUser.alias;
         const myRecord = state.db.users[myAlias];
-        latestHot.users[myAlias] = myRecord;
+        if (!myRecord) return;
+
+        // Añadir nuevo código de operación único para esta escritura
+        myRecord.ops = [...(myRecord.ops || []), makeOpId()].slice(-CONFIG.MAX_OPS);
+        myRecord.updatedAt = Date.now();
+
+        // Re-fetch rápido del bin caliente y fusión solo de los deltas activos
+        const latestHot = await fetchHotBin();
+        latestHot.users = latestHot.users || {};
+        latestHot.users[myAlias] = mergeUserRecord(latestHot.users[myAlias], myRecord);
         state.db = mergeDatabases(state.db, latestHot);
+        localStorage.setItem(CONFIG.STORAGE_CACHE_KEY, JSON.stringify(state.db));
 
         await fetch(CONFIG.NPOINT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state.db)
+          body: JSON.stringify({
+            version: 1,
+            users: latestHot.users
+          })
         });
         updateBadgeStatus('ok');
       } catch (e) {
@@ -149,6 +209,7 @@
     state.db.users[alias] = {
       pinHash,
       updatedAt: Date.now(),
+      ops: [makeOpId()],
       core: {
         bookmark: null,
         history: [],
@@ -451,27 +512,4 @@
     injectUI();
     syncPull();
   }
-
-/* 
-
-Cuando quieras que tu simulador de tests guarde las estadísticas o preguntas falladas en el mismo bin sin tocar user-sync.js, solo tienes que crear plugin-tests.js y usar:
-
-JavaScript
-// Leer datos guardados del plugin cuando el usuario esté listo
-window.addEventListener('tm:user-ready', () => {
-  const stats = window.TestMasterUser.getPluginData('tests', { aciertos: 0, fallos: [] });
-  console.log('Stats cargadas:', stats);
-});
-
-// Guardar al terminar un test
-function onTestFinished(nuevosAciertos, listaFallos) {
-  window.TestMasterUser.setPluginData('tests', {
-    aciertos: nuevosAciertos,
-    fallos: listaFallos,
-    lastRun: Date.now()
-  });
-}
-
-*/
-
- })();
+})();
