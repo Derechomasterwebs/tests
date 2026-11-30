@@ -54,13 +54,12 @@
     let staticForo = [];
     let staticLinks = [];
 
-    // Cargar archivo estático si existe (window.COMUNITY_DATA = { foro: [...], links: [...] })
     if (!window.COMUNITY_DATA) {
       await new Promise((resolve) => {
         const s = document.createElement("script");
         s.src = STATIC_DATA_SRC + "?v=" + Math.floor(Date.now() / 600000);
         s.onload = resolve;
-        s.onerror = resolve; // Si aún no existe comunity/foro.js, no falla
+        s.onerror = resolve;
         document.head.appendChild(s);
       });
     }
@@ -82,7 +81,6 @@
       console.warn("No se pudo conectar al bin en vivo:", e);
     }
 
-    // Deduplicar por ID (prioridad al registro en vivo si existe)
     const foroMap = new Map();
     [...staticForo, ...liveForo].forEach((m) => {
       if (m && m.id) foroMap.set(m.id, m);
@@ -277,13 +275,29 @@
   // 4. Enganchar enlaces en la píldora flotante de usuario
   function enhanceUserPill() {
     const tryAttach = () => {
-      // Busca la píldora negra inferior izquierda generada por user-sync.js
-      const pills = Array.from(document.querySelectorAll("div, button, a")).filter((el) => {
-        const st = window.getComputedStyle(el);
-        return st.position === "fixed" && parseInt(st.bottom, 10) <= 30 && parseInt(st.left, 10) <= 30;
-      });
-      const pill = pills[0];
-      if (!pill || pill.querySelector(".cp-pill-links")) return false;
+      if (document.querySelector(".cp-pill-links")) return true;
+
+      // Busca el nodo de texto que empieza por "@" dentro de un contenedor fijo abajo a la izquierda
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let targetPill = null;
+      let node;
+
+      while ((node = walker.nextNode())) {
+        if (/^\s*@[a-zA-Z0-9_-]+\s*$/.test(node.nodeValue)) {
+          let el = node.parentElement;
+          while (el && el !== document.body) {
+            const st = window.getComputedStyle(el);
+            if (st.position === "fixed" || st.borderRadius !== "0px") {
+              targetPill = el;
+              if (st.position === "fixed") break;
+            }
+            el = el.parentElement;
+          }
+          if (targetPill) break;
+        }
+      }
+
+      if (!targetPill) return false;
 
       const nav = document.createElement("span");
       nav.className = "cp-pill-links";
@@ -291,7 +305,7 @@
         <a href="?foro=" title="Foro de la clase">💬 Foro</a>
         <a href="?acortador" title="Acortar enlace">🔗 Link</a>
       `;
-      pill.appendChild(nav);
+      targetPill.appendChild(nav);
       return true;
     };
 
@@ -308,7 +322,6 @@
     const topics = allForo.filter((m) => !m.parent_id).slice(-5).reverse();
     if (!topics.length) return;
 
-    // Localiza el bloque de "Últimas modificaciones" en index.html
     const headings = Array.from(document.querySelectorAll("*")).filter(
       (el) => el.children.length === 0 && /últimas modificaciones/i.test(el.textContent)
     );
@@ -350,13 +363,11 @@
 
     const data = await loadCommunityData();
 
-    // Si estamos en la portada normal, solo inyectamos los últimos temas abajo
     if (!hasForo && !hasAcortador && !shortCode) {
       renderHomeLatestTopics(data.allForo);
       return;
     }
 
-    // Reemplazar el contenedor principal de index.html manteniendo header/footer
     const mainTarget = document.querySelector("main") || document.body;
     const container = document.createElement("div");
     container.className = "cp-container";
@@ -616,9 +627,15 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function initPlugin() {
     injectStyles();
     enhanceUserPill();
     handleRoutes();
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPlugin);
+  } else {
+    initPlugin();
+  }
 })();
