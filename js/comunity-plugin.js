@@ -1,57 +1,26 @@
 /**
  * Plugin de Foro (estilo chat) + Acortador de Enlaces con pantalla intermedia
- * Funciona íntegramente sobre index.html mediante parámetros query (?foro=, ?l=, ?acortador)
+ * Conectado nativamente a window.TestMasterUser (js/user-sync.js)
  */
 (function () {
+  'use strict';
+
   const NPOINT_URL = "https://api.npoint.io/f975a659b3c80828a75d";
   const STATIC_DATA_SRC = "comunity/foro.js";
 
-  // 1. Detección real de usuario (compatible con user-sync.js, Storage y la píldora inferior izquierda)
+  // 1. Conexión nativa con TestMasterUser (user-sync.js)
   function getCurrentUser() {
-    // 1. Buscar en cualquier clave de localStorage o sessionStorage
-    for (const store of [localStorage, sessionStorage]) {
-      for (let i = 0; i < store.length; i++) {
-        const key = store.key(i);
-        if (!key) continue;
-        const val = store.getItem(key);
-        if (!val) continue;
-        try {
-          const parsed = JSON.parse(val);
-          if (parsed && typeof parsed === "object") {
-            const u =
-              parsed.username ||
-              parsed.user ||
-              parsed.usuario ||
-              parsed.nombre ||
-              parsed.name ||
-              parsed.alias;
-            if (u && typeof u === "string" && u.length < 40) {
-              return u.replace(/^@/, "").trim();
-            }
-          }
-        } catch {
-          if (/user|sync|auth|perfil|login|cuenta/i.test(key) && val.length > 1 && val.length < 40) {
-            return val.replace(/^@/, "").trim();
-          }
-        }
-      }
-    }
-
-    // 2. Leer directamente la píldora fija inferior izquierda (@usuario)
-    if (document.body) {
-      const fixedEls = Array.from(document.querySelectorAll("div, button, span, a")).filter((el) => {
-        if (el.closest("#cp-right-pill, #cp-main-view, #cp-home-topics")) return false;
-        const st = window.getComputedStyle(el);
-        return st.position === "fixed" && parseInt(st.left, 10) <= 50 && parseInt(st.bottom, 10) <= 50;
-      });
-
-      for (const el of fixedEls) {
-        const m = (el.textContent || "").match(/@([a-zA-Z0-9_.-]+)/);
-        if (m && m[1]) return m[1];
-      }
-    }
-
-    return null;
+    const profile = window.TestMasterUser?.getProfile?.();
+    if (!profile) return null;
+    if (typeof profile === "string") return profile.replace(/^@/, "").trim();
+    const raw =
+      profile.username ||
+      profile.user ||
+      profile.alias ||
+      profile.nombre ||
+      profile.name ||
+      profile.id;
+    return raw ? String(raw).replace(/^@/, "").trim() : null;
   }
 
   function escapeHTML(str) {
@@ -93,8 +62,8 @@
       await new Promise((resolve) => {
         const s = document.createElement("script");
         s.src = STATIC_DATA_SRC + "?v=" + Math.floor(Date.now() / 600000);
-        s.onload = resolve;
-        s.onerror = resolve;
+        s.onload = () => { s.remove(); resolve(); };
+        s.onerror = () => { s.remove(); resolve(); };
         document.head.appendChild(s);
       });
     }
@@ -323,7 +292,7 @@
     document.head.appendChild(style);
   }
 
-  // 4. Crear la píldora negra flotante en la esquina inferior derecha
+  // 4. Píldora negra flotante en la esquina inferior derecha
   function createRightPill() {
     if (document.getElementById("cp-right-pill") || !document.body) return;
     const pill = document.createElement("div");
@@ -429,15 +398,20 @@
     }
   }
 
+  let cachedData = null;
+
   // 7. Vistas dinámicas en index.html (?foro=, ?foro=ID, ?acortador, ?l=CODE)
-  async function handleRoutes() {
+  async function renderRoutes(forceReloadData = false) {
     const params = new URLSearchParams(window.location.search);
     const hasForo = params.has("foro");
     const foroId = params.get("foro");
     const hasAcortador = params.has("acortador");
     const shortCode = params.get("l") || params.get("s");
 
-    const data = await loadCommunityData();
+    if (!cachedData || forceReloadData) {
+      cachedData = await loadCommunityData();
+    }
+    const data = cachedData;
 
     if (!hasForo && !hasAcortador && !shortCode) {
       renderHomeLatestTopics(data.allForo);
@@ -488,7 +462,7 @@
           <div style="padding:24px;">
             ${
               !user
-                ? `<p style="opacity:.8;">Debes iniciar sesión en el portal para crear enlaces abreviados.</p>`
+                ? `<p style="opacity:.8;">Debes iniciar sesión abajo a la izquierda para crear enlaces abreviados.</p>`
                 : `
               <form id="cp-short-form" style="display:flex;gap:10px;flex-wrap:wrap;">
                 <input type="url" id="cp-short-url" class="cp-input" placeholder="https://ejemplo.com/documento-largo..." required>
@@ -582,7 +556,7 @@
             user
               ? `
             <form class="cp-chat-input" id="cp-reply-form">
-              <input type="text" id="cp-reply-text" class="cp-input" placeholder="Escribe un mensaje en el hilo..." required autocomplete="off">
+              <input type="text" id="cp-reply-text" class="cp-input" placeholder="Escribe un mensaje en el hilo como @${escapeHTML(user)}..." required autocomplete="off">
               <button type="submit" class="cp-btn">Enviar</button>
             </form>
           `
@@ -620,6 +594,7 @@
         input.disabled = true;
         try {
           await pushToBin("foro", newMsg);
+          cachedData.allForo.push(newMsg);
           chatBox.insertAdjacentHTML("beforeend", renderMessages([newMsg]));
           chatBox.scrollTop = chatBox.scrollHeight;
           input.value = "";
@@ -668,7 +643,7 @@
             ? `
           <form id="cp-new-topic-form" style="display:none;padding:20px;border-bottom:1px solid var(--border,#dee2e6);background:rgba(13,110,253,0.03);">
             <input type="text" id="cp-topic-title" class="cp-input" style="width:100%;margin-bottom:10px;box-sizing:border-box;" placeholder="Título del tema..." required>
-            <textarea id="cp-topic-body" class="cp-input" style="width:100%;min-height:80px;margin-bottom:10px;box-sizing:border-box;" placeholder="Escribe el primer mensaje (puedes pegar enlaces)..." required></textarea>
+            <textarea id="cp-topic-body" class="cp-input" style="width:100%;min-height:80px;margin-bottom:10px;box-sizing:border-box;" placeholder="Escribe el primer mensaje como @${escapeHTML(user)} (puedes pegar enlaces)..." required></textarea>
             <button type="submit" class="cp-btn">Publicar tema</button>
           </form>
         `
@@ -714,31 +689,20 @@
     });
   }
 
-  // 8. Re-evaluar si el usuario inicia o cierra sesión en vivo desde la píldora de user-sync.js
-  function watchSessionChanges() {
-    let lastUser = getCurrentUser();
-    setInterval(() => {
-      const nowUser = getCurrentUser();
-      if (nowUser !== lastUser) {
-        lastUser = nowUser;
-        const params = new URLSearchParams(window.location.search);
-        if (params.has("foro") || params.has("acortador")) {
-          handleRoutes();
-        }
-      }
-    }, 800);
-  }
-
-  function initPlugin() {
+  // 8. Arranque sincronizado con los eventos oficiales de TestMasterUser
+  function boot() {
     injectStyles();
     createRightPill();
-    handleRoutes();
-    watchSessionChanges();
+    renderRoutes(true);
+
+    const onUserChange = () => renderRoutes(false);
+    window.addEventListener("tm:user-ready", onUserChange);
+    window.addEventListener("tm:user-updated", onUserChange);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initPlugin);
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    initPlugin();
+    boot();
   }
 })();
