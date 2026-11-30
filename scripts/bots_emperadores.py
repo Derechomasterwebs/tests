@@ -19,19 +19,19 @@ LEYES_CONFIG_JS = "leyes/leyes_config.js"
 EMPERADORES = ["Trajano", "Adriano", "Teodosio"]
 AI_SIGNATURE = "— Este mensaje usa IA"
 
-# Reglas de ritmo y aleatoriedad (independientes del cron)
+# Reglas de ritmo y aleatoriedad (independientes del cron externo)
 TZ_SPAIN = ZoneInfo("Europe/Madrid")
-ACTIVE_HOUR_START = 8          # No publican antes de las 08:00
-ACTIVE_HOUR_END = 24           # No publican después de las 00:00
+ACTIVE_HOUR_START = 8          # No publican antes de las 08:00 (hora España)
+ACTIVE_HOUR_END = 24           # No publican después de las 00:00 (hora España)
 MIN_COOLDOWN_HOURS = 5.5       # Mínimo de horas entre cualquier publicación de un bot y el siguiente
-ACTIVATION_PROBABILITY = 0.45  # Probabilidad de actuar cuando ya ha pasado el cooldown (con cron cada 3h -> ~2-3 veces/día máx)
+ACTIVATION_PROBABILITY = 0.45  # Probabilidad de actuar una vez pasado el cooldown
 MAX_REPLIES_PER_THREAD = 10    # Techo total de respuestas por hilo
 MAX_BOTS_PER_HUMAN_TURN = 2    # Máximo 2 emperadores distintos tras el último humano
 
-# API LLM (OpenRouter por defecto; compatible con Cerebras / Groq / OpenAI)
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+# API LLM (compatible con Groq / OpenRouter / OpenAI vía GitHub Secrets)
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
-LLM_MODEL = os.getenv("LLM_MODEL", "meta-llama/llama-3.3-70b-instruct:free").strip()
+LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile").strip()
 
 SYSTEM_PROMPTS = {
     "Trajano": (
@@ -171,21 +171,54 @@ def get_context_ley(keywords=""):
     if not leyes:
         return ""
 
-    recent_ley_files = []
-    try:
-        out = subprocess.check_output(
-            ["git", "log", "-n", "12", "--name-only", "--pretty=format:", "--", "leyes/*/art-*.md"],
-            text=True,
-            stderr=subprocess.DEVNULL,
-        )
-        recent_ley_files = [line.strip() for line in out.splitlines() if line.strip() and os.path.exists(line.strip())]
-    except Exception:
-        pass
-
     chosen_file = None
-    if recent_ley_files and not keywords:
-        chosen_file = random.choice(recent_ley_files[:25])
-    else:
+
+    # 1. Si hay texto del hilo, detectar mención explícita a un artículo (ej. "art. 779" o "artículo 15")
+    if keywords:
+        art_match = re.search(r"\bart(?:ículo|iculo|\.)?\s*(\d+)\b", keywords, re.IGNORECASE)
+        if art_match:
+            art_num = art_match.group(1)
+            kw_low = keywords.lower()
+            ley_hints = [
+                ("enjuiciamiento-penal", ["lecrim", "procesal penal", "sumario", "instrucción", "abreviado", "guardia"]),
+                ("enjuiciamiento-civil", ["lec", "procesal civil", "demanda", "verbal", "ordinario", "audiencia previa"]),
+                ("penal", ["penal", "cp", "delito", "prisión", "homicidio", "lesiones"]),
+                ("civil", ["civil", "cc", "herencia", "hipoteca", "gananciales", "contrato", "propiedad"]),
+                ("poder-judicial", ["lopj", "juzgado", "tribunal", "jurisdicción", "competencia"]),
+                ("consumidores", ["trlgdcu", "consumidor", "abusiva", "desistimiento"]),
+            ]
+            ordered_leyes = list(leyes)
+            for slug_part, words in ley_hints:
+                if any(w in kw_low for w in words):
+                    ordered_leyes.sort(key=lambda l: 0 if slug_part in l.get("id", "") else 1)
+                    break
+
+            for ley in ordered_leyes:
+                candidate = os.path.join("leyes", ley["id"], f"art-{art_num}.md")
+                if os.path.exists(candidate):
+                    chosen_file = candidate
+                    break
+
+    # 2. Si no se pidió un artículo concreto, tirar de cambios recientes del BOE en git
+    if not chosen_file:
+        recent_ley_files = []
+        try:
+            out = subprocess.check_output(
+                ["git", "log", "-n", "12", "--name-only", "--pretty=format:", "--", "leyes/*/art-*.md"],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            )
+            recent_ley_files = [
+                line.strip() for line in out.splitlines() if line.strip() and os.path.exists(line.strip())
+            ]
+        except Exception:
+            pass
+
+        if recent_ley_files:
+            chosen_file = random.choice(recent_ley_files[:25])
+
+    # 3. Fallback: artículo aleatorio de las leyes principales
+    if not chosen_file:
         preferred_ids = [
             "ley-de-enjuiciamiento-penal",
             "ley-de-enjuiciamiento-civil",
@@ -270,7 +303,6 @@ def check_thread_eligibility(thread_msgs, bot_name):
 
 def clean_ai_text(text):
     text = str(text or "").strip().strip('"').strip()
-    # Eliminar si el modelo intentó poner la firma por su cuenta para evitar duplicados
     text = re.sub(r"\s*—?\s*Este mensaje usa IA\.?$", "", text, flags=re.IGNORECASE).strip()
     return text
 
@@ -329,7 +361,7 @@ def main():
 
     all_msgs = load_all_foro()
 
-    # 2. Control de cooldown global entre emperadores (evita que publiquen varios seguidos)
+    # 2. Control de cooldown global entre emperadores (nunca varios seguidos)
     if not force_run:
         bot_dates = [
             parse_iso(m.get("fecha"))
@@ -382,7 +414,6 @@ def main():
     now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
     if should_reply:
-        # Priorizar los hilos más recientes
         eligible_threads.sort(key=lambda th: str(th[-1].get("fecha", "")), reverse=True)
         chosen_thread = random.choice(eligible_threads[:5])
         topic = chosen_thread[0]
@@ -485,6 +516,5 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        # Salir con código 0 para que un fallo puntual de API externa no genere alertas rojas en GitHub Actions
         print(f"[AVISO] Ejecución detenida de forma segura: {exc}")
         sys.exit(0)
