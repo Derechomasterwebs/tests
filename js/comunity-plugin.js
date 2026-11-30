@@ -4,7 +4,7 @@
  */
 (function () {
   const NPOINT_URL = "https://api.npoint.io/f975a659b3c80828a75d";
-  const STATIC_DATA_SRC = "comunity/foro.js"; // Archivo que generará el Python cada 2h
+  const STATIC_DATA_SRC = "comunity/foro.js";
 
   // 1. Utilidades de usuario (adaptado a user-sync.js / localStorage)
   function getCurrentUser() {
@@ -29,7 +29,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Convierte URLs en enlaces clicables seguros
   function linkify(text) {
     const safe = escapeHTML(text);
     const urlRegex = /(https?:\/\/[^\s<]+)/g;
@@ -115,28 +114,47 @@
     return current;
   }
 
-  // 3. Inyectar estilos integrados con la estética del portal (y soporte darkmode)
+  // 3. Estilos (incluyendo la píldora negra inferior derecha)
   function injectStyles() {
     if (document.getElementById("comunity-plugin-styles")) return;
     const style = document.createElement("style");
     style.id = "comunity-plugin-styles";
     style.textContent = `
-      .cp-pill-links {
+      #cp-right-pill {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        z-index: 9999;
+        background: #18181b;
+        color: #ffffff;
+        padding: 8px 14px;
+        border-radius: 999px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.22);
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        margin-left: 8px;
-        padding-left: 8px;
-        border-left: 1px solid rgba(255,255,255,0.25);
+        gap: 10px;
         font-size: 0.85rem;
+        font-weight: 600;
+        border: 1px solid rgba(255,255,255,0.12);
       }
-      .cp-pill-links a {
-        color: #fff;
+      #cp-right-pill a {
+        color: #ffffff;
         text-decoration: none;
-        opacity: 0.9;
-        transition: opacity .15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        opacity: 0.92;
+        transition: opacity 0.15s, transform 0.15s;
       }
-      .cp-pill-links a:hover { opacity: 1; text-decoration: underline; }
+      #cp-right-pill a:hover {
+        opacity: 1;
+        transform: translateY(-1px);
+      }
+      #cp-right-pill .cp-sep {
+        width: 1px;
+        height: 14px;
+        background: rgba(255,255,255,0.25);
+      }
 
       .cp-container {
         max-width: 860px;
@@ -272,49 +290,17 @@
     document.head.appendChild(style);
   }
 
-  // 4. Enganchar enlaces en la píldora flotante de usuario
-  function enhanceUserPill() {
-    const tryAttach = () => {
-      if (document.querySelector(".cp-pill-links")) return true;
-
-      // Busca el nodo de texto que empieza por "@" dentro de un contenedor fijo abajo a la izquierda
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      let targetPill = null;
-      let node;
-
-      while ((node = walker.nextNode())) {
-        if (/^\s*@[a-zA-Z0-9_-]+\s*$/.test(node.nodeValue)) {
-          let el = node.parentElement;
-          while (el && el !== document.body) {
-            const st = window.getComputedStyle(el);
-            if (st.position === "fixed" || st.borderRadius !== "0px") {
-              targetPill = el;
-              if (st.position === "fixed") break;
-            }
-            el = el.parentElement;
-          }
-          if (targetPill) break;
-        }
-      }
-
-      if (!targetPill) return false;
-
-      const nav = document.createElement("span");
-      nav.className = "cp-pill-links";
-      nav.innerHTML = `
-        <a href="?foro=" title="Foro de la clase">💬 Foro</a>
-        <a href="?acortador" title="Acortar enlace">🔗 Link</a>
-      `;
-      targetPill.appendChild(nav);
-      return true;
-    };
-
-    if (!tryAttach()) {
-      const obs = new MutationObserver(() => {
-        if (tryAttach()) obs.disconnect();
-      });
-      obs.observe(document.body, { childList: true, subtree: true });
-    }
+  // 4. Crear la píldora negra flotante en la esquina inferior derecha
+  function createRightPill() {
+    if (document.getElementById("cp-right-pill") || !document.body) return;
+    const pill = document.createElement("div");
+    pill.id = "cp-right-pill";
+    pill.innerHTML = `
+      <a href="?foro=" title="Foro de la clase">💬 Foro</a>
+      <span class="cp-sep"></span>
+      <a href="?acortador" title="Acortar enlace">🔗 Link</a>
+    `;
+    document.body.appendChild(pill);
   }
 
   // 5. Renderizar bloque "Últimos temas" debajo de "Últimas modificaciones" en portada
@@ -629,7 +615,7 @@
 
   function initPlugin() {
     injectStyles();
-    enhanceUserPill();
+    createRightPill();
     handleRoutes();
   }
 
