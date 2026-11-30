@@ -229,9 +229,25 @@
     const btn = document.getElementById('btn-launch-failed-exam');
     if (btn) { btn.disabled = true; btn.textContent = 'Buscando preguntas falladas...'; }
 
+    // Interceptar registrarPreguntas temporalmente para capturar lo que carguen los scripts
+    const origRegistrar = window.registrarPreguntas;
+    const collected = [];
+    window.registrarPreguntas = function(preguntas) {
+      if (Array.isArray(preguntas)) {
+        collected.push(...preguntas.map(q => ({
+          ...q,
+          tema: (typeof q.tema === 'string' && q.tema.trim())
+            ? q.tema.trim()
+            : (typeof q.Tema === 'string' && q.Tema.trim())
+              ? q.Tema.trim()
+              : 'General'
+        })));
+      }
+      if (typeof origRegistrar === 'function') origRegistrar(preguntas);
+    };
+
     try {
-      const allFiles = Object.values(config).flat();
-      window.bufferPreguntas = [];
+      const allFiles = [...new Set(Object.values(config).flat())];
       await Promise.all(allFiles.map(ruta => new Promise((res) => {
         const s = document.createElement('script');
         s.src = ruta.replace(/^\//, '');
@@ -243,7 +259,8 @@
       // Deduplicar preguntas y quedarnos solo con las que coinciden con los hashes fallados
       const seen = new Set();
       const matched = [];
-      for (const q of (window.bufferPreguntas || [])) {
+      for (const q of collected) {
+        if (!q || typeof q.pregunta !== 'string') continue;
         const h = shortHash(q.pregunta);
         if (targetHashesSet.has(h) && !seen.has(h)) {
           seen.add(h);
@@ -258,12 +275,12 @@
 
       // Usamos tu propia función launchExam si es accesible o simulamos el inicio
       if (typeof window.launchExam === 'function') {
-        window.launchExam(`Repaso de Fallos (${matched.length})`, matched, Math.max(10, matched.length));
+        window.launchExam(`Repaso de Fallos (${matched.length})`, matched, matched.length);
       } else {
-        // Fallback: rellenamos categoryCache y abrimos el selector con esas preguntas
         alert(`Se encontraron ${matched.length} preguntas falladas. Para lanzarlas directo con menos de 10 preguntas, expón window.launchExam = launchExam en tu HTML.`);
       }
     } finally {
+      window.registrarPreguntas = origRegistrar;
       if (btn) { btn.disabled = false; btn.textContent = `🎯 Repasar mis ${targetHashesSet.size} preguntas falladas`; }
     }
   }
