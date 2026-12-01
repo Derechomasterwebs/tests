@@ -6,14 +6,14 @@
   IgnorableNamespaces="uap uap3">
 
   <Identity
-    Name="TU_PACKAGE_ID"
-    Publisher="TU_PUBLISHER_ID"
+    Name="ManuelBernal.bcloudportal"
+    Publisher="CN=DB8E1B4C-DD16-44BB-96CE-C37080DA8211"
     Version="1.0.0.0"
     ProcessorArchitecture="neutral" />
 
   <Properties>
     <DisplayName>bcloud portal</DisplayName>
-    <PublisherDisplayName>TU_PUBLISHER_DISPLAY_NAME</PublisherDisplayName>
+    <PublisherDisplayName>Manuel Bernal</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
