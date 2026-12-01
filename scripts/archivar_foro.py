@@ -1,17 +1,37 @@
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone, timedelta
+from urllib.error import HTTPError, URLError
 import urllib.request
 
 NPOINT_URL = "https://api.npoint.io/f975a659b3c80828a75d"
 OUTPUT_JS = "comunity/foro.js"
 RETENTION_HOURS = 4
+REQUEST_TIMEOUT_SECONDS = 30
+MAX_REQUEST_ATTEMPTS = 3
+
+
+def open_npoint(req):
+    for attempt in range(MAX_REQUEST_ATTEMPTS):
+        try:
+            return urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS)
+        except HTTPError as error:
+            if error.code not in (408, 429) and error.code < 500:
+                raise
+            last_error = error
+        except (URLError, TimeoutError, ConnectionError) as error:
+            last_error = error
+
+        if attempt + 1 == MAX_REQUEST_ATTEMPTS:
+            raise last_error
+        time.sleep(2**attempt)
 
 
 def fetch_npoint():
     req = urllib.request.Request(NPOINT_URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with open_npoint(req) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -23,7 +43,7 @@ def post_npoint(payload):
         headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with open_npoint(req) as resp:
         return resp.read()
 
 
