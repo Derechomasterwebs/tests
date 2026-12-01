@@ -1,5 +1,5 @@
-const CACHE_NAME = 'testmaster-offline-v5';
-const META_CACHE = 'testmaster-meta-v5';
+const CACHE_NAME = 'testmaster-offline-v6';
+const META_CACHE = 'testmaster-meta-v6';
 const MANIFEST_SCRIPT_URL = '/offline-manifest.js';
 const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac)(\?.*)?$/i;
 
@@ -14,7 +14,6 @@ const ALLOWED_CDN_ORIGINS = new Set([
   'https://cdn.jsdelivr.net'
 ]);
 
-// Lee offline-manifest.js por fetch + JSON.parse (cero eval, cero límites de importScripts)
 async function fetchRemoteManifest() {
   try {
     const res = await fetch(`${MANIFEST_SCRIPT_URL}?t=${Date.now()}`, { cache: 'no-store' });
@@ -217,8 +216,14 @@ async function syncPortalFiles(notifyChanges = true) {
 
       if (!localInfo || localInfo.hash !== info.hash || isMissingInCache) {
         toDownload.push(path);
-        if (localManifest && localInfo && localInfo.hash !== info.hash && (info.type === 'apuntes' || info.type === 'leyes')) {
-          changedStudyItems.push({ path, type: info.type });
+        // Notificar solo si es un archivo real de estudio con enlace directo (evita índices .js o archivos internos)
+        if (localManifest && (!localInfo || localInfo.hash !== info.hash) && info.url && (info.type === 'apuntes' || info.type === 'leyes')) {
+          changedStudyItems.push({
+            path,
+            type: info.type,
+            label: info.label || path.split('/').pop().replace('.md', ''),
+            url: info.url
+          });
         }
       }
     }
@@ -247,19 +252,20 @@ async function syncPortalFiles(notifyChanges = true) {
       else if (hasLeyes) title = 'Legislación (BOE) actualizada';
       else if (hasApuntes) title = 'Nuevos cambios en Apuntes';
 
+      const firstItem = changedStudyItems[0];
       const names = changedStudyItems
-        .slice(0, 3)
-        .map((i) => i.path.split('/').pop().replace('.md', ''))
-        .join(', ');
-      const extra = changedStudyItems.length > 3 ? ` y ${changedStudyItems.length - 3} más` : '';
+        .slice(0, 2)
+        .map((i) => i.label)
+        .join(' · ');
+      const extra = changedStudyItems.length > 2 ? ` (+${changedStudyItems.length - 2} más)` : '';
 
       await self.registration.showNotification(title, {
-        body: `Modificado: ${names}${extra}`,
+        body: `${names}${extra}\nPulsa para abrir directamente.`,
         icon: '/icons/android/launchericon-192x192.png',
         badge: '/icons/android/launchericon-192x192.png',
         tag: 'testmaster-content-update',
         data: {
-          url: changedStudyItems[0].type === 'leyes' ? '/leyes.html' : '/apuntes.html'
+          url: firstItem.url
         }
       });
     }
