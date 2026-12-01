@@ -23,6 +23,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Instalar dependencias
+        run: pip install beautifulsoup4 requests
+
       - name: Recuperar historial faltante
         run: |
           if [ -n "${{ github.event.inputs.ley }}" ]; then
