@@ -1,5 +1,5 @@
-const CACHE_NAME = 'testmaster-offline-v6';
-const META_CACHE = 'testmaster-meta-v6';
+const CACHE_NAME = 'testmaster-offline-v7';
+const META_CACHE = 'testmaster-meta-v7';
 const MANIFEST_SCRIPT_URL = '/offline-manifest.js';
 const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac)(\?.*)?$/i;
 
@@ -13,6 +13,13 @@ const EXTERNAL_ASSETS = [
 const ALLOWED_CDN_ORIGINS = new Set([
   'https://cdn.jsdelivr.net'
 ]);
+
+// Marca temporal hasta la cual se pausa la descarga masiva para dar prioridad a los clics del usuario
+let pauseSyncUntil = 0;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 async function fetchRemoteManifest() {
   try {
@@ -62,16 +69,21 @@ async function getCacheStats(remoteFiles) {
   return { cached, total, percent };
 }
 
-async function fetchAndCacheInBatches(cache, paths, totalManifestFiles, alreadyCachedCount, batchSize = 18) {
+async function fetchAndCacheInBatches(cache, paths, totalManifestFiles, alreadyCachedCount, batchSize = 6) {
   let newlyCached = 0;
 
   for (let i = 0; i < paths.length; i += batchSize) {
+    // Si el usuario acaba de navegar o cargar un tema, cedemos el paso inmediatamente
+    while (Date.now() < pauseSyncUntil) {
+      await sleep(300);
+    }
+
     const batch = paths.slice(i, i + batchSize);
     await Promise.all(
       batch.map(async (relPath) => {
         const url = '/' + relPath.replace(/^\/+/, '');
         try {
-          const response = await fetch(url, { cache: 'no-store' });
+          const response = await fetch(url, { priority: 'low' });
           if (response && response.ok) {
             await cache.put(url, response.clone());
             newlyCached++;
@@ -85,12 +97,17 @@ async function fetchAndCacheInBatches(cache, paths, totalManifestFiles, alreadyC
       ? Math.min(100, Math.round((currentCached / totalManifestFiles) * 100))
       : 100;
 
-    await broadcastToClients({
-      type: 'TM_SYNC_PROGRESS',
-      cached: currentCached,
-      total: totalManifestFiles,
-      percent
-    });
+    if (newlyCached % 30 === 0 || i + batchSize >= paths.length) {
+      await broadcastToClients({
+        type: 'TM_SYNC_PROGRESS',
+        cached: currentCached,
+        total: totalManifestFiles,
+        percent
+      });
+    }
+
+    // Respiro de 120ms entre lotes para dejar libre el hilo del SW y las conexiones HTTP
+    await sleep(120);
   }
 }
 
@@ -98,6 +115,8 @@ async function precacheExternalAssets(cache) {
   await Promise.all(
     EXTERNAL_ASSETS.map(async (cdnUrl) => {
       try {
+        const existing = await cache.match(cdnUrl);
+        if (existing) return;
         let response = await fetch(cdnUrl, { mode: 'cors' }).catch(() => null);
         if (!response || !response.ok) {
           response = await fetch(new Request(cdnUrl, { mode: 'no-cors' }));
@@ -145,7 +164,7 @@ self.addEventListener('install', (event) => {
         ];
         await Promise.all(
           coreFiles.map(async (f) => {
-            const r = await fetch('/' + f, { cache: 'no-store' }).catch(() => null);
+            const r = await fetch('/' + f).catch(() => null);
             if (r && r.ok) await cache.put('/' + f, r);
           })
         );
@@ -216,7 +235,6 @@ async function syncPortalFiles(notifyChanges = true) {
 
       if (!localInfo || localInfo.hash !== info.hash || isMissingInCache) {
         toDownload.push(path);
-        // Notificar solo si es un archivo real de estudio con enlace directo (evita índices .js o archivos internos)
         if (localManifest && (!localInfo || localInfo.hash !== info.hash) && info.url && (info.type === 'apuntes' || info.type === 'leyes')) {
           changedStudyItems.push({
             path,
@@ -237,7 +255,7 @@ async function syncPortalFiles(notifyChanges = true) {
     const alreadyCachedCount = Math.max(0, totalManifestFiles - toDownload.length);
 
     if (toDownload.length > 0) {
-      await fetchAndCacheInBatches(cache, toDownload, totalManifestFiles, alreadyCachedCount, 18);
+      await fetchAndCacheInBatches(cache, toDownload, totalManifestFiles, alreadyCachedCount, 6);
       await saveStoredManifest(remoteManifest);
     } else if (!localManifest) {
       await saveStoredManifest(remoteManifest);
@@ -305,6 +323,13 @@ self.addEventListener('fetch', (event) => {
   if (isSameOrigin) {
     if (AUDIO_REGEX.test(url.pathname)) return;
     if (url.pathname === MANIFEST_SCRIPT_URL) return;
+  }
+
+  // Si el usuario navega o pide un documento mientras sincroniza, pausamos el bucle 2.5s
+  if (isSameOrigin && (req.mode === 'navigate' || url.pathname.endsWith('.md') || url.pathname.endsWith('.js'))) {
+    if (isSyncing) {
+      pauseSyncUntil = Date.now() + 2500;
+    }
   }
 
   event.respondWith(
