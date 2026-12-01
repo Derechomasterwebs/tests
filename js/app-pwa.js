@@ -58,27 +58,29 @@
 
   const isStandalone =
     window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: window-controls-overlay)').matches ||
     window.navigator.standalone === true ||
-    document.referrer.includes('android-app://');
+    document.referrer.includes('android-app://') ||
+    typeof window.Windows !== 'undefined';
 
   const isWindows = /Windows NT/i.test(navigator.userAgent);
   const isAndroid = /Android/i.test(navigator.userAgent);
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
+  const SYNC_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutos entre comprobaciones automáticas
   let deferredInstallPrompt = null;
 
   async function initServiceWorker() {
     if (!('serviceWorker' in navigator)) return null;
-
     try {
       const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
 
-      if ('periodicSync' in registration) {
+      if (isStandalone && 'periodicSync' in registration) {
         try {
           const status = await navigator.permissions.query({ name: 'periodic-background-sync' });
           if (status.state === 'granted') {
             await registration.periodicSync.register('testmaster-bg-sync', {
-              minInterval: 30 * 60 * 1000
+              minInterval: 2 * 60 * 60 * 1000
             });
           }
         } catch (_) {}
@@ -89,6 +91,39 @@
       console.warn('[TestMaster PWA] Error registrando SW:', err);
       return null;
     }
+  }
+
+  function formatSyncDate(isoString) {
+    const d = isoString ? new Date(isoString) : new Date();
+    const dia = String(d.getDate()).padStart(2, '0');
+    const mes = String(d.getMonth() + 1).padStart(2, '0');
+    const hora = String(d.getHours()).padStart(2, '0');
+    const min = String(d.getMinutes()).padStart(2, '0');
+    return `${dia}/${mes} ${hora}:${min}`;
+  }
+
+  async function triggerUpdateCheck(force = false) {
+    if (!isStandalone || !('serviceWorker' in navigator)) return;
+    if (!force && document.hidden) return;
+
+    const savedPct = localStorage.getItem('tm_last_sync_pct');
+    const lastCheck = Number(sessionStorage.getItem('tm_last_check_ts') || '0');
+    const now = Date.now();
+
+    // Si ya está al 100%, evitar comprobar en cada cambio de página dentro del margen de 10 min
+    if (!force && savedPct === '100' && now - lastCheck < SYNC_COOLDOWN_MS) {
+      return;
+    }
+
+    sessionStorage.setItem('tm_last_check_ts', String(now));
+
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const target = navigator.serviceWorker.controller || reg.active;
+      if (target) {
+        target.postMessage({ type: 'TM_CHECK_UPDATES', force });
+      }
+    } catch (_) {}
   }
 
   function mountDiscreetStatusBadge() {
@@ -134,36 +169,19 @@
     if (savedTime && savedPct) {
       badge.textContent = `App · ${savedPct}% offline · Act. ${savedTime}`;
     } else {
-      badge.textContent = 'App · Comprobando caché...';
+      badge.textContent = 'App · Preparando offline...';
     }
 
     badge.addEventListener('click', () => {
-      badge.textContent = 'App · Sincronizando...';
-      triggerUpdateCheck();
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+      }
+      badge.textContent = 'App · Comprobando cambios...';
+      triggerUpdateCheck(true);
     });
 
     document.body.appendChild(badge);
     return badge;
-  }
-
-  function formatSyncDate(isoString) {
-    const d = isoString ? new Date(isoString) : new Date();
-    const dia = String(d.getDate()).padStart(2, '0');
-    const mes = String(d.getMonth() + 1).padStart(2, '0');
-    const hora = String(d.getHours()).padStart(2, '0');
-    const min = String(d.getMinutes()).padStart(2, '0');
-    return `${dia}/${mes} ${hora}:${min}`;
-  }
-
-  async function triggerUpdateCheck() {
-    if (!('serviceWorker' in navigator)) return;
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      const target = navigator.serviceWorker.controller || reg.active;
-      if (target) {
-        target.postMessage({ type: 'TM_CHECK_UPDATES' });
-      }
-    } catch (_) {}
   }
 
   function mountInstallButton() {
@@ -224,15 +242,10 @@
     });
   }
 
-  window.addEventListener('DOMContentLoaded', async () => {
-    await initServiceWorker();
-
+  // Montar interfaz ligera sin bloquear la carga inicial
+  window.addEventListener('DOMContentLoaded', () => {
     if (isStandalone) {
       const badge = mountDiscreetStatusBadge();
-
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission();
-      }
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.addEventListener('message', (event) => {
@@ -241,18 +254,20 @@
 
           if (data.type === 'TM_SYNC_PROGRESS') {
             badge.textContent = `App · Descargando ${data.percent}% (${data.cached}/${data.total})`;
+            badge.title = `${data.cached} de ${data.total} archivos guardados en local`;
           } else if (data.type === 'TM_SYNC_DONE') {
             const formatted = formatSyncDate(data.timestamp);
             const pct = typeof data.percent === 'number' ? data.percent : 100;
             localStorage.setItem('tm_last_sync_str', formatted);
             localStorage.setItem('tm_last_sync_pct', String(pct));
-            const suffix = data.updatedCount > 0 ? ` · +${data.updatedCount}` : '';
-            badge.textContent = `App · ${pct}% offline (${data.cached}/${data.total}) · Act. ${formatted}${suffix}`;
+            const suffix = data.updatedCount > 0 ? ` (+${data.updatedCount})` : '';
+            badge.textContent = `App · ${pct}% offline · Act. ${formatted}${suffix}`;
+            badge.title = `${data.cached}/${data.total} archivos listos sin conexión. Clic para buscar cambios.`;
           } else if (data.type === 'TM_SYNC_OFFLINE') {
             const saved = localStorage.getItem('tm_last_sync_str');
             const pct = localStorage.getItem('tm_last_sync_pct') || '0';
             badge.textContent = saved
-              ? `App · Modo avión (${pct}% disponible · Act. ${saved})`
+              ? `App · Modo avión (${pct}% · Act. ${saved})`
               : 'App · Sin conexión';
           } else if (data.type === 'TM_SYNC_ERROR') {
             badge.textContent = 'App · Error al sincronizar (clic para reintentar)';
@@ -260,10 +275,29 @@
         });
       }
 
-      setTimeout(triggerUpdateCheck, 1200);
-      setInterval(triggerUpdateCheck, 60 * 1000);
+      // Pedir permiso de notificaciones solo tras el primer gesto del usuario (evita bloqueos del navegador)
+      if ('Notification' in window && Notification.permission === 'default') {
+        document.addEventListener(
+          'click',
+          () => {
+            if (Notification.permission === 'default') Notification.requestPermission();
+          },
+          { once: true }
+        );
+      }
     } else {
       mountInstallButton();
     }
+  });
+
+  // Registrar el SW únicamente después de que la página haya terminado de cargar por completo
+  window.addEventListener('load', () => {
+    setTimeout(async () => {
+      await initServiceWorker();
+      if (isStandalone) {
+        setTimeout(() => triggerUpdateCheck(false), 1500);
+        setInterval(() => triggerUpdateCheck(false), SYNC_COOLDOWN_MS);
+      }
+    }, isStandalone ? 200 : 1200);
   });
 })();
