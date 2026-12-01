@@ -1,4 +1,62 @@
 (function () {
+  // 1. Inyectar Web App Manifest dinámico en memoria (evita errores 403 en .json)
+  function injectDynamicManifest() {
+    const origin = window.location.origin;
+    const manifestData = {
+      name: 'TestMaster - Portal Jurídico MBC',
+      short_name: 'TestMaster',
+      description: 'Apuntes jurídicos, leyes consolidadas del BOE y simulador de tests offline.',
+      start_url: origin + '/index.html',
+      scope: origin + '/',
+      display: 'standalone',
+      background_color: '#ffffff',
+      theme_color: '#111111',
+      orientation: 'any',
+      icons: [
+        {
+          src: origin + '/icons/android/launchericon-192x192.png',
+          sizes: '192x192',
+          type: 'image/png',
+          purpose: 'any maskable'
+        },
+        {
+          src: origin + '/icons/android/launchericon-512x512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'any maskable'
+        },
+        {
+          src: origin + '/icons/windows/Square150x150Logo.scale-100.png',
+          sizes: '150x150',
+          type: 'image/png'
+        },
+        {
+          src: origin + '/icons/windows/Square44x44Logo.targetsize-256.png',
+          sizes: '256x256',
+          type: 'image/png'
+        },
+        {
+          src: origin + '/icons/ios/1024.png',
+          sizes: '1024x1024',
+          type: 'image/png'
+        }
+      ]
+    };
+
+    const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+    const manifestUrl = URL.createObjectURL(blob);
+
+    let link = document.querySelector('link[rel="manifest"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'manifest';
+      document.head.appendChild(link);
+    }
+    link.href = manifestUrl;
+  }
+
+  injectDynamicManifest();
+
   const isStandalone =
     window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true ||
