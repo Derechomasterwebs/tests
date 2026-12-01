@@ -96,22 +96,25 @@
     style.textContent = `
       #tm-pwa-status {
         position: fixed;
-        bottom: 6px;
-        right: 10px;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
         z-index: 9990;
         font-family: system-ui, -apple-system, sans-serif;
-        font-size: 10.5px;
+        font-size: 11px;
         line-height: 1.2;
-        color: #666;
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(4px);
-        padding: 3px 7px;
-        border-radius: 4px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        opacity: 0.75;
+        color: #555;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(6px);
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, 0.09);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        opacity: 0.85;
         transition: opacity 0.2s ease;
         user-select: none;
         cursor: pointer;
+        white-space: nowrap;
       }
       #tm-pwa-status:hover {
         opacity: 1;
@@ -127,10 +130,15 @@
     badge.title = 'Clic para comprobar actualizaciones de apuntes y leyes ahora';
 
     const savedTime = localStorage.getItem('tm_last_sync_str');
-    badge.textContent = savedTime ? `App · Act. ${savedTime}` : 'App · Iniciando caché...';
+    const savedPct = localStorage.getItem('tm_last_sync_pct');
+    if (savedTime && savedPct) {
+      badge.textContent = `App · ${savedPct}% offline · Act. ${savedTime}`;
+    } else {
+      badge.textContent = 'App · Comprobando caché...';
+    }
 
     badge.addEventListener('click', () => {
-      badge.textContent = 'App · Buscando cambios...';
+      badge.textContent = 'App · Sincronizando...';
       triggerUpdateCheck();
     });
 
@@ -169,7 +177,7 @@
 
     Object.assign(btn.style, {
       position: 'fixed',
-      bottom: '14px',
+      bottom: '54px',
       left: '14px',
       zIndex: '9995',
       background: '#111111',
@@ -232,22 +240,27 @@
           if (!data) return;
 
           if (data.type === 'TM_SYNC_PROGRESS') {
-            badge.textContent = `App · Descargando ${data.done}/${data.total}...`;
+            badge.textContent = `App · Descargando ${data.percent}% (${data.cached}/${data.total})`;
           } else if (data.type === 'TM_SYNC_DONE') {
             const formatted = formatSyncDate(data.timestamp);
+            const pct = typeof data.percent === 'number' ? data.percent : 100;
             localStorage.setItem('tm_last_sync_str', formatted);
-            const suffix = data.updatedCount > 0 ? ` (+${data.updatedCount})` : '';
-            badge.textContent = `App · Act. ${formatted}${suffix}`;
+            localStorage.setItem('tm_last_sync_pct', String(pct));
+            const suffix = data.updatedCount > 0 ? ` · +${data.updatedCount}` : '';
+            badge.textContent = `App · ${pct}% offline (${data.cached}/${data.total}) · Act. ${formatted}${suffix}`;
           } else if (data.type === 'TM_SYNC_OFFLINE') {
             const saved = localStorage.getItem('tm_last_sync_str');
-            badge.textContent = saved ? `App · Offline (Act. ${saved})` : 'App · Sin conexión';
+            const pct = localStorage.getItem('tm_last_sync_pct') || '0';
+            badge.textContent = saved
+              ? `App · Modo avión (${pct}% disponible · Act. ${saved})`
+              : 'App · Sin conexión';
           } else if (data.type === 'TM_SYNC_ERROR') {
-            badge.textContent = 'App · Reintentar sincronización';
+            badge.textContent = 'App · Error al sincronizar (clic para reintentar)';
           }
         });
       }
 
-      setTimeout(triggerUpdateCheck, 1500);
+      setTimeout(triggerUpdateCheck, 1200);
       setInterval(triggerUpdateCheck, 60 * 1000);
     } else {
       mountInstallButton();
