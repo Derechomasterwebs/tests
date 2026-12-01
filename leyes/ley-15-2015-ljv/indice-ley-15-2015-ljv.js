@@ -1824,17 +1824,6 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "capitulo": "",
       "seccion": "",
       "derogado": false
-    },
-    {
-      "id": "art-26-n",
-      "titulo": "Artículo 26 nonies. Resolución.",
-      "archivo": "leyes/ley-15-2015-ljv/art-26-n.md",
-      "historial": true,
-      "libro": "",
-      "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
-      "capitulo": "CAPÍTULO I TER — De la aprobación judicial de la nueva modificación de la mención registral relativa al sexo con posterioridad a una reversión de la rectificación de la mención registral",
-      "seccion": "",
-      "derogado": true
     }
   ]
 };

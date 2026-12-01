@@ -7711,50 +7711,6 @@ window.INDICES_LEYES["ley-organica-del-poder-judicial"] = {
       "derogado": false
     },
     {
-      "id": "art-22-n",
-      "titulo": "Artículo 22 nonies.",
-      "archivo": "leyes/ley-organica-del-poder-judicial/art-22-n.md",
-      "historial": true,
-      "libro": "LIBRO I",
-      "tituloNorma": "TÍTULO I — De la extensión y límites de la jurisdicción",
-      "capitulo": "",
-      "seccion": "",
-      "derogado": true
-    },
-    {
-      "id": "art-22-q",
-      "titulo": "Artículo 22 quáter.",
-      "archivo": "leyes/ley-organica-del-poder-judicial/art-22-q.md",
-      "historial": true,
-      "libro": "LIBRO I",
-      "tituloNorma": "TÍTULO I — De la extensión y límites de la jurisdicción",
-      "capitulo": "",
-      "seccion": "",
-      "derogado": true
-    },
-    {
-      "id": "art-236-n",
-      "titulo": "Artículo 236 nonies.",
-      "archivo": "leyes/ley-organica-del-poder-judicial/art-236-n.md",
-      "historial": true,
-      "libro": "LIBRO III",
-      "tituloNorma": "TÍTULO III — De las actuaciones judiciales",
-      "capitulo": "CAPÍTULO I BIS — Protección de datos de carácter personal en el ámbito de la Administración de Justicia",
-      "seccion": "",
-      "derogado": true
-    },
-    {
-      "id": "art-236-q",
-      "titulo": "Artículo 236 quáter.",
-      "archivo": "leyes/ley-organica-del-poder-judicial/art-236-q.md",
-      "historial": true,
-      "libro": "LIBRO III",
-      "tituloNorma": "TÍTULO III — De las actuaciones judiciales",
-      "capitulo": "CAPÍTULO I BIS — Protección de datos de carácter personal en el ámbito de la Administración de Justicia",
-      "seccion": "",
-      "derogado": true
-    },
-    {
       "id": "art-279-a",
       "titulo": "Artículo 279 a 291.",
       "archivo": "leyes/ley-organica-del-poder-judicial/art-279-a.md",
@@ -7762,28 +7718,6 @@ window.INDICES_LEYES["ley-organica-del-poder-judicial"] = {
       "libro": "LIBRO III",
       "tituloNorma": "TÍTULO IV — De la fe pública judicial y de la documentación",
       "capitulo": "",
-      "seccion": "",
-      "derogado": true
-    },
-    {
-      "id": "art-468-q",
-      "titulo": "Artículo 468 quáter.",
-      "archivo": "leyes/ley-organica-del-poder-judicial/art-468-q.md",
-      "historial": true,
-      "libro": "LIBRO V",
-      "tituloNorma": "TÍTULO II — Del cuerpo de los letrados de la Administración de Justicia",
-      "capitulo": "CAPÍTULO IV — De la responsabilidad disciplinaria",
-      "seccion": "",
-      "derogado": true
-    },
-    {
-      "id": "art-61-q",
-      "titulo": "Artículo 61 quáter.",
-      "archivo": "leyes/ley-organica-del-poder-judicial/art-61-q.md",
-      "historial": true,
-      "libro": "LIBRO I",
-      "tituloNorma": "TÍTULO IV — De la composición y atribuciones de los órganos jurisdiccionales",
-      "capitulo": "CAPÍTULO I — Del Tribunal Supremo",
       "seccion": "",
       "derogado": true
     },

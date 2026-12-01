@@ -9546,17 +9546,6 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-civil"] = {
       "capitulo": "CAPÍTULO II — Del juicio cambiario",
       "seccion": "",
       "derogado": false
-    },
-    {
-      "id": "art-778-q",
-      "titulo": "Artículo 778 quáter. Ámbito de aplicación. Normas generales.",
-      "archivo": "leyes/ley-de-enjuiciamiento-civil/art-778-q.md",
-      "historial": true,
-      "libro": "LIBRO IV",
-      "tituloNorma": "TÍTULO I — De los procesos sobre provisión de medidas judiciales de apoyo a las personas con discapacidad, filiación, matrimonio y menores",
-      "capitulo": "CAPÍTULO IV BIS — Medidas relativas a la restitución o retorno de menores en los supuestos de sustracción internacional",
-      "seccion": "",
-      "derogado": true
     }
   ]
 };

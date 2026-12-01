@@ -2176,28 +2176,6 @@ window.INDICES_LEYES["trlgdcu-defensa-de-los-consumidores-y-usuarios"] = {
       "capitulo": "",
       "seccion": "",
       "derogado": false
-    },
-    {
-      "id": "art-108-q",
-      "titulo": "Artículo 108 quáter. Pago del servicio prestado antes del desistimiento.",
-      "archivo": "leyes/trlgdcu-defensa-de-los-consumidores-y-usuarios/art-108-q.md",
-      "historial": true,
-      "libro": "LIBRO SEGUNDO",
-      "tituloNorma": "TÍTULO III — Contratos celebrados a distancia y contratos celebrados fuera del establecimiento mercantil",
-      "capitulo": "CAPÍTULO III BIS — Normas relativas a los contratos de servicios financieros celebrados a distancia",
-      "seccion": "",
-      "derogado": true
-    },
-    {
-      "id": "art-66-q",
-      "titulo": "Artículo 66 quáter. Prohibición de envíos y suministros no solicitados.",
-      "archivo": "leyes/trlgdcu-defensa-de-los-consumidores-y-usuarios/art-66-q.md",
-      "historial": true,
-      "libro": "LIBRO SEGUNDO",
-      "tituloNorma": "TÍTULO I — Contratos con los consumidores y usuarios",
-      "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": "",
-      "derogado": true
     }
   ]
 };

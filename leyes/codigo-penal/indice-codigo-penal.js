@@ -8217,28 +8217,6 @@ window.INDICES_LEYES["codigo-penal"] = {
       "derogado": true
     },
     {
-      "id": "art-570-q",
-      "titulo": "Artículo 570 quáter",
-      "archivo": "leyes/codigo-penal/art-570-q.md",
-      "historial": true,
-      "libro": "LIBRO II",
-      "tituloNorma": "TÍTULO XXII — Delitos contra el orden público",
-      "capitulo": "CAPÍTULO VI — De las organizaciones y grupos criminales",
-      "seccion": "",
-      "derogado": true
-    },
-    {
-      "id": "art-616-q",
-      "titulo": "Artículo 616 quáter.",
-      "archivo": "leyes/codigo-penal/art-616-q.md",
-      "historial": true,
-      "libro": "LIBRO II",
-      "tituloNorma": "TÍTULO XXIV — Delitos contra la Comunidad Internacional",
-      "capitulo": "CAPÍTULO V — Delito de piratería",
-      "seccion": "",
-      "derogado": true
-    },
-    {
       "id": "articulos-638-y-639",
       "titulo": "Artículos 638 y 639.",
       "archivo": "leyes/codigo-penal/articulos-638-y-639.md",

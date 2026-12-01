@@ -2373,9 +2373,6 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/004.md",
     "procesalpenal/009.md"
   ],
-  "ley-de-enjuiciamiento-penal/art-367-q": [
-    "procesalpenal/004.md"
-  ],
   "ley-de-enjuiciamiento-penal/art-367-septies": [
     "procesalpenal/004.md"
   ],
@@ -2638,9 +2635,6 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/008.md",
     "procesalpenal/009.md"
   ],
-  "ley-de-enjuiciamiento-penal/art-544-q": [
-    "procesalpenal/004.md"
-  ],
   "ley-de-enjuiciamiento-penal/art-544-quinquies": [
     "procesalpenal/009.md"
   ],
@@ -2678,27 +2672,7 @@ window.CITAS_APUNTES_BOE = {
   "ley-de-enjuiciamiento-penal/art-58": [
     "procesalpenal/009.md"
   ],
-  "ley-de-enjuiciamiento-penal/art-588-bis": [
-    "procesalpenal/001.md",
-    "procesalpenal/004.md"
-  ],
   "ley-de-enjuiciamiento-penal/art-588-octies": [
-    "procesalpenal/004.md"
-  ],
-  "ley-de-enjuiciamiento-penal/art-588-quater": [
-    "procesalpenal/004.md"
-  ],
-  "ley-de-enjuiciamiento-penal/art-588-quinquies": [
-    "procesalpenal/004.md"
-  ],
-  "ley-de-enjuiciamiento-penal/art-588-septies": [
-    "procesalpenal/004.md"
-  ],
-  "ley-de-enjuiciamiento-penal/art-588-sexies": [
-    "procesalpenal/004.md"
-  ],
-  "ley-de-enjuiciamiento-penal/art-588-ter": [
-    "procesalpenal/001.md",
     "procesalpenal/004.md"
   ],
   "ley-de-enjuiciamiento-penal/art-589": [
@@ -2990,12 +2964,6 @@ window.CITAS_APUNTES_BOE = {
   "ley-de-enjuiciamiento-penal/art-803": [
     "procesalpenal/008.md"
   ],
-  "ley-de-enjuiciamiento-penal/art-803-bis": [
-    "procesalpenal/004.md"
-  ],
-  "ley-de-enjuiciamiento-penal/art-803-ter": [
-    "procesalpenal/004.md"
-  ],
   "ley-de-enjuiciamiento-penal/art-82": [
     "procesalpenal/002.md"
   ],
@@ -3146,9 +3114,6 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/004.md"
   ],
   "ley-organica-del-poder-judicial/art-22": [
-    "procesalcivil1/003.md"
-  ],
-  "ley-organica-del-poder-judicial/art-22-q": [
     "procesalcivil1/003.md"
   ],
   "ley-organica-del-poder-judicial/art-23": [
