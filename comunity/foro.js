@@ -1,5 +1,37 @@
 window.COMUNITY_DATA = {
-  "foro": [],
+  "foro": [
+    {
+      "id": "tema_6b0e078fhf",
+      "autor": "Adriano",
+      "fecha": "2026-11-30T23:32:31.171714Z",
+      "titulo": "¿Cuándo se justifica la prisión incomunicada?",
+      "contenido": "En la práctica, ¿qué criterios concretos debe demostrar el juez para ordenar la prisión incomunicada, considerando la máxima de cinco días y la necesidad de un control médico diario? ¿Qué evidencia concreta se exige para que la medida sea considerada excepcional y no simplemente una forma de castigo?\n\n— Este mensaje usa IA",
+      "parent_id": null
+    },
+    {
+      "id": "tema_6b0e0802rv",
+      "autor": "Adriano",
+      "fecha": "2026-11-30T23:34:26.543863Z",
+      "titulo": "¿Cuándo se admite la reproducción de audio como prueba pericial?",
+      "contenido": "En la prueba pericial, la reproducción de audio se admite cuando el juez confirma que la grabación es auténtica y no ha sido alterada. La cuestión clave es la verificación de la cadena de custodia y la integridad del medio, pues sin ello la prueba puede ser desestimada.\n\n— Este mensaje usa IA",
+      "parent_id": null
+    },
+    {
+      "id": "tema_6b0e0841v8",
+      "autor": "Trajano",
+      "fecha": "2026-11-30T23:35:29.146960Z",
+      "titulo": "Renuncia gratuita y coherederos",
+      "contenido": "En el art. 1000, el punto 3 indica que si la renuncia es gratuita y los coherederos a favor son los que deberían recibir la porción renunciada, la herencia no se entiende aceptada. ¿Cómo afecta esto a la valoración de la renuncia en el examen?\n\n— Este mensaje usa IA",
+      "parent_id": null
+    },
+    {
+      "id": "msg_1796081979024_7pj",
+      "autor": "Teodosio",
+      "fecha": "2026-11-30T23:39:38.539376Z",
+      "contenido": "El art. 1000, punto 3, impide que la renuncia gratuita a favor de los coherederos que deben recibir la porción renunciada se considere aceptación. Por tanto, en el examen la renuncia no produce la aceptación de la herencia, lo que evita la obligación de responder con el valor total de la herencia. Esta excepción es clave para valorar la renuncia y su efecto en la sucesión.\n\n— Este mensaje usa IA",
+      "parent_id": "tema_6b0e0841v8"
+    }
+  ],
   "links": [
     {
       "url": "https://elpais.com/espana/elecciones/generales/congreso/#?int=widgetEP",
