@@ -1,7 +1,29 @@
-const CACHE_NAME = 'testmaster-offline-v7';
-const META_CACHE = 'testmaster-meta-v7';
+const CORE_CACHE = 'testmaster-core-v6';
+const CONTENT_CACHE = 'testmaster-content-v6';
+const META_CACHE = 'testmaster-meta-v6';
+const ACTIVE_CACHES = new Set([CORE_CACHE, CONTENT_CACHE, META_CACHE]);
+
 const MANIFEST_SCRIPT_URL = '/offline-manifest.js';
-const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac)(\?.*)?$/i;
+const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac|vtt)(\?.*)?$/i;
+
+const BYPASS_PREFIXES = [
+  '/comunity/',
+  '/comunidad/',
+  '/scripts/',
+  '/store/',
+  '/audio/',
+  '/audios/'
+];
+
+const BYPASS_EXACT_PATHS = new Set([
+  '/offline-manifest.js',
+  '/sw.js',
+  '/manifest.json',
+  '/js/user-sync.js',
+  '/notas-publicas.js',
+  '/robots.txt',
+  '/sitemap.xml'
+]);
 
 const EXTERNAL_ASSETS = [
   'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
@@ -10,15 +32,109 @@ const EXTERNAL_ASSETS = [
   'https://cdn.jsdelivr.net/npm/marked-katex-extension@5.1.2/lib/index.umd.js'
 ];
 
-const ALLOWED_CDN_ORIGINS = new Set([
-  'https://cdn.jsdelivr.net'
-]);
+const ALLOWED_CDN_ORIGINS = new Set(['https://cdn.jsdelivr.net']);
 
-// Marca temporal hasta la cual se pausa la descarga masiva para dar prioridad a los clics del usuario
+// Handles cacheados en memoria para no reabrir CacheStorage en cada petición
+let coreCachePromise = null;
+let contentCachePromise = null;
+let metaCachePromise = null;
+
+// Estado en RAM: null = sin comprobar, false = visitante web normal (bypass total), true = app offline activa
+let hasOfflineCache = null;
+let isSyncing = false;
 let pauseSyncUntil = 0;
+
+function getCoreCache() {
+  if (!coreCachePromise) coreCachePromise = caches.open(CORE_CACHE);
+  return coreCachePromise;
+}
+
+function getContentCache() {
+  if (!contentCachePromise) contentCachePromise = caches.open(CONTENT_CACHE);
+  return contentCachePromise;
+}
+
+function getMetaCache() {
+  if (!metaCachePromise) metaCachePromise = caches.open(META_CACHE);
+  return metaCachePromise;
+}
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// Clave canónica idéntica a url.origin + url.pathname (evita ignoreSearch: true -> búsqueda O(1))
+function toCanonicalKey(relPath) {
+  const clean = '/' + relPath.replace(/^\/+/, '');
+  const u = new URL(clean, self.location.origin);
+  return u.origin + u.pathname;
+}
+
+function isMarkdownPath(pathname) {
+  return pathname.toLowerCase().endsWith('.md');
+}
+
+function shouldBypassPath(pathname) {
+  if (BYPASS_EXACT_PATHS.has(pathname)) return true;
+  if (AUDIO_REGEX.test(pathname)) return true;
+  for (let i = 0; i < BYPASS_PREFIXES.length; i++) {
+    if (pathname.startsWith(BYPASS_PREFIXES[i])) return true;
+  }
+  return false;
+}
+
+async function getSyncState() {
+  const meta = await getMetaCache();
+  const res = await meta.match('/sync-state');
+  return res ? await res.json() : null;
+}
+
+async function saveSyncState(stateObj) {
+  const meta = await getMetaCache();
+  await meta.put(
+    '/sync-state',
+    new Response(JSON.stringify(stateObj), {
+      headers: { 'Content-Type': 'application/json' }
+    })
+  );
+}
+
+async function initOfflineFlag() {
+  if (hasOfflineCache !== null) return hasOfflineCache;
+  try {
+    const state = await getSyncState();
+    hasOfflineCache = Boolean(state && state.enabled);
+  } catch (_) {
+    hasOfflineCache = false;
+  }
+  return hasOfflineCache;
+}
+
+async function broadcastToClients(payload) {
+  const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  for (const client of clients) {
+    client.postMessage(payload);
+  }
+}
+
+async function getManifestHeadSignature() {
+  try {
+    const res = await fetch(`${MANIFEST_SCRIPT_URL}?h=${Date.now()}`, {
+      method: 'HEAD',
+      cache: 'no-store'
+    });
+    if (!res.ok) return null;
+    const sig = [
+      res.headers.get('etag'),
+      res.headers.get('last-modified'),
+      res.headers.get('content-length')
+    ]
+      .filter(Boolean)
+      .join('|');
+    return sig || null;
+  } catch (_) {
+    return null;
+  }
 }
 
 async function fetchRemoteManifest() {
@@ -36,68 +152,60 @@ async function fetchRemoteManifest() {
   }
 }
 
-async function broadcastToClients(payload) {
-  const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-  clients.forEach((client) => client.postMessage(payload));
-}
-
-async function getCacheStats(remoteFiles) {
-  if (!remoteFiles) return { cached: 0, total: 0, percent: 0 };
-  const cache = await caches.open(CACHE_NAME);
-  const keys = await cache.keys();
-  const cachedPathSet = new Set(
-    keys
-      .map((req) => {
-        try {
-          return new URL(req.url).pathname.replace(/^\/+/, '');
-        } catch (_) {
-          return '';
+async function precacheExternalAssets() {
+  const coreCache = await getCoreCache();
+  await Promise.all(
+    EXTERNAL_ASSETS.map(async (cdnUrl) => {
+      try {
+        const exists = await coreCache.match(cdnUrl);
+        if (exists) return;
+        let res = await fetch(cdnUrl, { mode: 'cors' }).catch(() => null);
+        if (!res || !res.ok) {
+          res = await fetch(new Request(cdnUrl, { mode: 'no-cors' }));
         }
-      })
-      .filter(Boolean)
+        if (res) {
+          await coreCache.put(cdnUrl, res);
+        }
+      } catch (_) {}
+    })
   );
-
-  const allPaths = Object.keys(remoteFiles);
-  const total = allPaths.length;
-  let cached = 0;
-  for (const p of allPaths) {
-    if (cachedPathSet.has(p.replace(/^\/+/, ''))) {
-      cached++;
-    }
-  }
-  const percent = total > 0 ? Math.min(100, Math.round((cached / total) * 100)) : 0;
-  return { cached, total, percent };
 }
 
-async function fetchAndCacheInBatches(cache, paths, totalManifestFiles, alreadyCachedCount, batchSize = 6) {
+async function downloadPathsCooperatively(items, totalManifestFiles, initialCachedCount, batchSize, delayMs) {
+  const coreCache = await getCoreCache();
+  const contentCache = await getContentCache();
   let newlyCached = 0;
 
-  for (let i = 0; i < paths.length; i += batchSize) {
-    // Si el usuario acaba de navegar o cargar un tema, cedemos el paso inmediatamente
+  for (let i = 0; i < items.length; i += batchSize) {
+    // Ceder el paso inmediatamente si el usuario navega o abre un tema
     while (Date.now() < pauseSyncUntil) {
       await sleep(300);
     }
 
-    const batch = paths.slice(i, i + batchSize);
+    const batch = items.slice(i, i + batchSize);
     await Promise.all(
-      batch.map(async (relPath) => {
-        const url = '/' + relPath.replace(/^\/+/, '');
+      batch.map(async ({ path, isUpdate }) => {
+        const key = toCanonicalKey(path);
+        const targetCache = isMarkdownPath(path) ? contentCache : coreCache;
         try {
-          const response = await fetch(url, { priority: 'low' });
+          const fetchOpts = isUpdate
+            ? { cache: 'no-store', priority: 'low' }
+            : { priority: 'low' };
+          const response = await fetch(key, fetchOpts);
           if (response && response.ok) {
-            await cache.put(url, response.clone());
+            await targetCache.put(key, response);
             newlyCached++;
           }
         } catch (_) {}
       })
     );
 
-    const currentCached = Math.min(totalManifestFiles, alreadyCachedCount + newlyCached);
+    const currentCached = Math.min(totalManifestFiles, initialCachedCount + newlyCached);
     const percent = totalManifestFiles > 0
       ? Math.min(100, Math.round((currentCached / totalManifestFiles) * 100))
       : 100;
 
-    if (newlyCached % 30 === 0 || i + batchSize >= paths.length) {
+    if (newlyCached % 40 === 0 || i + batchSize >= items.length) {
       await broadcastToClients({
         type: 'TM_SYNC_PROGRESS',
         cached: currentCached,
@@ -106,72 +214,17 @@ async function fetchAndCacheInBatches(cache, paths, totalManifestFiles, alreadyC
       });
     }
 
-    // Respiro de 120ms entre lotes para dejar libre el hilo del SW y las conexiones HTTP
-    await sleep(120);
+    if (delayMs > 0 && i + batchSize < items.length) {
+      await sleep(delayMs);
+    }
   }
+
+  return newlyCached;
 }
 
-async function precacheExternalAssets(cache) {
-  await Promise.all(
-    EXTERNAL_ASSETS.map(async (cdnUrl) => {
-      try {
-        const existing = await cache.match(cdnUrl);
-        if (existing) return;
-        let response = await fetch(cdnUrl, { mode: 'cors' }).catch(() => null);
-        if (!response || !response.ok) {
-          response = await fetch(new Request(cdnUrl, { mode: 'no-cors' }));
-        }
-        if (response) {
-          await cache.put(cdnUrl, response.clone());
-        }
-      } catch (_) {}
-    })
-  );
-}
-
-async function getStoredManifest() {
-  const metaCache = await caches.open(META_CACHE);
-  const res = await metaCache.match('/stored-manifest-state');
-  return res ? await res.json() : null;
-}
-
-async function saveStoredManifest(manifestObj) {
-  const metaCache = await caches.open(META_CACHE);
-  await metaCache.put(
-    '/stored-manifest-state',
-    new Response(JSON.stringify(manifestObj), {
-      headers: { 'Content-Type': 'application/json' }
-    })
-  );
-}
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      try {
-        await precacheExternalAssets(cache);
-        const coreFiles = [
-          'index.html',
-          'apuntes.html',
-          'leyes.html',
-          'test.html',
-          'darkmode.js',
-          'apuntes_config.js',
-          'config.js',
-          'leyes/leyes_config.js',
-          'js/app-pwa.js'
-        ];
-        await Promise.all(
-          coreFiles.map(async (f) => {
-            const r = await fetch('/' + f).catch(() => null);
-            if (r && r.ok) await cache.put('/' + f, r);
-          })
-        );
-      } catch (_) {}
-      await self.skipWaiting();
-    })()
-  );
+// Instalación y activación INSTANTÁNEAS (< 10 ms): NUNCA descargan archivos aquí
+self.addEventListener('install', () => {
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -180,18 +233,16 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && k !== META_CACHE)
+          .filter((k) => !ACTIVE_CACHES.has(k))
           .map((k) => caches.delete(k))
       );
+      await initOfflineFlag();
       await self.clients.claim();
-      await syncPortalFiles(false);
     })()
   );
 });
 
-let isSyncing = false;
-
-async function syncPortalFiles(notifyChanges = true) {
+async function syncPortalFiles(notifyChanges = true, force = false) {
   if (isSyncing) return { status: 'busy' };
   if (!self.navigator.onLine) {
     await broadcastToClients({ type: 'TM_SYNC_OFFLINE' });
@@ -200,42 +251,91 @@ async function syncPortalFiles(notifyChanges = true) {
 
   isSyncing = true;
   try {
+    let state = await getSyncState();
+
+    // Activar bandera offline la primera vez que la app instalada pide sincronizar
+    if (!state || !state.enabled) {
+      state = {
+        enabled: true,
+        completed: false,
+        headSig: null,
+        totalFiles: 0,
+        cachedCount: 0,
+        files: {}
+      };
+      await saveSyncState(state);
+      hasOfflineCache = true;
+    } else {
+      hasOfflineCache = true;
+    }
+
+    // Vía ultrarrápida (~20 ms): si ya está al 100% y el HEAD de offline-manifest.js no cambió, salir ya
+    const headSig = await getManifestHeadSignature();
+    if (!force && state.completed && headSig && state.headSig === headSig) {
+      const syncTimestamp = new Date().toISOString();
+      await broadcastToClients({
+        type: 'TM_SYNC_DONE',
+        timestamp: syncTimestamp,
+        updatedCount: 0,
+        cached: state.cachedCount,
+        total: state.totalFiles,
+        percent: 100
+      });
+      return { status: 'unchanged' };
+    }
+
     const remoteManifest = await fetchRemoteManifest();
     if (!remoteManifest || !remoteManifest.files) {
       await broadcastToClients({ type: 'TM_SYNC_ERROR' });
       return { status: 'error' };
     }
 
-    const localManifest = await getStoredManifest();
-    const cache = await caches.open(CACHE_NAME);
-    const cacheKeys = await cache.keys();
-    const existingUrls = new Set(
-      cacheKeys.map((r) => {
-        try {
-          return new URL(r.url).pathname;
-        } catch (_) {
-          return '';
-        }
-      })
-    );
-
-    await precacheExternalAssets(cache);
+    await precacheExternalAssets();
 
     const remoteFiles = remoteManifest.files || {};
-    const localFiles = localManifest ? localManifest.files || {} : {};
-    const totalManifestFiles = Object.keys(remoteFiles).length;
+    const localFiles = state.files || {};
+    const allPaths = Object.keys(remoteFiles);
+    const totalManifestFiles = allPaths.length;
 
-    const toDownload = [];
+    // Solo inspeccionamos CacheStorage si la descarga anterior quedó a medias (reemplaza el escaneo en cada ciclo)
+    let existingKeys = null;
+    if (!state.completed) {
+      const [coreKeys, contentKeys] = await Promise.all([
+        (await getCoreCache()).keys(),
+        (await getContentCache()).keys()
+      ]);
+      existingKeys = new Set();
+      for (const r of coreKeys) existingKeys.add(r.url);
+      for (const r of contentKeys) existingKeys.add(r.url);
+    }
+
+    const coreToDownload = [];
+    const contentToDownload = [];
     const changedStudyItems = [];
 
-    for (const [path, info] of Object.entries(remoteFiles)) {
-      const cleanUrl = '/' + path.replace(/^\/+/, '');
-      const localInfo = localFiles[path];
-      const isMissingInCache = !existingUrls.has(cleanUrl);
+    for (const path of allPaths) {
+      const info = remoteFiles[path];
+      if (shouldBypassPath('/' + path.replace(/^\/+/, ''))) continue;
 
-      if (!localInfo || localInfo.hash !== info.hash || isMissingInCache) {
-        toDownload.push(path);
-        if (localManifest && (!localInfo || localInfo.hash !== info.hash) && info.url && (info.type === 'apuntes' || info.type === 'leyes')) {
+      const localInfo = localFiles[path];
+      const canonical = toCanonicalKey(path);
+      const isHashChanged = Boolean(localInfo && localInfo.hash !== info.hash);
+      const isMissing = existingKeys ? !existingKeys.has(canonical) : !localInfo;
+
+      if (isMissing || isHashChanged) {
+        const entry = { path, isUpdate: isHashChanged };
+        if (isMarkdownPath(path)) {
+          contentToDownload.push(entry);
+        } else {
+          coreToDownload.push(entry);
+        }
+
+        if (
+          state.completed &&
+          (isHashChanged || !localInfo) &&
+          info.url &&
+          (info.type === 'apuntes' || info.type === 'leyes')
+        ) {
           changedStudyItems.push({
             path,
             type: info.type,
@@ -246,22 +346,60 @@ async function syncPortalFiles(notifyChanges = true) {
       }
     }
 
+    // Limpiar archivos eliminados del repositorio
+    const coreCache = await getCoreCache();
+    const contentCache = await getContentCache();
     for (const oldPath of Object.keys(localFiles)) {
       if (!remoteFiles[oldPath]) {
-        await cache.delete('/' + oldPath.replace(/^\/+/, ''));
+        const key = toCanonicalKey(oldPath);
+        const target = isMarkdownPath(oldPath) ? contentCache : coreCache;
+        await target.delete(key);
       }
     }
 
-    const alreadyCachedCount = Math.max(0, totalManifestFiles - toDownload.length);
+    const totalToDownload = coreToDownload.length + contentToDownload.length;
+    let currentBase = Math.max(0, totalManifestFiles - totalToDownload);
 
-    if (toDownload.length > 0) {
-      await fetchAndCacheInBatches(cache, toDownload, totalManifestFiles, alreadyCachedCount, 6);
-      await saveStoredManifest(remoteManifest);
-    } else if (!localManifest) {
-      await saveStoredManifest(remoteManifest);
+    // Fase 1: bajar núcleo (HTML, JS, CSS, iconos) primero para que la app responda offline en ~1 segundo
+    if (coreToDownload.length > 0) {
+      const doneCore = await downloadPathsCooperatively(
+        coreToDownload,
+        totalManifestFiles,
+        currentBase,
+        6,
+        50
+      );
+      currentBase += doneCore;
     }
 
-    if (notifyChanges && changedStudyItems.length > 0 && self.Notification && Notification.permission === 'granted') {
+    // Fase 2: bajar los Markdown en segundo plano muy suave (lotes de 4, pausa de 150 ms)
+    if (contentToDownload.length > 0) {
+      const doneContent = await downloadPathsCooperatively(
+        contentToDownload,
+        totalManifestFiles,
+        currentBase,
+        4,
+        150
+      );
+      currentBase += doneContent;
+    }
+
+    const completedNow = currentBase >= totalManifestFiles;
+    await saveSyncState({
+      enabled: true,
+      completed: completedNow,
+      headSig: completedNow ? headSig : null,
+      totalFiles: totalManifestFiles,
+      cachedCount: currentBase,
+      files: remoteFiles
+    });
+
+    if (
+      notifyChanges &&
+      changedStudyItems.length > 0 &&
+      self.Notification &&
+      Notification.permission === 'granted'
+    ) {
       const hasLeyes = changedStudyItems.some((i) => i.type === 'leyes');
       const hasApuntes = changedStudyItems.some((i) => i.type === 'apuntes');
 
@@ -282,22 +420,22 @@ async function syncPortalFiles(notifyChanges = true) {
         icon: '/icons/android/launchericon-192x192.png',
         badge: '/icons/android/launchericon-192x192.png',
         tag: 'testmaster-content-update',
-        data: {
-          url: firstItem.url
-        }
+        data: { url: firstItem.url }
       });
     }
 
-    const finalStats = await getCacheStats(remoteFiles);
+    const finalPct = totalManifestFiles > 0
+      ? Math.min(100, Math.round((currentBase / totalManifestFiles) * 100))
+      : 100;
     const syncTimestamp = new Date().toISOString();
 
     await broadcastToClients({
       type: 'TM_SYNC_DONE',
       timestamp: syncTimestamp,
-      updatedCount: toDownload.length,
-      cached: finalStats.cached,
-      total: finalStats.total,
-      percent: finalStats.percent
+      updatedCount: totalToDownload,
+      cached: currentBase,
+      total: totalManifestFiles,
+      percent: finalPct
     });
 
     return { status: 'ok', timestamp: syncTimestamp };
@@ -310,73 +448,76 @@ async function syncPortalFiles(notifyChanges = true) {
   }
 }
 
+async function handleCachedFetch(req, url, isSameOrigin) {
+  const enabled = await initOfflineFlag();
+  if (!enabled) {
+    return fetch(req);
+  }
+
+  let targetCache;
+  let exactKey;
+
+  if (isSameOrigin) {
+    const cleanPath = url.pathname === '/' ? '/index.html' : url.pathname;
+    exactKey = url.origin + cleanPath;
+    targetCache = isMarkdownPath(cleanPath) ? await getContentCache() : await getCoreCache();
+  } else {
+    exactKey = req.url;
+    targetCache = await getCoreCache();
+  }
+
+  // Búsqueda exacta O(1) sin ignoreSearch
+  const cached = await targetCache.match(exactKey);
+  if (cached) return cached;
+
+  try {
+    const netRes = await fetch(req);
+    if (netRes && (netRes.ok || netRes.type === 'opaque')) {
+      // Guardar en segundo plano sin retrasar la respuesta al navegador
+      targetCache.put(exactKey, netRes.clone()).catch(() => {});
+    }
+    return netRes;
+  } catch (err) {
+    if (isSameOrigin && req.mode === 'navigate') {
+      const fallback = await (await getCoreCache()).match(self.location.origin + '/index.html');
+      if (fallback) return fallback;
+    }
+    throw err;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
+  // Visitante web normal sin modo offline activado -> bypass síncrono con 0 ms de sobrecarga
+  if (hasOfflineCache === false && self.navigator.onLine) return;
 
   const url = new URL(req.url);
   const isSameOrigin = url.origin === self.location.origin;
   const isAllowedCdn = ALLOWED_CDN_ORIGINS.has(url.origin);
 
   if (!isSameOrigin && !isAllowedCdn) return;
+  if (isSameOrigin && shouldBypassPath(url.pathname)) return;
 
-  if (isSameOrigin) {
-    if (AUDIO_REGEX.test(url.pathname)) return;
-    if (url.pathname === MANIFEST_SCRIPT_URL) return;
+  // Prioridad absoluta al usuario si la sincronización sigue en marcha
+  if (isSyncing) {
+    pauseSyncUntil = Date.now() + 3000;
   }
 
-  // Si el usuario navega o pide un documento mientras sincroniza, pausamos el bucle 2.5s
-  if (isSameOrigin && (req.mode === 'navigate' || url.pathname.endsWith('.md') || url.pathname.endsWith('.js'))) {
-    if (isSyncing) {
-      pauseSyncUntil = Date.now() + 2500;
-    }
-  }
-
-  event.respondWith(
-    (async () => {
-      const cache = await caches.open(CACHE_NAME);
-
-      if (isSameOrigin && req.mode === 'navigate') {
-        const cleanPath = url.pathname === '/' ? '/index.html' : url.pathname;
-        const cachedPage = await cache.match(cleanPath, { ignoreSearch: true });
-        if (cachedPage) return cachedPage;
-      }
-
-      const cached =
-        (await cache.match(req, { ignoreSearch: isSameOrigin })) ||
-        (await cache.match(req.url)) ||
-        (isSameOrigin && url.pathname.endsWith('.html')
-          ? await cache.match(url.pathname, { ignoreSearch: true })
-          : null);
-
-      if (cached) return cached;
-
-      try {
-        const netRes = await fetch(req);
-        if (netRes && (netRes.ok || netRes.type === 'opaque')) {
-          cache.put(req, netRes.clone());
-        }
-        return netRes;
-      } catch (e) {
-        if (isSameOrigin && req.mode === 'navigate') {
-          const fallback = await cache.match('/index.html');
-          if (fallback) return fallback;
-        }
-        throw e;
-      }
-    })()
-  );
+  event.respondWith(handleCachedFetch(req, url, isSameOrigin));
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'TM_CHECK_UPDATES') {
-    event.waitUntil(syncPortalFiles(true));
+  if (!event.data) return;
+  if (event.data.type === 'TM_CHECK_UPDATES') {
+    event.waitUntil(syncPortalFiles(true, Boolean(event.data.force)));
   }
 });
 
 self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'testmaster-bg-sync') {
-    event.waitUntil(syncPortalFiles(true));
+    event.waitUntil(syncPortalFiles(true, false));
   }
 });
 
