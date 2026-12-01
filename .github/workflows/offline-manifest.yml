@@ -1,0 +1,49 @@
+name: Actualizar manifiesto PWA offline
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'offline-manifest.json'
+      - 'audio/**'
+      - 'audios/**'
+      - '**.mp3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pwa-manifest-sync
+  cancel-in-progress: false
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generar offline-manifest.json
+        run: python scripts/build_offline_manifest.py
+
+      - name: Guardar y subir cambios si el manifiesto ha cambiado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add offline-manifest.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios en archivos offline. No se requiere commit."
+          else
+            git commit -m "chore(pwa): actualizar offline-manifest.json"
+            git pull --rebase origin main
+            git push origin main
+          fi
