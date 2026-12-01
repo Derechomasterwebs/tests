@@ -557,6 +557,36 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-penal"] = {
       "seccion": ""
     },
     {
+      "id": "art-48",
+      "titulo": "Artículo 48.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-48.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO II — De la competencia de los Jueces y Tribunales en lo criminal",
+      "capitulo": "Capítulo III — De las competencias negativas y de las que se promueven con Jueces o Tribunales especiales, y de los recursos de queja contra las autoridades administrativas",
+      "seccion": ""
+    },
+    {
+      "id": "art-49",
+      "titulo": "Artículo 49.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-49.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO II — De la competencia de los Jueces y Tribunales en lo criminal",
+      "capitulo": "Capítulo III — De las competencias negativas y de las que se promueven con Jueces o Tribunales especiales, y de los recursos de queja contra las autoridades administrativas",
+      "seccion": ""
+    },
+    {
+      "id": "art-50",
+      "titulo": "Artículo 50.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-50.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO II — De la competencia de los Jueces y Tribunales en lo criminal",
+      "capitulo": "Capítulo III — De las competencias negativas y de las que se promueven con Jueces o Tribunales especiales, y de los recursos de queja contra las autoridades administrativas",
+      "seccion": ""
+    },
+    {
       "id": "art-51",
       "titulo": "Artículo 51.",
       "archivo": "leyes/ley-de-enjuiciamiento-penal/art-51.md",
@@ -1340,6 +1370,136 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-penal"] = {
       "id": "art-127",
       "titulo": "Artículo 127.",
       "archivo": "leyes/ley-de-enjuiciamiento-penal/art-127.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-128",
+      "titulo": "Artículo 128.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-128.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-129",
+      "titulo": "Artículo 129.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-129.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-130",
+      "titulo": "Artículo 130.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-130.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-131",
+      "titulo": "Artículo 131.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-131.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-132",
+      "titulo": "Artículo 132.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-132.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-133",
+      "titulo": "Artículo 133.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-133.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-134",
+      "titulo": "Artículo 134.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-134.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-135",
+      "titulo": "Artículo 135.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-135.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-136",
+      "titulo": "Artículo 136.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-136.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-137",
+      "titulo": "Artículo 137.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-137.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-138",
+      "titulo": "Artículo 138.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-138.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-139",
+      "titulo": "Artículo 139.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-139.md",
+      "historial": false,
+      "libro": "LIBRO I",
+      "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
+      "capitulo": "Capítulo II — Del derecho a la traducción e interpretación.",
+      "seccion": ""
+    },
+    {
+      "id": "art-140",
+      "titulo": "Artículo 140.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-140.md",
       "historial": false,
       "libro": "LIBRO I",
       "tituloNorma": "TÍTULO V — Del derecho a la defensa, a la asistencia jurídica gratuita y a la traducción e interpretación en los juicios criminales.",
@@ -6617,6 +6777,106 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-penal"] = {
       "seccion": ""
     },
     {
+      "id": "art-601",
+      "titulo": "Artículo 601.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-601.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-602",
+      "titulo": "Artículo 602.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-602.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-603",
+      "titulo": "Artículo 603.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-603.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-604",
+      "titulo": "Artículo 604.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-604.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-605",
+      "titulo": "Artículo 605.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-605.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-606",
+      "titulo": "Artículo 606.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-606.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-607",
+      "titulo": "Artículo 607.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-607.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-608",
+      "titulo": "Artículo 608.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-608.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-609",
+      "titulo": "Artículo 609.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-609.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-610",
+      "titulo": "Artículo 610.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-610.md",
+      "historial": false,
+      "libro": "LIBRO II",
+      "tituloNorma": "TÍTULO IX — De las fianzas y embargos",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
       "id": "art-611",
       "titulo": "Artículo 611.",
       "archivo": "leyes/ley-de-enjuiciamiento-penal/art-611.md",
@@ -10147,6 +10407,476 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-penal"] = {
       "seccion": "Sección 6.ª De la decisión del recurso"
     },
     {
+      "id": "art-907",
+      "titulo": "Artículo 907.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-907.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo I — De los recursos de casación por infracción de Ley y por quebrantamiento de forma",
+      "seccion": "Sección 6.ª De la decisión del recurso"
+    },
+    {
+      "id": "art-908",
+      "titulo": "Artículo 908.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-908.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo I — De los recursos de casación por infracción de Ley y por quebrantamiento de forma",
+      "seccion": "Sección 6.ª De la decisión del recurso"
+    },
+    {
+      "id": "art-909",
+      "titulo": "Artículo 909.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-909.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo I — De los recursos de casación por infracción de Ley y por quebrantamiento de forma",
+      "seccion": "Sección 6.ª De la decisión del recurso"
+    },
+    {
+      "id": "art-910",
+      "titulo": "Artículo 910.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-910.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-911",
+      "titulo": "Artículo 911.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-911.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-912",
+      "titulo": "Artículo 912.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-912.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-913",
+      "titulo": "Artículo 913.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-913.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-914",
+      "titulo": "Artículo 914.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-914.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-915",
+      "titulo": "Artículo 915.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-915.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-916",
+      "titulo": "Artículo 916.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-916.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-917",
+      "titulo": "Artículo 917.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-917.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-918",
+      "titulo": "Artículo 918.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-918.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-919",
+      "titulo": "Artículo 919.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-919.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-920",
+      "titulo": "Artículo 920.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-920.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-921",
+      "titulo": "Artículo 921.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-921.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-922",
+      "titulo": "Artículo 922.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-922.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-923",
+      "titulo": "Artículo 923.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-923.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-924",
+      "titulo": "Artículo 924.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-924.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-925",
+      "titulo": "Artículo 925.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-925.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-926",
+      "titulo": "Artículo 926.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-926.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-927",
+      "titulo": "Artículo 927.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-927.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-928",
+      "titulo": "Artículo 928.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-928.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-929",
+      "titulo": "Artículo 929.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-929.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-930",
+      "titulo": "Artículo 930.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-930.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-931",
+      "titulo": "Artículo 931.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-931.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-932",
+      "titulo": "Artículo 932.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-932.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-933",
+      "titulo": "Artículo 933.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-933.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo II — De los recursos de casación por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-934",
+      "titulo": "Artículo 934.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-934.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-935",
+      "titulo": "Artículo 935.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-935.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-936",
+      "titulo": "Artículo 936.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-936.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-937",
+      "titulo": "Artículo 937.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-937.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-938",
+      "titulo": "Artículo 938.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-938.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-939",
+      "titulo": "Artículo 939.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-939.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-940",
+      "titulo": "Artículo 940.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-940.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-941",
+      "titulo": "Artículo 941.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-941.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-942",
+      "titulo": "Artículo 942.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-942.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-943",
+      "titulo": "Artículo 943.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-943.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-944",
+      "titulo": "Artículo 944.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-944.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-945",
+      "titulo": "Artículo 945.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-945.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-946",
+      "titulo": "Artículo 946.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-946.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo III — De la interposición, sustanciación y resolución del recurso de casación por infracción de ley y por quebrantamiento de forma",
+      "seccion": ""
+    },
+    {
+      "id": "art-947",
+      "titulo": "Artículo 947.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-947.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo IV — Del recurso de casación en las causas de muerte",
+      "seccion": ""
+    },
+    {
+      "id": "art-948",
+      "titulo": "Artículo 948.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-948.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo IV — Del recurso de casación en las causas de muerte",
+      "seccion": ""
+    },
+    {
+      "id": "art-949",
+      "titulo": "Artículo 949.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-949.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo IV — Del recurso de casación en las causas de muerte",
+      "seccion": ""
+    },
+    {
+      "id": "art-950",
+      "titulo": "Artículo 950.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-950.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo IV — Del recurso de casación en las causas de muerte",
+      "seccion": ""
+    },
+    {
+      "id": "art-951",
+      "titulo": "Artículo 951.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-951.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo IV — Del recurso de casación en las causas de muerte",
+      "seccion": ""
+    },
+    {
+      "id": "art-952",
+      "titulo": "Artículo 952.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-952.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo IV — Del recurso de casación en las causas de muerte",
+      "seccion": ""
+    },
+    {
+      "id": "art-953",
+      "titulo": "Artículo 953.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-953.md",
+      "historial": false,
+      "libro": "LIBRO V",
+      "tituloNorma": "TÍTULO II — Del recurso de casación",
+      "capitulo": "Capítulo IV — Del recurso de casación en las causas de muerte",
+      "seccion": ""
+    },
+    {
       "id": "art-954",
       "titulo": "Artículo 954.",
       "archivo": "leyes/ley-de-enjuiciamiento-penal/art-954.md",
@@ -10380,6 +11110,56 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-penal"] = {
       "id": "art-977",
       "titulo": "Artículo 977.",
       "archivo": "leyes/ley-de-enjuiciamiento-penal/art-977.md",
+      "historial": false,
+      "libro": "LIBRO VI",
+      "tituloNorma": "",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-978",
+      "titulo": "Artículo 978.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-978.md",
+      "historial": false,
+      "libro": "LIBRO VI",
+      "tituloNorma": "",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-979",
+      "titulo": "Artículo 979.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-979.md",
+      "historial": false,
+      "libro": "LIBRO VI",
+      "tituloNorma": "",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-980",
+      "titulo": "Artículo 980.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-980.md",
+      "historial": false,
+      "libro": "LIBRO VI",
+      "tituloNorma": "",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-981",
+      "titulo": "Artículo 981.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-981.md",
+      "historial": false,
+      "libro": "LIBRO VI",
+      "tituloNorma": "",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-982",
+      "titulo": "Artículo 982.",
+      "archivo": "leyes/ley-de-enjuiciamiento-penal/art-982.md",
       "historial": false,
       "libro": "LIBRO VI",
       "tituloNorma": "",

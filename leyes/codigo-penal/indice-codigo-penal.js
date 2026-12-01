@@ -7235,6 +7235,226 @@ window.INDICES_LEYES["codigo-penal"] = {
       "tituloNorma": "TÍTULO XXIV — Delitos contra la Comunidad Internacional",
       "capitulo": "CAPÍTULO V — Delito de piratería",
       "seccion": ""
+    },
+    {
+      "id": "art-617",
+      "titulo": "Artículo 617.",
+      "archivo": "leyes/codigo-penal/art-617.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO I — Faltas contra las personas",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-618",
+      "titulo": "Artículo 618.",
+      "archivo": "leyes/codigo-penal/art-618.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO I — Faltas contra las personas",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-619",
+      "titulo": "Artículo 619.",
+      "archivo": "leyes/codigo-penal/art-619.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO I — Faltas contra las personas",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-620",
+      "titulo": "Artículo 620.",
+      "archivo": "leyes/codigo-penal/art-620.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO I — Faltas contra las personas",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-621",
+      "titulo": "Artículo 621.",
+      "archivo": "leyes/codigo-penal/art-621.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO I — Faltas contra las personas",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-622",
+      "titulo": "Artículo 622.",
+      "archivo": "leyes/codigo-penal/art-622.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO I — Faltas contra las personas",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-623",
+      "titulo": "Artículo 623.",
+      "archivo": "leyes/codigo-penal/art-623.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO II — Faltas contra el patrimonio",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-624",
+      "titulo": "Artículo 624.",
+      "archivo": "leyes/codigo-penal/art-624.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO II — Faltas contra el patrimonio",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-625",
+      "titulo": "Artículo 625.",
+      "archivo": "leyes/codigo-penal/art-625.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO II — Faltas contra el patrimonio",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-626",
+      "titulo": "Artículo 626.",
+      "archivo": "leyes/codigo-penal/art-626.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO II — Faltas contra el patrimonio",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-627",
+      "titulo": "Artículo 627.",
+      "archivo": "leyes/codigo-penal/art-627.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO II — Faltas contra el patrimonio",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-628",
+      "titulo": "Artículo 628.",
+      "archivo": "leyes/codigo-penal/art-628.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO II — Faltas contra el patrimonio",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-629",
+      "titulo": "Artículo 629.",
+      "archivo": "leyes/codigo-penal/art-629.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO III — Faltas contra los intereses generales",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-630",
+      "titulo": "Artículo 630.",
+      "archivo": "leyes/codigo-penal/art-630.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO III — Faltas contra los intereses generales",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-631",
+      "titulo": "Artículo 631.",
+      "archivo": "leyes/codigo-penal/art-631.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO III — Faltas contra los intereses generales",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-632",
+      "titulo": "Artículo 632.",
+      "archivo": "leyes/codigo-penal/art-632.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO III — Faltas contra los intereses generales",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-633",
+      "titulo": "Artículo 633.",
+      "archivo": "leyes/codigo-penal/art-633.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO IV — Faltas contra el orden público",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-634",
+      "titulo": "Artículo 634.",
+      "archivo": "leyes/codigo-penal/art-634.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO IV — Faltas contra el orden público",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-635",
+      "titulo": "Artículo 635.",
+      "archivo": "leyes/codigo-penal/art-635.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO IV — Faltas contra el orden público",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-636",
+      "titulo": "Artículo 636.",
+      "archivo": "leyes/codigo-penal/art-636.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO IV — Faltas contra el orden público",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-637",
+      "titulo": "Artículo 637.",
+      "archivo": "leyes/codigo-penal/art-637.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO IV — Faltas contra el orden público",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "articulos-638-y-639",
+      "titulo": "Artículos 638 y 639.",
+      "archivo": "leyes/codigo-penal/articulos-638-y-639.md",
+      "historial": false,
+      "libro": "LIBRO III",
+      "tituloNorma": "TÍTULO V — Disposiciones comunes a las faltas",
+      "capitulo": "",
+      "seccion": ""
     }
   ]
 };

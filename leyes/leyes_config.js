@@ -5,7 +5,7 @@ window.LEYES_CONFIG = [
     "nombre": "Código Penal",
     "urlBoe": "https://www.boe.es/eli/es/lo/1995/11/23/10/con",
     "indiceScript": "leyes/codigo-penal/indice-codigo-penal.js",
-    "totalArticulos": 723,
+    "totalArticulos": 745,
     "actualizado": "2026-12-01"
   },
   {
@@ -13,7 +13,7 @@ window.LEYES_CONFIG = [
     "nombre": "Ley de Enjuiciamiento Penal",
     "urlBoe": "https://www.boe.es/eli/es/rd/1882/09/14/(1)/con",
     "indiceScript": "leyes/ley-de-enjuiciamiento-penal/indice-ley-de-enjuiciamiento-penal.js",
-    "totalArticulos": 1056,
+    "totalArticulos": 1134,
     "actualizado": "2026-12-01"
   },
   {
@@ -29,7 +29,7 @@ window.LEYES_CONFIG = [
     "nombre": "Código Civil",
     "urlBoe": "https://www.boe.es/eli/es/rd/1889/07/24/(1)/con",
     "indiceScript": "leyes/codigo-civil/indice-codigo-civil.js",
-    "totalArticulos": 1919,
+    "totalArticulos": 1941,
     "actualizado": "2026-12-01"
   },
   {
@@ -37,7 +37,7 @@ window.LEYES_CONFIG = [
     "nombre": "Ley Orgánica del Poder Judicial",
     "urlBoe": "https://www.boe.es/eli/es/lo/1985/07/01/6/con",
     "indiceScript": "leyes/ley-organica-del-poder-judicial/indice-ley-organica-del-poder-judicial.js",
-    "totalArticulos": 655,
+    "totalArticulos": 700,
     "actualizado": "2026-12-01"
   },
   {

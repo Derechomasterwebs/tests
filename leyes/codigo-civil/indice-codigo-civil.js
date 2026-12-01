@@ -1277,6 +1277,46 @@ window.INDICES_LEYES["codigo-civil"] = {
       "seccion": "Sección 3.ª De la determinación de la filiación no matrimonial"
     },
     {
+      "id": "art-127",
+      "titulo": "Artículo 127.",
+      "archivo": "leyes/codigo-civil/art-127.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO V — De la paternidad y filiación",
+      "capitulo": "CAPÍTULO III — De las acciones de filiación",
+      "seccion": "Sección 1.ª Disposiciones generales"
+    },
+    {
+      "id": "art-128",
+      "titulo": "Artículo 128.",
+      "archivo": "leyes/codigo-civil/art-128.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO V — De la paternidad y filiación",
+      "capitulo": "CAPÍTULO III — De las acciones de filiación",
+      "seccion": "Sección 1.ª Disposiciones generales"
+    },
+    {
+      "id": "art-129",
+      "titulo": "Artículo 129.",
+      "archivo": "leyes/codigo-civil/art-129.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO V — De la paternidad y filiación",
+      "capitulo": "CAPÍTULO III — De las acciones de filiación",
+      "seccion": "Sección 1.ª Disposiciones generales"
+    },
+    {
+      "id": "art-130",
+      "titulo": "Artículo 130.",
+      "archivo": "leyes/codigo-civil/art-130.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO V — De la paternidad y filiación",
+      "capitulo": "CAPÍTULO III — De las acciones de filiación",
+      "seccion": "Sección 1.ª Disposiciones generales"
+    },
+    {
       "id": "art-131",
       "titulo": "Artículo 131.",
       "archivo": "leyes/codigo-civil/art-131.md",
@@ -3030,6 +3070,86 @@ window.INDICES_LEYES["codigo-civil"] = {
       "id": "art-301-a",
       "titulo": "Artículo 301 a 324.",
       "archivo": "leyes/codigo-civil/art-301-a.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO XII — Disposiciones comunes",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-325",
+      "titulo": "Artículo 325.",
+      "archivo": "leyes/codigo-civil/art-325.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO XII — Disposiciones comunes",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-326",
+      "titulo": "Artículo 326.",
+      "archivo": "leyes/codigo-civil/art-326.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO XII — Disposiciones comunes",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-327",
+      "titulo": "Artículo 327.",
+      "archivo": "leyes/codigo-civil/art-327.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO XII — Disposiciones comunes",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-328",
+      "titulo": "Artículo 328.",
+      "archivo": "leyes/codigo-civil/art-328.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO XII — Disposiciones comunes",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-329",
+      "titulo": "Artículo 329.",
+      "archivo": "leyes/codigo-civil/art-329.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO XII — Disposiciones comunes",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-330",
+      "titulo": "Artículo 330.",
+      "archivo": "leyes/codigo-civil/art-330.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO XII — Disposiciones comunes",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-331",
+      "titulo": "Artículo 331.",
+      "archivo": "leyes/codigo-civil/art-331.md",
+      "historial": false,
+      "libro": "LIBRO PRIMERO",
+      "tituloNorma": "TÍTULO XII — Disposiciones comunes",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-332",
+      "titulo": "Artículo 332.",
+      "archivo": "leyes/codigo-civil/art-332.md",
       "historial": false,
       "libro": "LIBRO PRIMERO",
       "tituloNorma": "TÍTULO XII — Disposiciones comunes",
@@ -18257,6 +18377,16 @@ window.INDICES_LEYES["codigo-civil"] = {
       "seccion": "Sección 1.ª De la prenda"
     },
     {
+      "id": "arts-1863-bis-a-1873-bis",
+      "titulo": "Arts. 1863 bis a 1873 bis.",
+      "archivo": "leyes/codigo-civil/arts-1863-bis-a-1873-bis.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XV — De los contratos de prenda, hipoteca y anticresis",
+      "capitulo": "CAPÍTULO II — De la prenda",
+      "seccion": "Sección 2.ª. De la prenda sin desplazamiento"
+    },
+    {
       "id": "art-1874",
       "titulo": "Artículo 1874.",
       "archivo": "leyes/codigo-civil/art-1874.md",
@@ -18630,6 +18760,96 @@ window.INDICES_LEYES["codigo-civil"] = {
       "id": "art-1911",
       "titulo": "Artículo 1911.",
       "archivo": "leyes/codigo-civil/art-1911.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1912",
+      "titulo": "Artículo 1912.",
+      "archivo": "leyes/codigo-civil/art-1912.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1913",
+      "titulo": "Artículo 1913.",
+      "archivo": "leyes/codigo-civil/art-1913.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1914",
+      "titulo": "Artículo 1914.",
+      "archivo": "leyes/codigo-civil/art-1914.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1915",
+      "titulo": "Artículo 1915.",
+      "archivo": "leyes/codigo-civil/art-1915.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1916",
+      "titulo": "Artículo 1916.",
+      "archivo": "leyes/codigo-civil/art-1916.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1917",
+      "titulo": "Artículo 1917.",
+      "archivo": "leyes/codigo-civil/art-1917.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1918",
+      "titulo": "Artículo 1918.",
+      "archivo": "leyes/codigo-civil/art-1918.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1919",
+      "titulo": "Artículo 1919.",
+      "archivo": "leyes/codigo-civil/art-1919.md",
+      "historial": false,
+      "libro": "LIBRO CUARTO",
+      "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",
+      "capitulo": "CAPÍTULO I — Disposiciones generales",
+      "seccion": ""
+    },
+    {
+      "id": "art-1920",
+      "titulo": "Artículo 1920.",
+      "archivo": "leyes/codigo-civil/art-1920.md",
       "historial": false,
       "libro": "LIBRO CUARTO",
       "tituloNorma": "TÍTULO XVII — De la concurrencia y prelación de créditos",

@@ -1327,6 +1327,426 @@ window.INDICES_LEYES["ley-organica-del-poder-judicial"] = {
       "seccion": ""
     },
     {
+      "id": "art-107",
+      "titulo": "Artículo 107.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-107.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-108",
+      "titulo": "Artículo 108.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-108.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-109",
+      "titulo": "Artículo 109.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-109.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-110",
+      "titulo": "Artículo 110.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-110.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-111",
+      "titulo": "Artículo 111.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-111.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-112",
+      "titulo": "Artículo 112.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-112.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-113",
+      "titulo": "Artículo 113.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-113.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-114",
+      "titulo": "Artículo 114.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-114.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-115",
+      "titulo": "Artículo 115.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-115.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-116",
+      "titulo": "Artículo 116.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-116.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-117",
+      "titulo": "Artículo 117.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-117.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-118",
+      "titulo": "Artículo 118.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-118.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-119",
+      "titulo": "Artículo 119.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-119.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-120",
+      "titulo": "Artículo 120.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-120.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-121",
+      "titulo": "Artículo 121.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-121.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-122",
+      "titulo": "Artículo 122.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-122.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-123",
+      "titulo": "Artículo 123.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-123.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-124",
+      "titulo": "Artículo 124.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-124.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-125",
+      "titulo": "Artículo 125.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-125.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-126",
+      "titulo": "Artículo 126.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-126.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-127",
+      "titulo": "Artículo 127.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-127.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-128",
+      "titulo": "Artículo 128.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-128.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-129",
+      "titulo": "Artículo 129.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-129.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-130",
+      "titulo": "Artículo 130.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-130.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-131",
+      "titulo": "Artículo 131.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-131.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-132",
+      "titulo": "Artículo 132.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-132.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-133",
+      "titulo": "Artículo 133.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-133.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-134",
+      "titulo": "Artículo 134.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-134.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-135",
+      "titulo": "Artículo 135.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-135.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-136",
+      "titulo": "Artículo 136.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-136.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-137",
+      "titulo": "Artículo 137.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-137.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-138",
+      "titulo": "Artículo 138.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-138.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-139",
+      "titulo": "Artículo 139.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-139.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-140",
+      "titulo": "Artículo 140.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-140.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-141",
+      "titulo": "Artículo 141.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-141.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-142",
+      "titulo": "Artículo 142.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-142.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-143",
+      "titulo": "Artículo 143.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-143.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-144",
+      "titulo": "Artículo 144.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-144.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-145",
+      "titulo": "Artículo 145.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-145.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-146",
+      "titulo": "Artículo 146.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-146.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-147",
+      "titulo": "Artículo 147.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-147.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
+      "id": "art-148",
+      "titulo": "Artículo 148.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-148.md",
+      "historial": false,
+      "libro": "Del Consejo General del Poder Judicial",
+      "tituloNorma": "TÍTULO II",
+      "capitulo": "",
+      "seccion": ""
+    },
+    {
       "id": "art-149",
       "titulo": "Artículo 149.",
       "archivo": "leyes/ley-organica-del-poder-judicial/art-149.md",
@@ -4044,6 +4464,36 @@ window.INDICES_LEYES["ley-organica-del-poder-judicial"] = {
       "libro": "LIBRO IV",
       "tituloNorma": "TÍTULO III — De la responsabilidad de los Jueces y Magistrados",
       "capitulo": "CAPÍTULO I — De la responsabilidad penal",
+      "seccion": ""
+    },
+    {
+      "id": "art-411",
+      "titulo": "Artículo 411.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-411.md",
+      "historial": false,
+      "libro": "LIBRO IV",
+      "tituloNorma": "TÍTULO III — De la responsabilidad de los Jueces y Magistrados",
+      "capitulo": "CAPÍTULO II — De la responsabilidad civil",
+      "seccion": ""
+    },
+    {
+      "id": "art-412",
+      "titulo": "Artículo 412.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-412.md",
+      "historial": false,
+      "libro": "LIBRO IV",
+      "tituloNorma": "TÍTULO III — De la responsabilidad de los Jueces y Magistrados",
+      "capitulo": "CAPÍTULO II — De la responsabilidad civil",
+      "seccion": ""
+    },
+    {
+      "id": "art-413",
+      "titulo": "Artículo 413.",
+      "archivo": "leyes/ley-organica-del-poder-judicial/art-413.md",
+      "historial": false,
+      "libro": "LIBRO IV",
+      "tituloNorma": "TÍTULO III — De la responsabilidad de los Jueces y Magistrados",
+      "capitulo": "CAPÍTULO II — De la responsabilidad civil",
       "seccion": ""
     },
     {
