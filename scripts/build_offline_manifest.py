@@ -26,9 +26,10 @@ def sha256_file(filepath):
 
 def classify_file(rel_path):
     lower = rel_path.lower()
-    # Ajusta estas rutas si tus leyes están en otra carpeta (ej. leyes/ o boe/)
-    if lower.startswith('leyes/') or lower.startswith('boe/'):
+    # Prioridad 1: cualquier archivo dentro de carpetas de leyes o BOE
+    if '/leyes/' in f'/{lower}' or '/boe/' in f'/{lower}':
         return 'leyes'
+    # Prioridad 2: cualquier otro Markdown de estudio dentro de apuntes/
     if lower.startswith('apuntes/') and lower.endswith('.md'):
         return 'apuntes'
     return 'core'
