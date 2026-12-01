@@ -1,26 +1,20 @@
 name: Actualizar manifiesto PWA offline
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - 'offline-manifest.json'
-      - 'audio/**'
-      - 'audios/**'
-      - '**.mp3'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Pone en cola las ejecuciones en lugar de cancelarlas si llegan varias a la vez
 concurrency:
-  group: pwa-manifest-sync
+  group: testmaster-manifest-sync
   cancel-in-progress: false
 
 jobs:
   build-manifest:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -32,18 +26,44 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Generar offline-manifest.json
-        run: python scripts/build_offline_manifest.py
-
-      - name: Guardar y subir cambios si el manifiesto ha cambiado
+      - name: Generar y subir offline-manifest.json a prueba de choques
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add offline-manifest.json
-          if git diff --staged --quiet; then
-            echo "Sin cambios en archivos offline. No se requiere commit."
-          else
+
+          MAX_RETRIES=6
+          ATTEMPT=1
+
+          while [ $ATTEMPT -le $MAX_RETRIES ]; do
+            echo "Intento $ATTEMPT de $MAX_RETRIES..."
+
+            # 1. Sincronizar siempre con el último estado remoto antes de calcular hashes
+            git fetch origin main
+            git reset --hard origin/main
+
+            # 2. Calcular hashes sobre la versión más reciente del repo
+            python scripts/build_offline_manifest.py
+
+            # 3. Comprobar si realmente ha cambiado algo
+            git add offline-manifest.json
+            if git diff --staged --quiet; then
+              echo "Sin cambios nuevos en apuntes, leyes o código. Finalizando limpiamente."
+              exit 0
+            fi
+
+            # 4. Intentar commit y push
             git commit -m "chore(pwa): actualizar offline-manifest.json"
-            git pull --rebase origin main
-            git push origin main
-          fi
+            if git push origin main; then
+              echo "Manifiesto actualizado y subido con éxito."
+              exit 0
+            fi
+
+            # 5. Si otro workflow se adelantó por milisegundos, esperar un tiempo aleatorio (3-12s) y reintentar
+            SLEEP_TIME=$(( (RANDOM % 10) + 3 ))
+            echo "Conflicto concurrente detectado al hacer push. Reintentando en ${SLEEP_TIME}s..."
+            sleep $SLEEP_TIME
+            ATTEMPT=$((ATTEMPT + 1))
+          done
+
+          echo "No se pudo completar el push tras $MAX_RETRIES intentos."
+          exit 1
