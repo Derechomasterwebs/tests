@@ -1,9 +1,8 @@
-const CACHE_NAME = 'testmaster-offline-v2';
-const META_CACHE = 'testmaster-meta-v2';
-const MANIFEST_URL = '/offline-manifest.json';
+const CACHE_NAME = 'testmaster-offline-v4';
+const META_CACHE = 'testmaster-meta-v4';
+const MANIFEST_SCRIPT_URL = '/offline-manifest.js';
 const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac)(\?.*)?$/i;
 
-// CDNs externos exactos usados en apuntes.html y leyes.html
 const EXTERNAL_ASSETS = [
   'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
   'https://cdn.jsdelivr.net/npm/marked/marked.min.js',
@@ -15,8 +14,28 @@ const ALLOWED_CDN_ORIGINS = new Set([
   'https://cdn.jsdelivr.net'
 ]);
 
-async function fetchAndCacheInBatches(cache, paths, batchSize = 8) {
-  for (let i = 0; i < paths.length; i += batchSize) {
+// Carga nativa sin eval/new Function (100% compatible con CSP de GitHub Pages y Cloudflare)
+function loadRemoteManifestSync() {
+  try {
+    self.OFFLINE_MANIFEST = null;
+    importScripts(MANIFEST_SCRIPT_URL + '?t=' + Date.now());
+    return self.OFFLINE_MANIFEST || null;
+  } catch (err) {
+    console.error('[SW] Error importando offline-manifest.js:', err);
+    return null;
+  }
+}
+
+async function broadcastToClients(payload) {
+  const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  clients.forEach((client) => client.postMessage(payload));
+}
+
+async function fetchAndCacheInBatches(cache, paths, batchSize = 15) {
+  const total = paths.length;
+  let done = 0;
+
+  for (let i = 0; i < total; i += batchSize) {
     const batch = paths.slice(i, i + batchSize);
     await Promise.all(
       batch.map(async (relPath) => {
@@ -27,10 +46,19 @@ async function fetchAndCacheInBatches(cache, paths, batchSize = 8) {
             await cache.put(url, response.clone());
           }
         } catch (err) {
-          console.warn('[SW] No se pudo cachear:', url, err);
+          console.warn('[SW] No se pudo cachear:', url);
         }
       })
     );
+
+    done = Math.min(total, i + batchSize);
+    if (done % 60 === 0 || done === total) {
+      await broadcastToClients({
+        type: 'TM_SYNC_PROGRESS',
+        done,
+        total
+      });
+    }
   }
 }
 
@@ -38,7 +66,6 @@ async function precacheExternalAssets(cache) {
   await Promise.all(
     EXTERNAL_ASSETS.map(async (cdnUrl) => {
       try {
-        // jsDelivr soporta CORS; si falla, reintentamos en modo no-cors (respuesta opaca válida)
         let response = await fetch(cdnUrl, { mode: 'cors' }).catch(() => null);
         if (!response || !response.ok) {
           response = await fetch(new Request(cdnUrl, { mode: 'no-cors' }));
@@ -47,7 +74,7 @@ async function precacheExternalAssets(cache) {
           await cache.put(cdnUrl, response.clone());
         }
       } catch (err) {
-        console.warn('[SW] No se pudo precachear CDN:', cdnUrl, err);
+        console.warn('[SW] No se pudo precachear CDN:', cdnUrl);
       }
     })
   );
@@ -55,14 +82,14 @@ async function precacheExternalAssets(cache) {
 
 async function getStoredManifest() {
   const metaCache = await caches.open(META_CACHE);
-  const res = await metaCache.match(MANIFEST_URL);
+  const res = await metaCache.match('/stored-manifest-state');
   return res ? await res.json() : null;
 }
 
 async function saveStoredManifest(manifestObj) {
   const metaCache = await caches.open(META_CACHE);
   await metaCache.put(
-    MANIFEST_URL,
+    '/stored-manifest-state',
     new Response(JSON.stringify(manifestObj), {
       headers: { 'Content-Type': 'application/json' }
     })
@@ -74,17 +101,19 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
-        // 1. Precachear librerías externas (Marked + KaTeX)
         await precacheExternalAssets(cache);
-
-        // 2. Precachear todo el portal local según offline-manifest.json
-        const res = await fetch(MANIFEST_URL, { cache: 'no-store' });
-        if (res.ok) {
-          const manifest = await res.json();
-          const allPaths = Object.keys(manifest.files || {});
-          await fetchAndCacheInBatches(cache, allPaths);
-          await saveStoredManifest(manifest);
-        }
+        // Cachear al menos las 4 páginas núcleo de inmediato para arranque offline instantáneo
+        await fetchAndCacheInBatches(cache, [
+          'index.html',
+          'apuntes.html',
+          'leyes.html',
+          'test.html',
+          'darkmode.js',
+          'apuntes_config.js',
+          'config.js',
+          'leyes/leyes_config.js',
+          'js/app-pwa.js'
+        ], 9);
       } catch (e) {
         console.error('[SW] Error en instalación inicial:', e);
       }
@@ -103,24 +132,32 @@ self.addEventListener('activate', (event) => {
           .map((k) => caches.delete(k))
       );
       await self.clients.claim();
+      // Arrancar la sincronización completa nada más tomar el control
+      await syncPortalFiles(false);
     })()
   );
 });
 
+let isSyncing = false;
+
 async function syncPortalFiles(notifyChanges = true) {
+  if (isSyncing) return { status: 'busy' };
   if (!self.navigator.onLine) {
+    await broadcastToClients({ type: 'TM_SYNC_OFFLINE' });
     return { status: 'offline' };
   }
 
+  isSyncing = true;
   try {
-    const res = await fetch(MANIFEST_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return { status: 'error' };
+    const remoteManifest = loadRemoteManifestSync();
+    if (!remoteManifest || !remoteManifest.files) {
+      await broadcastToClients({ type: 'TM_SYNC_ERROR' });
+      return { status: 'error' };
+    }
 
-    const remoteManifest = await res.json();
     const localManifest = await getStoredManifest();
     const cache = await caches.open(CACHE_NAME);
 
-    // Asegurar también que los CDNs sigan presentes si se purgó algo
     await precacheExternalAssets(cache);
 
     const remoteFiles = remoteManifest.files || {};
@@ -146,7 +183,7 @@ async function syncPortalFiles(notifyChanges = true) {
     }
 
     if (toDownload.length > 0) {
-      await fetchAndCacheInBatches(cache, toDownload);
+      await fetchAndCacheInBatches(cache, toDownload, 15);
       await saveStoredManifest(remoteManifest);
     }
 
@@ -177,18 +214,20 @@ async function syncPortalFiles(notifyChanges = true) {
     }
 
     const syncTimestamp = new Date().toISOString();
-    const clients = await self.clients.matchAll({ type: 'window' });
-    clients.forEach((client) => {
-      client.postMessage({
-        type: 'TM_SYNC_DONE',
-        timestamp: syncTimestamp,
-        updatedCount: toDownload.length
-      });
+    await broadcastToClients({
+      type: 'TM_SYNC_DONE',
+      timestamp: syncTimestamp,
+      updatedCount: toDownload.length,
+      totalCached: Object.keys(remoteFiles).length
     });
 
     return { status: 'ok', timestamp: syncTimestamp, updatedCount: toDownload.length };
   } catch (err) {
-    return { status: 'offline' };
+    console.error('[SW] Error en syncPortalFiles:', err);
+    await broadcastToClients({ type: 'TM_SYNC_ERROR' });
+    return { status: 'error' };
+  } finally {
+    isSyncing = false;
   }
 }
 
@@ -200,12 +239,11 @@ self.addEventListener('fetch', (event) => {
   const isSameOrigin = url.origin === self.location.origin;
   const isAllowedCdn = ALLOWED_CDN_ORIGINS.has(url.origin);
 
-  // Solo interceptamos nuestro dominio y jsDelivr (Marked, KaTeX y sus fuentes .woff2)
   if (!isSameOrigin && !isAllowedCdn) return;
 
   if (isSameOrigin) {
     if (AUDIO_REGEX.test(url.pathname)) return;
-    if (url.pathname === MANIFEST_URL) return;
+    if (url.pathname === MANIFEST_SCRIPT_URL) return;
   }
 
   event.respondWith(
@@ -219,7 +257,7 @@ self.addEventListener('fetch', (event) => {
       }
 
       const cached =
-        (await cache.match(req)) ||
+        (await cache.match(req, { ignoreSearch: isSameOrigin })) ||
         (await cache.match(req.url)) ||
         (isSameOrigin && url.pathname.endsWith('.html')
           ? await cache.match(url.pathname, { ignoreSearch: true })
