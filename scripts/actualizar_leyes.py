@@ -124,7 +124,6 @@ def extraer_numeros_agrupados(titulo: str) -> list[int]:
 def es_articulo_derogado(titulo: str, cuerpo: str) -> bool:
     if PATRON_DEROGADO.search(titulo):
         return True
-    # Si el cuerpo es muy corto y solo indica derogación/supresión/sin contenido
     if len(cuerpo) <= 120 and PATRON_DEROGADO.search(cuerpo):
         return True
     return False
@@ -137,13 +136,46 @@ def texto_derogado_por_defecto(titulo: str) -> str:
     return "(Derogado)"
 
 
-def extraer_id_boe(url: str) -> str | None:
-    m = re.search(r"\b(BOE-[A-Z]-\d{4}-\d{1,6})\b", url, re.IGNORECASE)
+def extraer_id_boe(texto: str) -> str | None:
+    m = re.search(r"\b(BOE-[A-Z]-\d{4}-\d{1,6})\b", texto, re.IGNORECASE)
     return m.group(1).upper() if m else None
 
 
+def resolver_id_boe(url: str, prev_cat: dict | None = None) -> str | None:
+    """
+    Obtiene el identificador BOE-A-... tanto desde URLs clásicas (?id=BOE-A-...)
+    como desde enlaces ELI (/eli/es/.../con), reutilizando el ID cacheado si existe.
+    """
+    id_directo = extraer_id_boe(url)
+    if id_directo:
+        return id_directo
+
+    if prev_cat and prev_cat.get("idBoe"):
+        id_cache = extraer_id_boe(prev_cat["idBoe"])
+        if id_cache:
+            return id_cache
+
+    if "/eli/" in url.lower():
+        try:
+            req = urllib.request.Request(url, headers=HEADERS_BASE)
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                id_redir = extraer_id_boe(resp.geturl())
+                if id_redir:
+                    return id_redir
+                inicio_html = resp.read(25000).decode("utf-8", errors="replace")
+                return extraer_id_boe(inicio_html)
+        except Exception:
+            return None
+
+    return None
+
+
 def tabla_a_markdown(filas: list[list[str]]) -> str:
-    filas_limpias = [[c.replace("|", "\\|").strip() for c in fila] for fila in filas if any(c.strip() for c in fila)]
+    filas_limpias = [
+        [c.replace("|", "\\|").strip() for c in fila]
+        for fila in filas
+        if any(c.strip() for c in fila)
+    ]
     if not filas_limpias:
         return ""
     num_cols = max(len(f) for f in filas_limpias)
@@ -200,7 +232,6 @@ def construir_entradas_articulo(
     """Construye uno o varios diccionarios de artículo (expandiendo rangos/pares agrupados)."""
     resultados: list[dict] = []
 
-    # Caso 1: Bloque agrupado (ej. 'Artículos 617 a 639', 'Artículos 10 y 11')
     nums_agrupados = extraer_numeros_agrupados(titulo)
     if nums_agrupados:
         texto_bloque = cuerpo_sin_titulo or texto_derogado_por_defecto(titulo)
@@ -220,7 +251,6 @@ def construir_entradas_articulo(
             })
         return resultados
 
-    # Caso 2: Artículo individual
     if not cuerpo_sin_titulo:
         if PATRON_DEROGADO.search(titulo):
             cuerpo_sin_titulo = texto_derogado_por_defecto(titulo)
@@ -250,7 +280,9 @@ def construir_entradas_articulo(
 # ---------------------------------------------------------------------------
 
 
-def http_get(url: str, accept: str | None = None, timeout: int = 35, reintentos: int = 2) -> str:
+def http_get(
+    url: str, accept: str | None = None, timeout: int = 35, reintentos: int = 2
+) -> str:
     headers = dict(HEADERS_BASE)
     if accept:
         headers["Accept"] = accept
@@ -263,7 +295,6 @@ def http_get(url: str, accept: str | None = None, timeout: int = 35, reintentos:
                 charset = resp.headers.get_content_charset() or "utf-8"
                 return resp.read().decode(charset, errors="replace")
         except urllib.error.HTTPError as exc:
-            # 400/403/404 no tiene sentido reintentarlos
             if 400 <= exc.code < 500 and exc.code != 429:
                 raise
             ultimo_error = exc
@@ -371,7 +402,6 @@ def seleccionar_version_vigente(
         vigentes.sort(key=lambda item: (item[0], item[1]))
         return vigentes[-1][2], proxima_vigencia
 
-    # Si todas las versiones están en vacatio legis (ley aún no en vigor), tomamos la primera
     futuras.sort(key=lambda item: (item[0], item[1]))
     return futuras[0][2], proxima_vigencia
 
@@ -446,7 +476,6 @@ def extraer_nota_mod_xml(version_el: ET.Element) -> str:
     if notas:
         return notas[0]
 
-    # Respaldo con los atributos de la propia versión si trae id_norma
     id_norma = (version_el.attrib.get("id_norma") or "").strip()
     f_vig = (version_el.attrib.get("fecha_vigencia") or "").strip()
     if id_norma and f_vig and len(f_vig) == 8:
@@ -497,7 +526,6 @@ def extraer_articulos_api_xml(xml_str: str, hoy_aaaammdd: str) -> tuple[list[dic
         if tipo not in ("precepto", "parte_dispositiva", ""):
             continue
 
-        # Preferimos <p class="articulo"> para mantener paridad exacta con el título web
         titulo_el = None
         for child in version_el:
             if tag_local(child) == "p" and re.search(
@@ -518,7 +546,6 @@ def extraer_articulos_api_xml(xml_str: str, hoy_aaaammdd: str) -> tuple[list[dic
                 continue
             tag = tag_local(child)
 
-            # En el XML de la API, <blockquote> son notas informativas/al pie, no texto legal
             if tag == "blockquote":
                 continue
 
@@ -583,9 +610,13 @@ def extraer_articulos_boe_html(html: str) -> list[dict]:
     jerarquia = {"libro": "", "titulo": "", "capitulo": "", "seccion": ""}
 
     for bloque in soup.select("div.bloque"):
-        libros = bloque.find_all(["h3", "h4", "p"], class_=re.compile(r"\blibro(?:_num|_tit)?\b", re.I))
+        libros = bloque.find_all(
+            ["h3", "h4", "p"], class_=re.compile(r"\blibro(?:_num|_tit)?\b", re.I)
+        )
         if libros:
-            jerarquia["libro"] = " — ".join(limpiar_texto_html(x) for x in libros if limpiar_texto_html(x))
+            jerarquia["libro"] = " — ".join(
+                limpiar_texto_html(x) for x in libros if limpiar_texto_html(x)
+            )
             jerarquia["titulo"] = ""
             jerarquia["capitulo"] = ""
             jerarquia["seccion"] = ""
@@ -605,11 +636,17 @@ def extraer_articulos_boe_html(html: str) -> list[dict]:
             jerarquia["capitulo"] = " — ".join(partes)
             jerarquia["seccion"] = ""
 
-        secciones = bloque.find_all(["h3", "h4", "h5"], class_=re.compile(r"\bseccion(?:_num|_tit)?\b", re.I))
+        secciones = bloque.find_all(
+            ["h3", "h4", "h5"], class_=re.compile(r"\bseccion(?:_num|_tit)?\b", re.I)
+        )
         if secciones:
-            jerarquia["seccion"] = " — ".join(limpiar_texto_html(x) for x in secciones if limpiar_texto_html(x))
+            jerarquia["seccion"] = " — ".join(
+                limpiar_texto_html(x) for x in secciones if limpiar_texto_html(x)
+            )
 
-        titulo_el = bloque.find(["h6", "h5", "h4", "h3", "p"], class_=re.compile(r"\barticulo\b", re.I))
+        titulo_el = bloque.find(
+            ["h6", "h5", "h4", "h3", "p"], class_=re.compile(r"\barticulo\b", re.I)
+        )
         if not titulo_el:
             titulo_el = bloque.find(["h6", "h5", "h4", "h3"])
         if not titulo_el:
@@ -617,7 +654,6 @@ def extraer_articulos_boe_html(html: str) -> list[dict]:
 
         titulo = limpiar_texto_html(titulo_el)
         if not PATRON_ARTICULO_INICIO.match(titulo):
-            # Si no había clases estándar de jerarquía, probamos por texto
             if not (libros or tit_num or tit_nom or cap_num or cap_nom or secciones):
                 actualizar_jerarquia_por_texto(jerarquia, titulo)
             continue
@@ -629,7 +665,9 @@ def extraer_articulos_boe_html(html: str) -> list[dict]:
                 nota_mod = txt_pie
                 break
 
-        for ruido in bloque.select(".notas, .bloque-notas, a.jurisprudencia, span.referencia, form, .linksubir"):
+        for ruido in bloque.select(
+            ".notas, .bloque-notas, a.jurisprudencia, span.referencia, form, .linksubir"
+        ):
             ruido.decompose()
 
         parrafos_md: list[str] = []
@@ -659,8 +697,10 @@ def extraer_articulos_boe_html(html: str) -> list[dict]:
             if hijo.name == "li":
                 parrafos_md.append(f"- {texto}")
             elif hijo.name == "blockquote":
-                # Evitar duplicar notas al pie dentro de blockquote
-                if any(k in texto.lower() for k in PALABRAS_NOTA_MOD) and "ref. boe-" in texto.lower():
+                if (
+                    any(k in texto.lower() for k in PALABRAS_NOTA_MOD)
+                    and "ref. boe-" in texto.lower()
+                ):
                     continue
                 parrafos_md.append(f"> {texto}")
             else:
@@ -714,7 +754,9 @@ def guardar_articulo_con_historial(
         cuerpo_previo = historial_previo
         if cuerpo_previo.startswith(CABECERA_HISTORIAL):
             cuerpo_previo = cuerpo_previo[len(CABECERA_HISTORIAL):].strip()
-        nuevo_historial = f"{CABECERA_HISTORIAL}\n\n{entrada_historial}\n\n---\n\n{cuerpo_previo}"
+        nuevo_historial = (
+            f"{CABECERA_HISTORIAL}\n\n{entrada_historial}\n\n---\n\n{cuerpo_previo}"
+        )
     else:
         nuevo_historial = f"{CABECERA_HISTORIAL}\n\n{entrada_historial}"
 
@@ -728,7 +770,9 @@ def cargar_indice_previo(indice_js_path: Path) -> dict[str, dict]:
         return {}
     try:
         txt = indice_js_path.read_text(encoding="utf-8")
-        m = re.search(r"window\.INDICES_LEYES\[[^\]]+\]\s*=\s*(\{.*\})\s*;?", txt, re.DOTALL)
+        m = re.search(
+            r"window\.INDICES_LEYES\[[^\]]+\]\s*=\s*(\{.*\})\s*;?", txt, re.DOTALL
+        )
         if not m:
             return {}
         data = json.loads(m.group(1))
@@ -762,7 +806,9 @@ def marcar_huerfanos_derogados(
         tiene_hist = MARCADOR_HISTORIAL in contenido
 
         primera_linea = vigente.splitlines()[0].strip() if vigente else ""
-        titulo_limpio = primera_linea.lstrip("#").strip() if primera_linea.startswith("#") else slug
+        titulo_limpio = (
+            primera_linea.lstrip("#").strip() if primera_linea.startswith("#") else slug
+        )
 
         if not PATRON_DEROGADO.search(vigente):
             titulo_md = primera_linea if primera_linea.startswith("#") else f"# {slug}"
@@ -846,9 +892,10 @@ def obtener_articulos_ley(
     if id_boe and not solo_html:
         try:
             xml_str = descargar_texto_api(id_boe)
-            articulos_api, proxima_vigencia = extraer_articulos_api_xml(xml_str, hoy_aaaammdd)
+            articulos_api, proxima_vigencia = extraer_articulos_api_xml(
+                xml_str, hoy_aaaammdd
+            )
 
-            # Control de sanidad: si antes tenía >=10 artículos y de repente cae >50% sin estar derogada
             caida_anomala = (
                 total_previo >= 10
                 and not vigencia_agotada
@@ -864,22 +911,26 @@ def obtener_articulos_ley(
             )
             print(f"   -> [CONTRASTE] API devolvió {motivo}. Contrastando con HTML...")
         except urllib.error.HTTPError as exc:
-            print(f"   -> [AVISO] API devolvió HTTP {exc.code} para {id_boe}. Usando respaldo HTML...")
+            print(
+                f"   -> [AVISO] API devolvió HTTP {exc.code} para {id_boe}. Usando respaldo HTML..."
+            )
         except Exception as exc:
-            print(f"   -> [AVISO] Error en API para {nombre}: {exc}. Usando respaldo HTML...")
+            print(
+                f"   -> [AVISO] Error en API para {nombre}: {exc}. Usando respaldo HTML..."
+            )
 
-    # Respaldo / contraste HTML
     html = descargar_html(url)
     articulos_html = extraer_articulos_boe_html(html)
 
-    # Si ambos devolvieron datos tras una caída anómala, elegimos el más completo
     if articulos_api and len(articulos_api) >= len(articulos_html):
         return articulos_api, "api", proxima_vigencia
     return articulos_html, "html", ""
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Actualizador de leyes consolidadas del BOE.")
+    parser = argparse.ArgumentParser(
+        description="Actualizador de leyes consolidadas del BOE."
+    )
     parser.add_argument(
         "--forzar",
         action="store_true",
@@ -906,19 +957,23 @@ def main() -> None:
         carpeta_ley.mkdir(parents=True, exist_ok=True)
         indice_js_path = carpeta_ley / f"indice-{ley_slug}.js"
 
-        id_boe = extraer_id_boe(url)
         prev_cat = catalogo_previo.get(ley_slug)
+        id_boe = resolver_id_boe(url, prev_cat)
 
-        # 1. Comprobación ultraligera vía API /metadatos
-        meta = consultar_metadatos_api(id_boe) if (id_boe and not args.solo_html) else None
+        meta = (
+            consultar_metadatos_api(id_boe)
+            if (id_boe and not args.solo_html)
+            else None
+        )
         fecha_act_boe = (meta or {}).get("fecha_actualizacion", "")
         vigencia_agotada = (meta or {}).get("vigencia_agotada", "") == "S"
         estatus_derogacion = (meta or {}).get("estatus_derogacion", "") == "S"
 
         if estatus_derogacion or vigencia_agotada:
-            print(f"[{idx + 1}/{len(leyes)}] [AVISO] {nombre} figura como derogada/vigencia agotada en BOE.")
+            print(
+                f"[{idx + 1}/{len(leyes)}] [AVISO] {nombre} figura como derogada/vigencia agotada en BOE."
+            )
 
-        # Saltar si la API confirma que no hubo ningún cambio y no vence hoy una vacatio legis
         prox_vig_previa = (prev_cat or {}).get("proximaVigenciaBoe", "")
         vence_hoy_reforma = bool(prox_vig_previa and prox_vig_previa <= hoy_aaaammdd)
 
@@ -934,13 +989,14 @@ def main() -> None:
         )
 
         if puede_saltar:
-            print(f"[{idx + 1}/{len(leyes)}] {nombre}: sin cambios en BOE ({fecha_act_boe}).")
+            print(
+                f"[{idx + 1}/{len(leyes)}] {nombre}: sin cambios en BOE ({fecha_act_boe})."
+            )
             catalogo.append(prev_cat)
             if idx < len(leyes) - 1:
                 time.sleep(0.25)
             continue
 
-        # 2. Descarga y parseo (API XML principal + contraste/respaldo HTML)
         print(f"[{idx + 1}/{len(leyes)}] Actualizando {nombre}...")
         try:
             total_previo = int((prev_cat or {}).get("totalArticulos", 0))
@@ -954,13 +1010,17 @@ def main() -> None:
                 solo_html=args.solo_html,
             )
         except Exception as exc:
-            print(f"   -> [ERROR] Fallo obteniendo {nombre}: {exc}. Se conserva versión anterior.")
+            print(
+                f"   -> [ERROR] Fallo obteniendo {nombre}: {exc}. Se conserva versión anterior."
+            )
             if prev_cat:
                 catalogo.append(prev_cat)
             continue
 
         if not articulos:
-            print(f"   -> [AVISO] 0 artículos detectados para {nombre}. Se conserva versión anterior.")
+            print(
+                f"   -> [AVISO] 0 artículos detectados para {nombre}. Se conserva versión anterior."
+            )
             if prev_cat:
                 catalogo.append(prev_cat)
             continue
@@ -1016,7 +1076,9 @@ def main() -> None:
             encoding="utf-8",
         )
 
-        extra_huerf = f" | {huerfanos} huérfanos marcados como derogados" if huerfanos else ""
+        extra_huerf = (
+            f" | {huerfanos} huérfanos marcados como derogados" if huerfanos else ""
+        )
         extra_prox = f" | próx. vigencia: {proxima_vigencia}" if proxima_vigencia else ""
         print(f"   -> {modificados} artículos nuevos/modificados{extra_huerf}{extra_prox}.")
 
