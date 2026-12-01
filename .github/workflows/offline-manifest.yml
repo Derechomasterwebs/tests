@@ -6,7 +6,6 @@ on:
 permissions:
   contents: write
 
-# Pone en cola las ejecuciones en lugar de cancelarlas si llegan varias a la vez
 concurrency:
   group: testmaster-manifest-sync
   cancel-in-progress: false
@@ -26,7 +25,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Generar y subir offline-manifest.json a prueba de choques
+      - name: Generar y subir offline-manifest.js a prueba de choques
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -37,28 +36,23 @@ jobs:
           while [ $ATTEMPT -le $MAX_RETRIES ]; do
             echo "Intento $ATTEMPT de $MAX_RETRIES..."
 
-            # 1. Sincronizar siempre con el último estado remoto antes de calcular hashes
             git fetch origin main
             git reset --hard origin/main
 
-            # 2. Calcular hashes sobre la versión más reciente del repo
             python scripts/build_offline_manifest.py
 
-            # 3. Comprobar si realmente ha cambiado algo
-            git add offline-manifest.json
+            git add offline-manifest.js
             if git diff --staged --quiet; then
               echo "Sin cambios nuevos en apuntes, leyes o código. Finalizando limpiamente."
               exit 0
             fi
 
-            # 4. Intentar commit y push
-            git commit -m "chore(pwa): actualizar offline-manifest.json"
+            git commit -m "chore(pwa): actualizar offline-manifest.js"
             if git push origin main; then
               echo "Manifiesto actualizado y subido con éxito."
               exit 0
             fi
 
-            # 5. Si otro workflow se adelantó por milisegundos, esperar un tiempo aleatorio (3-12s) y reintentar
             SLEEP_TIME=$(( (RANDOM % 10) + 3 ))
             echo "Conflicto concurrente detectado al hacer push. Reintentando en ${SLEEP_TIME}s..."
             sleep $SLEEP_TIME
