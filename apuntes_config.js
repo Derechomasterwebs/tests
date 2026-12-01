@@ -59,7 +59,7 @@ const APUNTES_CONFIG = [
       { id: "007", titulo: "T07: La intervención del profesional de la Abogacía en centros policiales y oficinas judiciales", archivo: "apuntes/procesalpenal/007.md" },
       { id: "008", titulo: "T08: La actuación del profesional de la Abogacía en las distintas fases del proceso penal y en el juzgado de guardia", archivo: "apuntes/procesalpenal/008.md" },
       { id: "009", titulo: "T09: La prisión y la libertad provisional", archivo: "apuntes/procesalpenal/009.md" },
-      { id: "010", titulo: "T010: El juicio oral en los distintos procesos penales", archivo: "apuntes/procesalpenal/010.md" }
+      { id: "010", titulo: "T10: El juicio oral en los distintos procesos penales", archivo: "apuntes/procesalpenal/010.md" }
     ]
   },
   {
