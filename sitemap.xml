@@ -166,7 +166,7 @@
   </url>
   <url>
     <loc>https://testmaster.bcloud.es.eu.org/apuntes.html?asig=procesalpenal&amp;tema=004</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://testmaster.bcloud.es.eu.org/apuntes.html?asig=procesalpenal&amp;tema=005</loc>
@@ -178,15 +178,19 @@
   </url>
   <url>
     <loc>https://testmaster.bcloud.es.eu.org/apuntes.html?asig=procesalpenal&amp;tema=007</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://testmaster.bcloud.es.eu.org/apuntes.html?asig=procesalpenal&amp;tema=008</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://testmaster.bcloud.es.eu.org/apuntes.html?asig=procesalpenal&amp;tema=009</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/apuntes.html?asig=procesalpenal&amp;tema=010</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://testmaster.bcloud.es.eu.org/apuntes.html?asig=penal&amp;tema=001</loc>
@@ -689,6 +693,26 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=codigo-penal&amp;art=art-617</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=codigo-penal&amp;art=art-623</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=codigo-penal&amp;art=art-629</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=codigo-penal&amp;art=art-633</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=codigo-penal&amp;art=articulos-638-y-639</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-de-enjuiciamiento-penal</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
@@ -1058,6 +1082,18 @@
   </url>
   <url>
     <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-de-enjuiciamiento-penal&amp;art=art-847</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-de-enjuiciamiento-penal&amp;art=art-910</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-de-enjuiciamiento-penal&amp;art=art-934</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-de-enjuiciamiento-penal&amp;art=art-947</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
@@ -1521,7 +1557,7 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=codigo-civil&amp;art=art-131</loc>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=codigo-civil&amp;art=art-127</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
@@ -2041,6 +2077,10 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-organica-del-poder-judicial&amp;art=art-107</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-organica-del-poder-judicial&amp;art=art-149</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
@@ -2198,6 +2238,10 @@
   </url>
   <url>
     <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-organica-del-poder-judicial&amp;art=art-405</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://testmaster.bcloud.es.eu.org/leyes.html?ley=ley-organica-del-poder-judicial&amp;art=art-411</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
