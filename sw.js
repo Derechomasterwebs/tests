@@ -1,7 +1,19 @@
-const CACHE_NAME = 'testmaster-offline-v1';
-const META_CACHE = 'testmaster-meta-v1';
+const CACHE_NAME = 'testmaster-offline-v2';
+const META_CACHE = 'testmaster-meta-v2';
 const MANIFEST_URL = '/offline-manifest.json';
 const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac)(\?.*)?$/i;
+
+// CDNs externos exactos usados en apuntes.html y leyes.html
+const EXTERNAL_ASSETS = [
+  'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
+  'https://cdn.jsdelivr.net/npm/marked/marked.min.js',
+  'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+  'https://cdn.jsdelivr.net/npm/marked-katex-extension@5.1.2/lib/index.umd.js'
+];
+
+const ALLOWED_CDN_ORIGINS = new Set([
+  'https://cdn.jsdelivr.net'
+]);
 
 async function fetchAndCacheInBatches(cache, paths, batchSize = 8) {
   for (let i = 0; i < paths.length; i += batchSize) {
@@ -20,6 +32,25 @@ async function fetchAndCacheInBatches(cache, paths, batchSize = 8) {
       })
     );
   }
+}
+
+async function precacheExternalAssets(cache) {
+  await Promise.all(
+    EXTERNAL_ASSETS.map(async (cdnUrl) => {
+      try {
+        // jsDelivr soporta CORS; si falla, reintentamos en modo no-cors (respuesta opaca válida)
+        let response = await fetch(cdnUrl, { mode: 'cors' }).catch(() => null);
+        if (!response || !response.ok) {
+          response = await fetch(new Request(cdnUrl, { mode: 'no-cors' }));
+        }
+        if (response) {
+          await cache.put(cdnUrl, response.clone());
+        }
+      } catch (err) {
+        console.warn('[SW] No se pudo precachear CDN:', cdnUrl, err);
+      }
+    })
+  );
 }
 
 async function getStoredManifest() {
@@ -43,6 +74,10 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
+        // 1. Precachear librerías externas (Marked + KaTeX)
+        await precacheExternalAssets(cache);
+
+        // 2. Precachear todo el portal local según offline-manifest.json
         const res = await fetch(MANIFEST_URL, { cache: 'no-store' });
         if (res.ok) {
           const manifest = await res.json();
@@ -84,6 +119,9 @@ async function syncPortalFiles(notifyChanges = true) {
     const remoteManifest = await res.json();
     const localManifest = await getStoredManifest();
     const cache = await caches.open(CACHE_NAME);
+
+    // Asegurar también que los CDNs sigan presentes si se purgó algo
+    await precacheExternalAssets(cache);
 
     const remoteFiles = remoteManifest.files || {};
     const localFiles = localManifest ? localManifest.files || {} : {};
@@ -159,15 +197,22 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (AUDIO_REGEX.test(url.pathname)) return;
-  if (url.pathname === MANIFEST_URL) return;
+  const isSameOrigin = url.origin === self.location.origin;
+  const isAllowedCdn = ALLOWED_CDN_ORIGINS.has(url.origin);
+
+  // Solo interceptamos nuestro dominio y jsDelivr (Marked, KaTeX y sus fuentes .woff2)
+  if (!isSameOrigin && !isAllowedCdn) return;
+
+  if (isSameOrigin) {
+    if (AUDIO_REGEX.test(url.pathname)) return;
+    if (url.pathname === MANIFEST_URL) return;
+  }
 
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
 
-      if (req.mode === 'navigate') {
+      if (isSameOrigin && req.mode === 'navigate') {
         const cleanPath = url.pathname === '/' ? '/index.html' : url.pathname;
         const cachedPage = await cache.match(cleanPath, { ignoreSearch: true });
         if (cachedPage) return cachedPage;
@@ -175,18 +220,21 @@ self.addEventListener('fetch', (event) => {
 
       const cached =
         (await cache.match(req)) ||
-        (url.pathname.endsWith('.html') ? await cache.match(url.pathname, { ignoreSearch: true }) : null);
+        (await cache.match(req.url)) ||
+        (isSameOrigin && url.pathname.endsWith('.html')
+          ? await cache.match(url.pathname, { ignoreSearch: true })
+          : null);
 
       if (cached) return cached;
 
       try {
         const netRes = await fetch(req);
-        if (netRes && netRes.ok) {
+        if (netRes && (netRes.ok || netRes.type === 'opaque')) {
           cache.put(req, netRes.clone());
         }
         return netRes;
       } catch (e) {
-        if (req.mode === 'navigate') {
+        if (isSameOrigin && req.mode === 'navigate') {
           const fallback = await cache.match('/index.html');
           if (fallback) return fallback;
         }
