@@ -1,0 +1,158 @@
+name: Limpiar duplicados de migración BOE
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simular sin borrar ni modificar archivos (true/false)"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+permissions:
+  contents: write
+
+jobs:
+  limpiar-migracion:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install beautifulsoup4
+
+      - name: Auditar y limpiar duplicados de migración conservando historial
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          python - << 'EOF'
+          import os
+          import re
+          from pathlib import Path
+
+          dry_run = os.environ.get("DRY_RUN", "true").lower() == "true"
+          leyes_dir = Path("leyes")
+          marcador = "<!-- HISTORIAL_BOE -->"
+          cabecera_hist = "## 📜 Historial de redacciones anteriores"
+
+          # Mapeo de los antiguos sufijos numéricos colisionados (-2 -> -b, -3 -> -c, etc.)
+          letras = "bcdefghijklmnopqrstuvwxyz"
+
+          eliminados = 0
+          historiales_fusionados = 0
+
+          for carpeta_ley in sorted(leyes_dir.iterdir()):
+              if not carpeta_ley.is_dir():
+                  continue
+
+              for ruta_md in sorted(carpeta_ley.glob("art-*.md")):
+                  contenido = ruta_md.read_text(encoding="utf-8")
+                  if "Suprimido del texto consolidado del BOE" not in contenido:
+                      continue
+
+                  partes = contenido.split(marcador, 1)
+                  vigente = partes[0].strip()
+                  if "(Derogado / suprimido del texto consolidado BOE)" not in vigente:
+                      continue
+
+                  historial = partes[1].strip() if len(partes) > 1 else ""
+                  stem = ruta_md.stem  # ej. art-588-bis-2 o art-570-quater
+
+                  # Buscar si existe un archivo destino real al que corresponde este duplicado
+                  destino = None
+
+                  # Caso A: Antiguo contador de colisión (-2 -> -b, -3 -> -c, etc.)
+                  m_col = re.match(r"^(art-\d+-(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies))-(\d+)$", stem)
+                  if m_col:
+                      base = m_col.group(1)
+                      idx = int(m_col.group(2)) - 2
+                      if 0 <= idx < len(letras):
+                          candidato = carpeta_ley / f"{base}-{letras[idx]}.md"
+                          if candidato.exists():
+                              destino = candidato
+
+                  # Caso B: Antiguo slug truncado (ej. art-588-bis cuando el real es art-588-bis-a)
+                  if destino is None:
+                      candidato_a = carpeta_ley / f"{stem}-a.md"
+                      if candidato_a.exists():
+                          destino = candidato_a
+
+                  # Caso C: Búsqueda por título exacto del encabezado en otro archivo de la misma ley
+                  if destino is None:
+                      primera_linea = vigente.splitlines()[0].strip()
+                      for otro in carpeta_ley.glob("art-*.md"):
+                          if otro == ruta_md:
+                              continue
+                          otro_txt = otro.read_text(encoding="utf-8")
+                          if "(Derogado / suprimido del texto consolidado BOE)" in otro_txt.split(marcador, 1)[0]:
+                              continue
+                          if otro_txt.splitlines()[0].strip() == primera_linea:
+                              destino = otro
+                              break
+
+                  if destino is None:
+                      print(f"[CONSERVADO] {ruta_md}: sin equivalente activo (posible artículo realmente suprimido).")
+                      continue
+
+                  # Extraer bloques de historial previos a la marca de supresión de hoy
+                  bloques_hist = re.split(r"\n---\n", historial)
+                  bloques_reales = [
+                      b.replace(cabecera_hist, "").strip()
+                      for b in bloques_hist
+                      if b.strip() and "Suprimido del texto consolidado del BOE" not in b
+                  ]
+
+                  if bloques_reales:
+                      print(f"[FUSIONAR + BORRAR] {ruta_md} -> {destino} ({len(bloques_reales)} entradas históricas reales)")
+                      historiales_fusionados += 1
+                      if not dry_run:
+                          dest_txt = destino.read_text(encoding="utf-8")
+                          extra = "\n\n---\n\n".join(bloques_reales)
+                          if marcador in dest_txt:
+                              dest_vig, dest_hist = dest_txt.split(marcador, 1)
+                              dest_hist = dest_hist.strip()
+                              if dest_hist.startswith(cabecera_hist):
+                                  dest_hist = dest_hist[len(cabecera_hist):].strip()
+                              nuevo_dest = f"{dest_vig.strip()}\n\n{marcador}\n\n{cabecera_hist}\n\n{dest_hist}\n\n---\n\n{extra}\n"
+                          else:
+                              nuevo_dest = f"{dest_txt.strip()}\n\n{marcador}\n\n{cabecera_hist}\n\n{extra}\n"
+                          destino.write_text(nuevo_dest, encoding="utf-8")
+                  else:
+                      print(f"[BORRAR DUPLICADO LIMPIO] {ruta_md} -> reemplazado por {destino}")
+
+                  eliminados += 1
+                  if not dry_run:
+                      ruta_md.unlink()
+
+          modo = "SIMULACIÓN (DRY RUN)" if dry_run else "EJECUCIÓN REAL"
+          print(f"\nResumen [{modo}]: {eliminados} duplicados detectados/eliminados | {historiales_fusionados} historiales fusionados.")
+          EOF
+
+      - name: Regenerar índices y referencias cruzadas
+        if: github.event.inputs.dry_run == 'false'
+        run: |
+          python scripts/actualizar_leyes.py --forzar
+          python scripts/indexar_citas.py
+
+      - name: Commit y push de limpieza
+        if: github.event.inputs.dry_run == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leyes/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: limpiar duplicados de migración BOE conservando historial"
+            git push
+          else
+            echo "No hubo cambios que commitear."
+          fi
