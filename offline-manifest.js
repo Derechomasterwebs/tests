@@ -850,7 +850,7 @@ self.OFFLINE_MANIFEST = {
       "type": "core"
     },
     "js/app-pwa.js": {
-      "hash": "0c9ae5e4f96e8ac4",
+      "hash": "adbf665fb6f4f0cc",
       "type": "core"
     },
     "js/comunity-plugin.js": {
