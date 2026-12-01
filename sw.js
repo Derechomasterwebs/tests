@@ -1,5 +1,5 @@
-const CACHE_NAME = 'testmaster-offline-v4';
-const META_CACHE = 'testmaster-meta-v4';
+const CACHE_NAME = 'testmaster-offline-v5';
+const META_CACHE = 'testmaster-meta-v5';
 const MANIFEST_SCRIPT_URL = '/offline-manifest.js';
 const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac)(\?.*)?$/i;
 
@@ -14,14 +14,18 @@ const ALLOWED_CDN_ORIGINS = new Set([
   'https://cdn.jsdelivr.net'
 ]);
 
-// Carga nativa sin eval/new Function (100% compatible con CSP de GitHub Pages y Cloudflare)
-function loadRemoteManifestSync() {
+// Lee offline-manifest.js por fetch + JSON.parse (cero eval, cero límites de importScripts)
+async function fetchRemoteManifest() {
   try {
-    self.OFFLINE_MANIFEST = null;
-    importScripts(MANIFEST_SCRIPT_URL + '?t=' + Date.now());
-    return self.OFFLINE_MANIFEST || null;
+    const res = await fetch(`${MANIFEST_SCRIPT_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const rawText = await res.text();
+    const jsonText = rawText
+      .replace(/^\s*(?:self|window)\.OFFLINE_MANIFEST\s*=\s*/, '')
+      .replace(/;\s*$/, '');
+    return JSON.parse(jsonText);
   } catch (err) {
-    console.error('[SW] Error importando offline-manifest.js:', err);
+    console.error('[SW] Error leyendo offline-manifest.js:', err);
     return null;
   }
 }
@@ -31,11 +35,38 @@ async function broadcastToClients(payload) {
   clients.forEach((client) => client.postMessage(payload));
 }
 
-async function fetchAndCacheInBatches(cache, paths, batchSize = 15) {
-  const total = paths.length;
-  let done = 0;
+async function getCacheStats(remoteFiles) {
+  if (!remoteFiles) return { cached: 0, total: 0, percent: 0 };
+  const cache = await caches.open(CACHE_NAME);
+  const keys = await cache.keys();
+  const cachedPathSet = new Set(
+    keys
+      .map((req) => {
+        try {
+          return new URL(req.url).pathname.replace(/^\/+/, '');
+        } catch (_) {
+          return '';
+        }
+      })
+      .filter(Boolean)
+  );
 
-  for (let i = 0; i < total; i += batchSize) {
+  const allPaths = Object.keys(remoteFiles);
+  const total = allPaths.length;
+  let cached = 0;
+  for (const p of allPaths) {
+    if (cachedPathSet.has(p.replace(/^\/+/, ''))) {
+      cached++;
+    }
+  }
+  const percent = total > 0 ? Math.min(100, Math.round((cached / total) * 100)) : 0;
+  return { cached, total, percent };
+}
+
+async function fetchAndCacheInBatches(cache, paths, totalManifestFiles, alreadyCachedCount, batchSize = 18) {
+  let newlyCached = 0;
+
+  for (let i = 0; i < paths.length; i += batchSize) {
     const batch = paths.slice(i, i + batchSize);
     await Promise.all(
       batch.map(async (relPath) => {
@@ -44,21 +75,23 @@ async function fetchAndCacheInBatches(cache, paths, batchSize = 15) {
           const response = await fetch(url, { cache: 'no-store' });
           if (response && response.ok) {
             await cache.put(url, response.clone());
+            newlyCached++;
           }
-        } catch (err) {
-          console.warn('[SW] No se pudo cachear:', url);
-        }
+        } catch (_) {}
       })
     );
 
-    done = Math.min(total, i + batchSize);
-    if (done % 60 === 0 || done === total) {
-      await broadcastToClients({
-        type: 'TM_SYNC_PROGRESS',
-        done,
-        total
-      });
-    }
+    const currentCached = Math.min(totalManifestFiles, alreadyCachedCount + newlyCached);
+    const percent = totalManifestFiles > 0
+      ? Math.min(100, Math.round((currentCached / totalManifestFiles) * 100))
+      : 100;
+
+    await broadcastToClients({
+      type: 'TM_SYNC_PROGRESS',
+      cached: currentCached,
+      total: totalManifestFiles,
+      percent
+    });
   }
 }
 
@@ -73,9 +106,7 @@ async function precacheExternalAssets(cache) {
         if (response) {
           await cache.put(cdnUrl, response.clone());
         }
-      } catch (err) {
-        console.warn('[SW] No se pudo precachear CDN:', cdnUrl);
-      }
+      } catch (_) {}
     })
   );
 }
@@ -102,8 +133,7 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(CACHE_NAME);
       try {
         await precacheExternalAssets(cache);
-        // Cachear al menos las 4 páginas núcleo de inmediato para arranque offline instantáneo
-        await fetchAndCacheInBatches(cache, [
+        const coreFiles = [
           'index.html',
           'apuntes.html',
           'leyes.html',
@@ -113,10 +143,14 @@ self.addEventListener('install', (event) => {
           'config.js',
           'leyes/leyes_config.js',
           'js/app-pwa.js'
-        ], 9);
-      } catch (e) {
-        console.error('[SW] Error en instalación inicial:', e);
-      }
+        ];
+        await Promise.all(
+          coreFiles.map(async (f) => {
+            const r = await fetch('/' + f, { cache: 'no-store' }).catch(() => null);
+            if (r && r.ok) await cache.put('/' + f, r);
+          })
+        );
+      } catch (_) {}
       await self.skipWaiting();
     })()
   );
@@ -132,7 +166,6 @@ self.addEventListener('activate', (event) => {
           .map((k) => caches.delete(k))
       );
       await self.clients.claim();
-      // Arrancar la sincronización completa nada más tomar el control
       await syncPortalFiles(false);
     })()
   );
@@ -149,7 +182,7 @@ async function syncPortalFiles(notifyChanges = true) {
 
   isSyncing = true;
   try {
-    const remoteManifest = loadRemoteManifestSync();
+    const remoteManifest = await fetchRemoteManifest();
     if (!remoteManifest || !remoteManifest.files) {
       await broadcastToClients({ type: 'TM_SYNC_ERROR' });
       return { status: 'error' };
@@ -157,20 +190,34 @@ async function syncPortalFiles(notifyChanges = true) {
 
     const localManifest = await getStoredManifest();
     const cache = await caches.open(CACHE_NAME);
+    const cacheKeys = await cache.keys();
+    const existingUrls = new Set(
+      cacheKeys.map((r) => {
+        try {
+          return new URL(r.url).pathname;
+        } catch (_) {
+          return '';
+        }
+      })
+    );
 
     await precacheExternalAssets(cache);
 
     const remoteFiles = remoteManifest.files || {};
     const localFiles = localManifest ? localManifest.files || {} : {};
+    const totalManifestFiles = Object.keys(remoteFiles).length;
 
     const toDownload = [];
     const changedStudyItems = [];
 
     for (const [path, info] of Object.entries(remoteFiles)) {
+      const cleanUrl = '/' + path.replace(/^\/+/, '');
       const localInfo = localFiles[path];
-      if (!localInfo || localInfo.hash !== info.hash) {
+      const isMissingInCache = !existingUrls.has(cleanUrl);
+
+      if (!localInfo || localInfo.hash !== info.hash || isMissingInCache) {
         toDownload.push(path);
-        if (localManifest && (info.type === 'apuntes' || info.type === 'leyes')) {
+        if (localManifest && localInfo && localInfo.hash !== info.hash && (info.type === 'apuntes' || info.type === 'leyes')) {
           changedStudyItems.push({ path, type: info.type });
         }
       }
@@ -182,8 +229,12 @@ async function syncPortalFiles(notifyChanges = true) {
       }
     }
 
+    const alreadyCachedCount = Math.max(0, totalManifestFiles - toDownload.length);
+
     if (toDownload.length > 0) {
-      await fetchAndCacheInBatches(cache, toDownload, 15);
+      await fetchAndCacheInBatches(cache, toDownload, totalManifestFiles, alreadyCachedCount, 18);
+      await saveStoredManifest(remoteManifest);
+    } else if (!localManifest) {
       await saveStoredManifest(remoteManifest);
     }
 
@@ -213,15 +264,19 @@ async function syncPortalFiles(notifyChanges = true) {
       });
     }
 
+    const finalStats = await getCacheStats(remoteFiles);
     const syncTimestamp = new Date().toISOString();
+
     await broadcastToClients({
       type: 'TM_SYNC_DONE',
       timestamp: syncTimestamp,
       updatedCount: toDownload.length,
-      totalCached: Object.keys(remoteFiles).length
+      cached: finalStats.cached,
+      total: finalStats.total,
+      percent: finalStats.percent
     });
 
-    return { status: 'ok', timestamp: syncTimestamp, updatedCount: toDownload.length };
+    return { status: 'ok', timestamp: syncTimestamp };
   } catch (err) {
     console.error('[SW] Error en syncPortalFiles:', err);
     await broadcastToClients({ type: 'TM_SYNC_ERROR' });
