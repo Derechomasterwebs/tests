@@ -12,7 +12,12 @@ EXCLUDE_DIRS = {
 
 EXCLUDE_FILES = {
     'offline-manifest.json', 'offline-manifest.js', 'manifest.json',
-    'sw.js', 'robots.txt', 'sitemap.xml', 'CNAME', 'README.md', 'LICENSE'
+    'sw.js', 'robots.txt', 'sitemap.xml', 'CNAME', 'README.md', 'LICENSE',
+    'notas-publicas.js'
+}
+
+EXCLUDE_REL_PATHS = {
+    'js/user-sync.js'
 }
 
 def sha256_file(filepath):
@@ -31,13 +36,8 @@ def classify_file(rel_path):
     return 'core'
 
 def load_public_metadata():
-    """
-    Cruza apuntes_config.js y leyes/leyes_config.js + indice-*.js para mapear
-    cada ruta .md a su título público y URL exacta del visor.
-    """
     meta_map = {}
 
-    # 1. Apuntes desde apuntes_config.js
     if os.path.exists('apuntes_config.js'):
         try:
             with open('apuntes_config.js', 'r', encoding='utf-8') as f:
@@ -48,9 +48,7 @@ def load_public_metadata():
                 re.DOTALL
             )
             for block in asig_blocks:
-                asig_nombre = block.group(1)
-                asig_id = block.group(2)
-                temas_raw = block.group(3)
+                asig_nombre, asig_id, temas_raw = block.group(1), block.group(2), block.group(3)
                 tema_items = re.finditer(
                     r'\{\s*id:\s*"([^"]+)"\s*,\s*titulo:\s*"([^"]+)"\s*,\s*archivo:\s*"([^"]+)"\s*\}',
                     temas_raw
@@ -67,7 +65,6 @@ def load_public_metadata():
         except Exception as e:
             print(f"Aviso leyendo apuntes_config.js: {e}")
 
-    # 2. Leyes desde leyes/leyes_config.js y sus indice-*.js
     leyes_cfg_path = os.path.join('leyes', 'leyes_config.js')
     if os.path.exists(leyes_cfg_path):
         try:
@@ -100,7 +97,6 @@ def load_public_metadata():
                     art_titulo = art.get('titulo', art_id)
                     archivo = art.get('archivo', '')
                     if archivo and art_id:
-                        # Ej: "Ley 15/2015 LJV · Artículo 14. Iniciación del expediente."
                         art_corto = art_titulo.split('.')[0].strip() if '.' in art_titulo else art_titulo
                         meta_map[archivo] = {
                             'label': f"{ley_nombre} ({art_corto})",
@@ -126,6 +122,8 @@ def main():
 
             full_path = os.path.join(root, filename)
             rel_path = os.path.relpath(full_path, '.').replace('\\', '/')
+            if rel_path in EXCLUDE_REL_PATHS:
+                continue
 
             entry = {
                 'hash': sha256_file(full_path),
@@ -142,7 +140,9 @@ def main():
         'files': files_map
     }
 
-    js_payload = "self.OFFLINE_MANIFEST = " + json.dumps(manifest, ensure_ascii=False, indent=2) + ";\n"
+    js_payload = "self.OFFLINE_MANIFEST=" + json.dumps(
+        manifest, ensure_ascii=False, separators=(',', ':')
+    ) + ";\n"
 
     with open('offline-manifest.js', 'w', encoding='utf-8') as f:
         f.write(js_payload)
