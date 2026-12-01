@@ -17,3 +17,17 @@ d) Contratos celebrados durante una excursión organizada por el empresario con 
 3. Sin perjuicio de lo establecido en el artículo 10 y del carácter irrenunciable de los derechos reconocidos al consumidor y usuario en este título, serán válidas las cláusulas contractuales que sean más beneficiosas para el consumidor y usuario.
 
 4. Todos los contratos y ofertas celebrados fuera del establecimiento mercantil se presumen sometidos a las disposiciones de este título, correspondiendo al empresario la prueba en contrario.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2014-03-29 — en vigor desde 2007-12-01 | redacción BOE-A-2007-20555)
+
+# Artículo 92. Concepto de contratos celebrados a distancia.
+
+1. Se regirán por lo dispuesto en este título los contratos celebrados con los consumidores y usuarios en el marco de una actividad empresarial, sin la presencia física simultánea de los contratantes, siempre que la oferta y aceptación se realicen de forma exclusiva a través de una técnica cualquiera de comunicación a distancia y dentro de un sistema de contratación a distancia organizado por el empresario.
+
+La validez y eficacia de los contratos relativos a bienes inmuebles quedará condicionada, además, al cumplimiento de los requisitos que impone su legislación específica.
+
+2. Entre otras, tienen la consideración de técnicas de comunicación a distancia: los impresos, con o sin destinatario concreto; las cartas normalizadas; la publicidad en prensa con cupón de pedido; el catálogo; el teléfono, con o sin intervención humana, cual es el caso de las llamadas automáticas o el audiotexto; la radio; el teléfono con imagen; el videotexto con teclado o pantalla táctil, ya sea a través de un ordenador o de la pantalla de televisión; el correo electrónico; el fax y la televisión.

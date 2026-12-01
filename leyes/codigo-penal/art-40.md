@@ -9,3 +9,21 @@
 4. La pena de trabajos en beneficio de la comunidad tendrá una duración de un día a un año.
 
 5. La duración de cada una de estas penas será la prevista en los apartados anteriores, salvo lo que excepcionalmente dispongan otros preceptos de este Código.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2004-10-01 — en vigor desde 2000-12-24 | redacción BOE-A-2000-23659 | Se modifica por el art. 1.1 de la Ley Orgánica 7/2000, de 22 de diciembre. Ref. BOE-A-2000-23659)
+
+# Artículo 40.
+
+La pena de inhabilitación absoluta tendrá una duración de seis a veinte años, salvo lo que excepcionalmente dispongan otros preceptos del presente Código ; las de inhabilitación especial, de seis meses a veinte años la de suspensión de empleo o cargo público, de seis meses a seis años ; la de privación del derecho a conducir vehículos a motor y ciclomotores y la de privación del derecho a la tenencia y porte de armas, de tres meses a diez años ; la de privación del derecho a residir o acudir a determinados lugares, de seis meses a cinco años, y la de trabajos en beneficio de la comunidad, de un día a un año.
+
+---
+
+### Anterior (vigente hasta el 2000-12-24 — en vigor desde 1996-05-24 | redacción BOE-A-1995-25444)
+
+# Artículo 40.
+
+La pena de inhabilitación absoluta tendrá una duración de seis a veinte años, las de inhabilitación especial, de seis meses a veinte años, la de suspensión de empleo o cargo público, de seis meses a seis años, la de privación del derecho a conducir vehículos a motor y ciclomotores y la de privación del derecho a la tenencia y porte de armas, de tres meses a diez años; la de privación del derecho a residir o acudir a determinados lugares, de seis meses a cinco años; y la de trabajos en beneficio de la comunidad, de un día a un año.

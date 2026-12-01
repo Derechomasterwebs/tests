@@ -51,3 +51,61 @@ El plazo de suspensión de la ejecución del resto de la pena será de dos a cin
 8. En el caso de personas condenadas por delitos cometidos en el seno de organizaciones criminales o por alguno de los delitos regulados en el Capítulo VII del Título XXII del Libro II de este Código, la suspensión de la ejecución del resto de la pena impuesta y concesión de la libertad condicional requiere que el penado muestre signos inequívocos de haber abandonado los fines y los medios de la actividad terrorista y haya colaborado activamente con las autoridades, bien para impedir la producción de otros delitos por parte de la organización o grupo terrorista, bien para atenuar los efectos de su delito, bien para la identificación, captura y procesamiento de responsables de delitos terroristas, para obtener pruebas o para impedir la actuación o el desarrollo de las organizaciones o asociaciones a las que haya pertenecido o con las que haya colaborado, lo que podrá acreditarse mediante una declaración expresa de repudio de sus actividades delictivas y de abandono de la violencia y una petición expresa de perdón a las víctimas de su delito, así como por los informes técnicos que acrediten que el preso está realmente desvinculado de la organización terrorista y del entorno y actividades de asociaciones y colectivos ilegales que la rodean y su colaboración con las autoridades.
 
 Los apartados 2 y 3 no serán aplicables a las personas condenadas por la comisión de alguno de los delitos regulados en el Capítulo VII del Título XXII del Libro II de este Código o por delitos cometidos en el seno de organizaciones criminales.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2015-07-01 — en vigor desde 2010-12-23 | redacción BOE-A-2010-9953 | Se suprime el inciso "banda armada" y se modifican las referencias a los delitos indicados por la disposición adicional 1 de la Ley Orgánica 5/2010, de 22 de junio. Ref. BOE-A-2010-9953)
+
+# Artículo 90.
+
+1. Se establece la libertad condicional en la pena privativa de libertad para aquellos sentenciados en quienes concurran las circunstancias siguientes:
+
+a) Que se encuentren en el tercer grado de tratamiento penitenciario.
+
+b) Que se hayan extinguido las tres cuartas partes de la condena impuesta.
+
+c) Que hayan observado buena conducta y exista respecto de los sentenciados un pronóstico individualizado y favorable de reinserción social, emitido en el informe final previsto en el artículo 67 de la Ley Orgánica General Penitenciaria.
+
+No se entenderá cumplida la circunstancia anterior si el penado no hubiese satisfecho la responsabilidad civil derivada del delito en los supuestos y conforme a los criterios establecidos por el artículo 72.5 y 6 de la Ley Orgánica General Penitenciaria.
+
+Asimismo, en el caso de personas condenadas por delitos referentes a organizaciones y grupos terroristas y delitos de terrorismo del Capítulo VII del Título XXII del Libro II de este Código, o cometidos en el seno de organizaciones o grupos criminales, se entenderá que hay pronóstico de reinserción social cuando el penado muestre signos inequívocos de haber abandonado los fines y los medios de la actividad terrorista y además haya colaborado activamente con las autoridades, bien para impedir la producción de otros delitos por parte de la organización o grupo terrorista, bien para atenuar los efectos de su delito, bien para la identificación, captura y procesamiento de responsables de delitos terroristas, para obtener pruebas o para impedir la actuación o el desarrollo de las organizaciones o asociaciones a las que haya pertenecido o con las que haya colaborado, lo que podrá acreditarse mediante una declaración expresa de repudio de sus actividades delictivas y de abandono de la violencia y una petición expresa de perdón a las víctimas de su delito, así como por los informes técnicos que acrediten que el preso está realmente desvinculado de la organización terrorista y del entorno y actividades de asociaciones y colectivos ilegales que la rodean y su colaboración con las autoridades.
+
+2. El juez de vigilancia, al decretar la libertad condicional de los penados, podrá imponerles motivadamente la observancia de una o varias de las reglas de conducta o medidas previstas en los artículos 83 y 96.3 del presente Código.
+
+---
+
+### Anterior (vigente hasta el 2010-12-23 — en vigor desde 2003-07-02 | redacción BOE-A-2003-13022 | Se modifica por el art. 1.4 de la Ley Orgánica 7/2003, de 30 de junio. Ref. BOE-A-2003-13022)
+
+# Artículo 90.
+
+1. Se establece la libertad condicional en la pena privativa de libertad para aquellos sentenciados en quienes concurran las circunstancias siguientes:
+
+a) Que se encuentren en el tercer grado de tratamiento penitenciario.
+
+b) Que se hayan extinguido las tres cuartas partes de la condena impuesta.
+
+c) Que hayan observado buena conducta y exista respecto de los sentenciados un pronóstico individualizado y favorable de reinserción social, emitido en el informe final previsto en el artículo 67 de la Ley Orgánica General Penitenciaria.
+
+No se entenderá cumplida la circunstancia anterior si el penado no hubiese satisfecho la responsabilidad civil derivada del delito en los supuestos y conforme a los criterios establecidos por el artículo 72.5 y 6 de la Ley Orgánica General Penitenciaria.
+
+Asimismo, en el caso de personas condenadas por delitos de terrorismo de la sección segunda del capítulo V del título XXII del libro II de este Código, o por delitos cometidos en el seno de organizaciones criminales, se entenderá que hay pronóstico de reinserción social cuando el penado muestre signos inequívocos de haber abandonado los fines y los medios de la actividad terrorista y además haya colaborado activamente con las autoridades, bien para impedir la producción de otros delitos por parte de la banda armada, organización o grupo terrorista, bien para atenuar los efectos de su delito, bien para la identificación, captura y procesamiento de responsables de delitos terroristas, para obtener pruebas o para impedir la actuación o el desarrollo de las organizaciones o asociaciones a las que haya pertenecido o con las que haya colaborado, lo que podrá acreditarse mediante una declaración expresa de repudio de sus actividades delictivas y de abandono de la violencia y una petición expresa de perdón a las víctimas de su delito, así como por los informes técnicos que acrediten que el preso está realmente desvinculado de la organización terrorista y del entorno y actividades de asociaciones y colectivos ilegales que la rodean y su colaboración con las autoridades.
+
+2. El juez de vigilancia, al decretar la libertad condicional de los penados, podrá imponerles motivadamente la observancia de una o varias de las reglas de conducta o medidas previstas en los artículos 83 y 96.3 del presente Código.
+
+---
+
+### Anterior (vigente hasta el 2003-07-02 — en vigor desde 1996-05-24 | redacción BOE-A-1995-25444)
+
+# Artículo 90.
+
+1. Se establece la libertad condicional en las penas privativas de libertad para aquellos sentenciados en quienes concurran las circunstancias siguientes:
+
+1.ª Que se encuentren en el tercer grado de tratamiento penitenciario.
+
+2.ª Que hayan extinguido las tres cuartas partes de la condena impuesta.
+
+3.ª Que hayan observado buena conducta, y exista respecto de los mismos un pronóstico individualizado y favorable de reinserción social, emitido por los expertos que el Juez de Vigilancia estime convenientes.
+
+2. El Juez de Vigilancia, al decretar la libertad condicional de los penados, podrá imponerles la observancia de una o varias de las reglas de conducta previstas en el artículo 105 del presente Código.

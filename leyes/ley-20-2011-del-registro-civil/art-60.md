@@ -10,7 +10,7 @@ Sin perjuicio de lo previsto en el artículo 1333 del Código Civil, en ningún 
 
 ## 📜 Historial de redacciones anteriores
 
-### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Ref. BOE-A-2011-12628 (vigencia 2021-04-30))
+### Anterior (vigente hasta el 2021-04-30 — en vigor desde 2020-06-30 | redacción BOE-A-2015-7391 | Se modifica por la disposición final 4.4 de la Ley 15/2015, de 2 de julio. Ref. BOE-A-2015-7391#dfcuaa.)
 
 # Artículo 60. Inscripción del régimen económico del matrimonio.
 

@@ -8,7 +8,7 @@
 
 ## 📜 Historial de redacciones anteriores
 
-### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Ref. BOE-A-2011-12628 (vigencia 2021-04-30))
+### Anterior (vigente hasta el 2021-04-30 — en vigor desde 2020-06-30 | redacción BOE-A-2015-7391 | Se añade el apartado 3 por la disposición final 4.8 de la Ley 15/2015, de 2 de julio. Ref. BOE-A-2015-7391#dfcuaa.)
 
 # Artículo 78. Inscripciones de declaración de ausencia y fallecimiento.
 

@@ -7,3 +7,17 @@ Cumplidos los requisitos, la comunicación se realizará mediante la remisión e
 Simultáneamente a la presentación de los citados formularios oficiales, se remitirán al Instituto Nacional de Estadística los datos requeridos a efectos de las competencias asignadas por la Ley a dicho Instituto.
 
 Los firmantes estarán obligados a acreditar su identidad ante el personal sanitario que hubiere asistido al nacimiento, bajo la responsabilidad del mismo, por los medios admitidos en Derecho.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2015-10-15 — en vigor desde 2011-07-22 | redacción BOE-A-2011-12628)
+
+# Artículo 46. Comunicación del nacimiento por los centros sanitarios.
+
+La dirección de hospitales, clínicas y establecimientos sanitarios comunicará en el plazo de veinticuatro horas a la Oficina del Registro Civil que corresponda cada uno de los nacimientos que hayan tenido lugar en su centro sanitario. El personal sanitario que asista al nacimiento deberá adoptar las cautelas necesarias para asegurar la identificación del recién nacido y efectuará las comprobaciones que se determinen reglamentariamente para establecer su filiación.
+
+Cumplidos los requisitos para la inscripción, la comunicación se realizará mediante la remisión electrónica del formulario oficial de declaración debidamente cumplimentado y firmado por los padres.
+
+Los firmantes deberán acreditar su identidad por los medios admitidos en Derecho.

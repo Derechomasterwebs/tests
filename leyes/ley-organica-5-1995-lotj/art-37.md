@@ -18,7 +18,7 @@ d) También señalará día para la vista del juicio oral adoptando las medidas 
 
 ## 📜 Historial de redacciones anteriores
 
-### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Ref. BOE-A-1995-12095 (vigencia 1995-11-23))
+### Anterior (vigente hasta el 1995-11-23 — en vigor desde 1995-11-18 | redacción BOE-A-1995-24958 | Se añade una nueva letra c) y se reordenan las anteriores c) y d) que pasan a ser d) y e) por el art. 1.36 de la Ley Orgánica 8/1995 , de 16 de noviembre. Ref. BOE-A-1995-24958.)
 
 # Artículo 37. Auto de hechos justiciables, procedencia de prueba y señalamiento de día para la vista del juicio oral.
 

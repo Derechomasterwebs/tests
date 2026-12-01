@@ -15,3 +15,15 @@ Los usos jurídicos que no sean meramente interpretativos de una declaración de
 6. La jurisprudencia complementará el ordenamiento jurídico con la doctrina que, de modo reiterado, establezca el Tribunal Supremo al interpretar y aplicar la ley, la costumbre y los principios generales del derecho.
 
 7. Los Jueces y Tribunales tienen el deber inexcusable de resolver en todo caso los asuntos de que conozcan, ateniéndose al sistema de fuentes establecido.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 1974-07-29 — en vigor desde 1889-08-16 | redacción BOE-A-1889-4763)
+
+# Artículo 1.
+
+Las Leyes obligarán en la Península, islas adyacentes, Canarias y territorios de África sujetos a la legislación peninsular, a los veinte días de su promulgación, si en ellas no se dispusiere otra cosa.
+
+Se entiende hecha la promulgación el día en que termine la inserción de la Ley en la Gaceta.

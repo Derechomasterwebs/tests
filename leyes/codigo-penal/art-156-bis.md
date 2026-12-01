@@ -49,3 +49,19 @@ Atendidas las reglas establecidas en el artículo 66 bis, los jueces y tribunale
 9. En todo caso, las penas previstas en este artículo se impondrán sin perjuicio de las que correspondan, en su caso, por el delito del artículo 177 bis de este Código y demás delitos efectivamente cometidos.
 
 10. Las condenas de jueces o tribunales extranjeros por delitos de la misma naturaleza que los previstos en este artículo producirán los efectos de reincidencia, salvo que el antecedente penal haya sido cancelado o pueda serlo con arreglo al Derecho español.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2019-03-13 — en vigor desde 2010-12-23 | redacción BOE-A-2010-9953 | Se añade por el art. único.36 de la Ley Orgánica 5/2010, de 22 de junio. Ref. BOE-A-2010-9953)
+
+# Artículo 156 bis.
+
+1. Los que promuevan, favorezcan, faciliten o publiciten la obtención o el tráfico ilegal de órganos humanos ajenos o el trasplante de los mismos serán castigados con la pena de prisión de seis a doce años si se tratara de un órgano principal, y de prisión de tres a seis años si el órgano fuera no principal.
+
+2. Si el receptor del órgano consintiera la realización del trasplante conociendo su origen ilícito será castigado con las mismas penas que en el apartado anterior, que podrán ser rebajadas en uno o dos grados atendiendo a las circunstancias del hecho y del culpable.
+
+3. Cuando de acuerdo con lo establecido en el artículo 31 bis una persona jurídica sea responsable de los delitos comprendidos en este artículo, se le impondrá la pena de multa del triple al quíntuple del beneficio obtenido.
+
+Atendidas las reglas establecidas en el artículo 66 bis, los jueces y tribunales podrán asimismo imponer las penas recogidas en las letras b) a g) del apartado 7 del artículo 33.

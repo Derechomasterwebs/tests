@@ -63,3 +63,229 @@ e) La jurisdicción del juez o jueza del concurso se extiende a todas las cuesti
 10. Además de la competencia para conocer con jurisdicción en toda la provincia de las materias a que se refiere este artículo, la Sección de lo Mercantil del Tribunal de Instancia de Alicante tendrá competencia exclusiva para conocer en primera instancia con jurisdicción en todo el territorio nacional de aquellas acciones que se ejerciten al amparo de lo establecido en el Reglamento (UE) 2017/1001 del Parlamento y del Consejo, de 14 de junio de 2017, sobre la marca de la Unión Europea, y del Reglamento (CE) n.º 6/2002, del Consejo, de 12 de diciembre de 2001, sobre los dibujos y modelos comunitarios.
 
 A los solos efectos de la competencia específica a que se refiere el párrafo anterior, dicha Sección se denominará Tribunal de Marca de la Unión Europea y tendrá también competencia exclusiva para conocer de aquellas demandas civiles en las que se ejerciten acumuladas acciones relativas a marcas de la Unión y a marcas nacionales o internacionales idénticas o similares; y de aquellas en las que existiera cualquier otra conexión entre las acciones ejercitadas si al menos una de ellas estuviera basada en un registro o solicitud de marca de la Unión.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2025-01-23 — en vigor desde 2019-01-18 | redacción BOE-A-2018-17988 | Se añade el apartado 3 por el art. único.1 de la Ley Orgánica 5/2018, de 28 de diciembre. Ref. BOE-A-2018-17988#au)
+
+# Artículo 87.
+
+1. Los Juzgados de Instrucción conocerán, en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal, excepto de aquellas causas que sean competencia de los Juzgados de Violencia sobre la Mujer.
+
+b) Les corresponde asimismo dictar sentencia de conformidad con la acusación en los casos establecidos por la Ley y en los procesos por aceptación de decreto.
+
+c) Del conocimiento y fallo de los juicios de faltas, salvo los que sean competencia de los Jueces de Paz, o de los Juzgados de Violencia sobre la Mujer.
+
+d) De los procedimientos de ''habeas corpus''.
+
+e) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+f) De la adopción de la orden de protección a las víctimas de violencia sobre la mujer cuando esté desarrollando funciones de guardia, siempre que no pueda ser adoptada por el Juzgado de Violencia sobre la Mujer.
+
+g) De la emisión y la ejecución de los instrumentos de reconocimiento mutuo de resoluciones penales en la Unión Europea que les atribuya la ley.
+
+h) De los procedimientos de decomiso autónomo por los delitos para cuyo conocimiento sean competentes.
+
+2. Asimismo, los juzgados de instrucción conocerán de la autorización del internamiento de extranjeros en los centros de internamiento, así como del control de la estancia de éstos en los mismos y en las salas de inadmisión de fronteras. También conocerán de las peticiones y quejas que planteen los internos en cuanto afecten a sus derechos fundamentales.
+
+3. Los procedimientos de revisión de medidas por modificación de circunstancias podrán ser tramitados por el juez o jueza inicialmente competente.
+
+---
+
+### Anterior (vigente hasta el 2019-01-18 — en vigor desde 2015-12-06 | redacción BOE-A-2015-10725 | Redacción anterior:)
+
+# Artículo 87.
+
+1. Los Juzgados de Instrucción conocerán, en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal, excepto de aquellas causas que sean competencia de los Juzgados de Violencia sobre la Mujer.
+
+b) Les corresponde asimismo dictar sentencia de conformidad con la acusación en los casos establecidos por la Ley y en los procesos por aceptación de decreto.
+
+c) Del conocimiento y fallo de los juicios de faltas, salvo los que sean competencia de los Jueces de Paz, o de los Juzgados de Violencia sobre la Mujer.
+
+d) De los procedimientos de ''habeas corpus''.
+
+e) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+f) De la adopción de la orden de protección a las víctimas de violencia sobre la mujer cuando esté desarrollando funciones de guardia, siempre que no pueda ser adoptada por el Juzgado de Violencia sobre la Mujer.
+
+g) De la emisión y la ejecución de los instrumentos de reconocimiento mutuo de resoluciones penales en la Unión Europea que les atribuya la ley.
+
+h) De los procedimientos de decomiso autónomo por los delitos para cuyo conocimiento sean competentes.
+
+2. Asimismo, los juzgados de instrucción conocerán de la autorización del internamiento de extranjeros en los centros de internamiento, así como del control de la estancia de éstos en los mismos y en las salas de inadmisión de fronteras. También conocerán de las peticiones y quejas que planteen los internos en cuanto afecten a sus derechos fundamentales.
+
+---
+
+### Anterior (vigente hasta el 2015-12-06 — en vigor desde 2014-11-19 | redacción BOE-A-2014-11063 | Se modifica la letra g) del apartado 1 por el art. único.2 de la Ley Orgánica 6/2014, de 29 de octubre. Ref. BOE-A-2014-11063.)
+
+# Artículo 87.
+
+1. Los Juzgados de Instrucción conocerán, en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal, excepto de aquellas causas que sean competencia de los Juzgados de Violencia sobre la Mujer.
+
+b) Les corresponde asimismo dictar sentencia de conformidad con la acusación en los casos establecidos por la Ley.
+
+c) Del conocimiento y fallo de los juicios de faltas, salvo los que sean competencia de los Jueces de Paz, o de los Juzgados de Violencia sobre la Mujer.
+
+d) De los procedimientos de ''habeas corpus''.
+
+e) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+f) De la adopción de la orden de protección a las víctimas de violencia sobre la mujer cuando esté desarrollando funciones de guardia, siempre que no pueda ser adoptada por el Juzgado de Violencia sobre la Mujer.
+
+g) De la emisión y la ejecución de los instrumentos de reconocimiento mutuo de resoluciones penales en la Unión Europea que les atribuya la ley.
+
+2. Asimismo, los juzgados de instrucción conocerán de la autorización del internamiento de extranjeros en los centros de internamiento, así como del control de la estancia de éstos en los mismos y en las salas de inadmisión de fronteras. También conocerán de las peticiones y quejas que planteen los internos en cuanto afecten a sus derechos fundamentales.
+
+---
+
+### Anterior (vigente hasta el 2014-11-19 — en vigor desde 2009-12-13 | redacción BOE-A-2009-19949 | Se modifica el apartado 2 por la disposición adicional 4 de la Ley Orgánica 2/2009, de 11 de diciembre. Ref. BOE-A-2009-19949.)
+
+# Artículo 87.
+
+1. Los Juzgados de Instrucción conocerán, en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal, excepto de aquellas causas que sean competencia de los Juzgados de Violencia sobre la Mujer.
+
+b) Les corresponde asimismo dictar sentencia de conformidad con la acusación en los casos establecidos por la Ley.
+
+c) Del conocimiento y fallo de los juicios de faltas, salvo los que sean competencia de los Jueces de Paz, o de los Juzgados de Violencia sobre la Mujer.
+
+d) De los procedimientos de ''habeas corpus''.
+
+e) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+f) De la adopción de la orden de protección a las víctimas de violencia sobre la mujer cuando esté desarrollando funciones de guardia, siempre que no pueda ser adoptada por el Juzgado de Violencia sobre la Mujer.
+
+g) De la ejecución de las medidas de embargo y aseguramiento de pruebas transmitidas por un órgano judicial de un Estado miembro de la Unión Europea que las haya acordado en un proceso penal, cuando los bienes o los elementos de prueba se encuentren en territorio español.
+
+2. Asimismo, los juzgados de instrucción conocerán de la autorización del internamiento de extranjeros en los centros de internamiento, así como del control de la estancia de éstos en los mismos y en las salas de inadmisión de fronteras. También conocerán de las peticiones y quejas que planteen los internos en cuanto afecten a sus derechos fundamentales.
+
+---
+
+### Anterior (vigente hasta el 2009-12-13 — en vigor desde 2006-06-07 | redacción BOE-A-2006-9957 | Se añade la letra g) del apartado 1 por el art. único de la Ley Orgánica 5/2006, de 5 de junio. Ref. BOE-A-2006-9957.)
+
+# Artículo 87.
+
+1. Los Juzgados de Instrucción conocerán, en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal, excepto de aquellas causas que sean competencia de los Juzgados de Violencia sobre la Mujer.
+
+b) Les corresponde asimismo dictar sentencia de conformidad con la acusación en los casos establecidos por la Ley.
+
+c) Del conocimiento y fallo de los juicios de faltas, salvo los que sean competencia de los Jueces de Paz, o de los Juzgados de Violencia sobre la Mujer.
+
+d) De los procedimientos de ''habeas corpus''.
+
+e) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+f) De la adopción de la orden de protección a las víctimas de violencia sobre la mujer cuando esté desarrollando funciones de guardia, siempre que no pueda ser adoptada por el Juzgado de Violencia sobre la Mujer.
+
+g) De la ejecución de las medidas de embargo y aseguramiento de pruebas transmitidas por un órgano judicial de un Estado miembro de la Unión Europea que las haya acordado en un proceso penal, cuando los bienes o los elementos de prueba se encuentren en territorio español.
+
+2. (Suprimido)
+
+---
+
+### Anterior (vigente hasta el 2006-06-07 — en vigor desde 2005-01-28 | redacción BOE-A-2004-21760 | Se modifica el apartado 1 por la disposición adicional 10.3 de la Ley Orgánica 1/2004, de 28 de diciembre. Ref. BOE-A-2004-21760.)
+
+# Artículo 87.
+
+1. Los Juzgados de Instrucción conocerán, en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal, excepto de aquellas causas que sean competencia de los Juzgados de Violencia sobre la Mujer.
+
+b) Les corresponde asimismo dictar sentencia de conformidad con la acusación en los casos establecidos por la Ley.
+
+c) Del conocimiento y fallo de los juicios de faltas, salvo los que sean competencia de los Jueces de Paz, o de los Juzgados de Violencia sobre la Mujer.
+
+d) De los procedimientos de ''habeas corpus''.
+
+e) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+f) De la adopción de la orden de protección a las víctimas de violencia sobre la mujer cuando esté desarrollando funciones de guardia, siempre que no pueda ser adoptada por el Juzgado de Violencia sobre la Mujer.
+
+2. (Suprimido)
+
+---
+
+### Anterior (vigente hasta el 2005-01-28 — en vigor desde 2003-04-28 | redacción BOE-A-2002-20822 | Se añade el párrafo segundo al apartado 1.a) por el art. 2.1 de la Ley Orgánica 8/2002, de 24 de octubre. Ref. BOE-A-2002-20822)
+
+# Artículo ochenta y siete
+
+1. Los Juzgados de Instrucción conocerán en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal.
+
+Les corresponde asimismo dictar sentencia de conformidad con la acusación en los casos establecidos por la Ley.
+
+b) Del conocimiento y fallo de los juicios de faltas, salvo los de competencia de los Juzgados de Paz.
+
+c) De los procedimientos de "hábeas corpus".
+
+d) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+2. (Suprimido)
+
+---
+
+### Anterior (vigente hasta el 2003-04-28 — en vigor desde 1998-12-14 | redacción BOE-A-1998-16712 | Se suprime el apartado 2 por el art. único.6 de la Ley Orgánica 6/1998, de 13 de julio. Ref. BOE-A-1998-16712)
+
+# Artículo ochenta y siete
+
+1. Los Juzgados de Instrucción conocerán en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal.
+
+b) Del conocimiento y fallo de los juicios de faltas, salvo los de competencia de los Juzgados de Paz.
+
+c) De los procedimientos de "hábeas corpus".
+
+d) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+2. (Suprimido)
+
+---
+
+### Anterior (vigente hasta el 1998-12-14 — en vigor desde 1989-01-01 | redacción BOE-A-1988-29621 | Se modifica el apartado 1 por el art. 2.2 de la Ley Orgánica 7/1988, de 28 de diciembre. Ref. BOE-A-1988-29621)
+
+# Artículo ochenta y siete
+
+1. Los Juzgados de Instrucción conocerán en el orden penal:
+
+a) De la instrucción de las causas por delito cuyo enjuiciamiento corresponda a las Audiencias Provinciales y a los Juzgados de lo Penal.
+
+b) Del conocimiento y fallo de los juicios de faltas, salvo los de competencia de los Juzgados de Paz.
+
+c) De los procedimientos de "hábeas corpus".
+
+d) De los recursos que establezca la ley contra las resoluciones dictadas por los Juzgados de Paz del partido y de las cuestiones de competencia entre éstos.
+
+2. Corresponde también a los Juzgados de Instrucción la autorización en resolución motivada para la entrada en los domicilios y en los restantes edificios o lugares de acceso dependiente del consentimiento de su titular, cuando ello proceda para la ejecución forzosa de los actos de la Administración.
+
+---
+
+### Anterior (vigente hasta el 1989-01-01 — en vigor desde 1985-07-03 | redacción BOE-A-1985-12666 | Redactada la letra c) del apartado 1 conforme a la corrección de errores publicada en BOE núm. 264, de 4 de noviembre de 1985. Ref. BOE-A-1985-22752)
+
+# Artículo ochenta y siete
+
+1. Los Juzgados de Instrucción conocerán, en el orden penal:
+
+a) De la instrucción de las causas cuyo enjuiciamiento corresponda a las Audiencias.
+
+b) De la instrucción y fallo de las causas por delito o falta en que así se establezca por la ley.
+
+c) De los recursos que establezca la ley contra las resoluciones dictadas en juicios de faltas por los Juzgados de Paz del partido.
+
+d) De los procedimientos de hábeas corpus.
+
+e) De las cuestiones de competencia en materia penal entre los Juzgados de Paz del partido.
+
+2. Corresponde también a los Juzgados de Instrucción la autorización en resolución motivada para la entrada en los domicilios y en los restantes edificios o lugares de acceso dependiente del consentimiento de su titular, cuando ello proceda para la ejecución forzosa de los actos de la Administración.

@@ -9,3 +9,17 @@ La ejecución de las medidas impuestas por el Juez Central de Menores o por la S
 2. No obstante lo dispuesto en el apartado anterior, las medidas de internamiento también podrán ejecutarse en centros socio-sanitarios cuando la medida impuesta así lo requiera. En todo caso se requerirá la previa autorización del Juez de Menores.
 
 3. Los centros estarán divididos en módulos adecuados a la edad, madurez, necesidades y habilidades sociales de los menores internados y se regirán por una normativa de funcionamiento interno cuyo cumplimiento tendrá como finalidad la consecución de una convivencia ordenada, que permita la ejecución de los diferentes programas de intervención educativa y las funciones de custodia de los menores internados.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2007-02-05 — en vigor desde 2001-01-13 | redacción BOE-A-2000-641)
+
+# Artículo 54. Centros para la ejecución de las medidas privativas de libertad.
+
+1. Las medidas privativas de libertad, la detención y las medidas cautelares de internamiento que se impongan de conformidad con esta Ley se ejecutarán en centros específicos para menores infractores, diferentes de los previstos en la legislación penitenciaria para la ejecución de las condenas penales y medidas cautelares privativas de libertad impuestas a los mayores de edad penal.
+
+2. No obstante lo dispuesto en el apartado anterior, las medidas de internamiento también podrán ejecutarse en centros socio-sanitarios cuando la medida impuesta así lo requiera. En todo caso se requerirá la previa autorización del Juez de Menores.
+
+3. Los centros estarán divididos en módulos adecuados a la edad, madurez, necesidades y habilidades sociales de los menores internados y se regirán por una normativa de funcionamiento interno cuyo cumplimiento tendrá como finalidad la consecución de una convivencia ordenada, que permita la ejecución de los diferentes programas de intervención educativa y las funciones de custodia de los menores internados.

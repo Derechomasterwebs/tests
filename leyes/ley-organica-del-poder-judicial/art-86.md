@@ -37,3 +37,37 @@ l) El reconocimiento y la ejecución de sentencias y resoluciones judiciales ext
 m) Los procesos para la efectividad de los derechos reconocidos en el artículo 160 del Código Civil.
 
 n) Cualesquiera otras materias civiles relativas a la familia o la protección de la infancia o las personas con discapacidad.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2025-01-23 — en vigor desde 2022-08-17 | redacción BOE-A-2022-12578 | Se modifica por el art. único.5 de la Ley Orgánica 7/2022, de 27 de julio. Ref. BOE-A-2022-12578#au)
+
+# Artículo 86.
+
+1. En la capital de cada provincia, con jurisdicción en toda ella, habrá uno o varios Juzgados de lo Mercantil.
+
+2. Por excepción a lo establecido en el apartado anterior cuando una provincia tenga una población inferior a los 500.000 habitantes, el Gobierno por Real Decreto, a propuesta del Consejo General del Poder Judicial con informe favorable previo de la Comunidad Autónoma con competencias en materia de Justicia o a propuesta de la Comunidad Autónoma con competencias en materia de Justicia oído el Consejo General del Poder Judicial, podrá extender a esa provincia la jurisdicción del Juzgado de lo Mercantil de otra provincia limítrofe perteneciente a la misma Comunidad Autónoma.
+
+3. Cuando un municipio de la provincia distinto de aquel en que radique la capital, que no sea limítrofe con éste, tenga más de 250.000 habitantes, el Gobierno por Real Decreto, a propuesta del Consejo General del Poder Judicial con informe favorable previo de la Comunidad Autónoma con competencias en materia de Justicia o a propuesta de la Comunidad Autónoma con competencias en materia de Justicia oído el Consejo General del Poder Judicial, podrá establecer en el mismo un Juzgado de lo Mercantil, con jurisdicción en ese municipio y en aquellos otros limítrofes que se considere oportuno.
+
+4. En aquellas capitales de provincia en las que exista más de un Juzgado de lo Mercantil y menos de cinco, las solicitudes de declaración de concurso de acreedores de persona natural se repartirán a uno solo de ellos. Si el número de juzgados especializados fuera más de cinco, esas solicitudes se repartirán a dos o más igualmente determinados, con exclusión de los demás.
+
+---
+
+### Anterior (vigente hasta el 2022-08-17 — en vigor desde 2014-07-22 | redacción BOE-A-2011-12627 | Téngase en cuenta que este artículo queda derogado a partir del 22-07-2014)
+
+# Artículo 86.
+
+(Derogado)
+
+---
+
+### Anterior (vigente hasta el 2014-07-22 — en vigor desde 1985-07-03 | redacción BOE-A-1985-12666)
+
+# Artículo ochenta y seis
+
+1. El Registro Civil estará a cargo de los Jueces de Primera Instancia y, por delegación de éstos, de los de Paz, de conformidad con lo que establezca la ley, sin perjuicio de lo que se disponga en ella para los demás Registros Civiles, en su caso.
+
+2. La ley de planta determinará las poblaciones en las que uno o varios Jueces desempeñarán con exclusividad funciones de Registro Civil, y en las ciudades en que hubiere más de un Juzgado de Primera Instancia, cuál o cuáles de entre ellos se encargarán del Registro Civil.

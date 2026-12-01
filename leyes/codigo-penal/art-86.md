@@ -21,3 +21,13 @@ b) Prorrogar el plazo de suspensión, sin que en ningún caso pueda exceder de l
 4. En todos los casos anteriores, el juez o tribunal resolverá después de haber oído al Fiscal y a las demás partes. Sin embargo, podrá revocar la suspensión de la ejecución de la pena y ordenar el ingreso inmediato del penado en prisión cuando resulte imprescindible para evitar el riesgo de reiteración delictiva, el riesgo de huida del penado o asegurar la protección de la víctima.
 
 El juez o tribunal podrá acordar la realización de las diligencias de comprobación que fueran necesarias y acordar la celebración de una vista oral cuando lo considere necesario para resolver.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2015-07-01 — en vigor desde 1996-05-24 | redacción BOE-A-1995-25444)
+
+# Artículo 86.
+
+En los delitos que sólo pueden ser perseguidos previa denuncia o querella del ofendido, los Jueces y Tribunales oirán a éste y, en su caso, a quien le represente, antes de conceder los beneficios de la suspensión de la ejecución de la pena.

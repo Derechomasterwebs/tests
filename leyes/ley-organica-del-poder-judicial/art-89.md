@@ -75,3 +75,13 @@ La información mencionada en el párrafo anterior se incorporará a la Memoria 
 La información estadística obtenida en aplicación de este apartado deberá poder desagregarse con un indicador de discapacidad de las víctimas.
 
 Igualmente, permitirá establecer un registro estadístico de las menores víctimas de violencia de género, que permita también la desagregación con indicador de discapacidad.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2025-10-03 — en vigor desde 1985-07-03 | redacción BOE-A-1985-12666)
+
+# Artículo 89.
+
+La Ley de planta y demarcación puede establecer, como órganos distintos, en aquellos partidos en que fuere conveniente, los Juzgados de Primera Instancia y los Juzgados de Instrucción.

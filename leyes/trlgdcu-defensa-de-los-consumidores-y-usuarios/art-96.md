@@ -17,3 +17,19 @@ En el marco de una relación preexistente, el consumidor y usuario tendrá asimi
 El emisor estará obligado a conservar durante al menos un año los datos relativos a los usuarios que hayan ejercido su derecho a oponerse a recibir ofertas comerciales, junto con el número de referencia otorgado a cada uno de ellos, y deberá ponerlos a disposición de las autoridades competentes.
 
 6. En todo caso, deberán cumplirse las disposiciones vigentes sobre protección de los menores y respeto a la intimidad. Cuando para la realización de comunicaciones comerciales se utilicen datos personales sin contar con el consentimiento del interesado, se proporcionará al destinatario la información que señala el artículo 30.2 de la Ley Orgánica 15/1999, de 13 de diciembre, de Protección de Datos de Carácter Personal, y se ofrecerá al destinatario la oportunidad de oponerse a la recepción de las mismas.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2014-03-29 — en vigor desde 2007-12-01 | redacción BOE-A-2007-20555)
+
+# Artículo 96. Comunicaciones comerciales.
+
+1. En todas las comunicaciones comerciales deberá constar inequívocamente su carácter comercial.
+
+2. En el caso de comunicaciones telefónicas, deberá precisarse explícita y claramente, al principio de cualquier conversación con el consumidor y usuario, la identidad del empresario y la finalidad comercial de la llamada.
+
+3. La utilización por parte del empresario de las técnicas de comunicación que consistan en un sistema automatizado de llamada sin intervención humana o el telefax necesitará el consentimiento expreso previo del consumidor y usuario.
+
+4. En todo caso, deberán cumplirse las disposiciones vigentes sobre protección de los menores y respeto a la intimidad. Cuando se utilicen datos personales procedentes de fuentes accesibles al público para la realización de comunicaciones comerciales, se proporcionará al destinatario la información que señala la Ley Orgánica de Protección de Datos de Carácter Personal, y se ofrecerá al destinatario la oportunidad de oponerse a la recepción de las mismas.

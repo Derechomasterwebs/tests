@@ -31,3 +31,109 @@ d) La emisión y la ejecución de los instrumentos de reconocimiento mutuo de re
 6. El Consejo General del Poder Judicial deberá estudiar, en el ámbito de sus competencias, la necesidad o carencia de dependencias que impidan la confrontación de la víctima y el agresor durante el proceso, así como impulsar, en su caso, la creación de las mismas, en colaboración con el Ministerio de Justicia y las comunidades autónomas competentes. En todo caso, estas dependencias deberán ser plenamente accesibles, condición de obligado cumplimiento de los entornos, productos y servicios con el fin de que sean comprensibles, utilizables y practicables por todas las víctimas sin excepción.
 
 7. En caso de que los hechos objeto de instrucción por la Sección de Violencia contra la Infancia y Adolescencia también pudieran ser conocidos por la Sección de Violencia sobre la Mujer, la competencia le corresponderá en todo caso a la última.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2025-01-23 — en vigor desde 2015-12-06 | redacción BOE-A-2015-10725 | Redacción anterior:)
+
+# Artículo 89 bis.
+
+1. En cada provincia, y con sede en su capital, habrá uno o varios Juzgados de lo Penal. Podrán establecerse Juzgados de lo Penal cuya jurisdicción se extienda a uno o varios partidos de la misma provincia, conforme a lo que disponga la legislación sobre demarcación y planta judicial, que fijará la ciudad donde tendrán su sede. Los Juzgados de lo Penal tomarán su denominación de la población donde tengan su sede.
+
+2. Los Juzgados de lo Penal enjuiciarán las causas por delito que la ley determine.
+
+A fin de facilitar el conocimiento de los asuntos instruidos por los Juzgados de Violencia sobre la Mujer, y atendiendo al número de asuntos existentes, deberán especializarse uno o varios Juzgados en cada provincia, de conformidad con lo previsto en el artículo 98 de la presente Ley.
+
+Corresponde asimismo a los Juzgados de lo Penal la ejecución de las sentencias dictadas en causas por delito grave o menos grave por los Juzgados de Instrucción, el reconocimiento y ejecución de las resoluciones que impongan sanciones pecuniarias transmitidas por las autoridades competentes de otros Estados miembros de la Unión Europea, cuando las mismas deban cumplirse en territorio español, y los procedimientos de decomiso autónomo por los delitos para cuyo conocimiento sean competentes.
+
+3. En la Villa de Madrid, con jurisdicción en toda España, habrá uno o varios Juzgados Centrales de lo Penal que conocerán, en los casos en que así lo establezcan las leyes procesales, de las causas por los delitos a que se refiere el artículo 65 y de los demás asuntos que señalen las leyes.
+
+Corresponde asimismo a los Juzgados Centrales de lo Penal la ejecución de las sentencias dictadas en causas por delito grave o menos grave por los Juzgados Centrales de Instrucción, y los procedimientos de decomiso autónomo por los delitos para cuyo conocimiento sean competentes.
+
+4. Corresponde a los Juzgados de lo Penal la emisión y la ejecución de los instrumentos de reconocimiento mutuo de resoluciones penales en la Unión Europea que les atribuya la ley.
+
+---
+
+### Anterior (vigente hasta el 2015-12-06 — en vigor desde 2014-11-19 | redacción BOE-A-2014-11063 | Se modifica el apartado 4 por el art. único.5 de la Ley Orgánica 6/2014, de 29 de octubre. Ref. BOE-A-2014-11063.)
+
+# Artículo 89 bis.
+
+1. En cada provincia, y con sede en su capital, habrá uno o varios Juzgados de lo Penal. Podrán establecerse Juzgados de lo Penal cuya jurisdicción se extienda a uno o varios partidos de la misma provincia, conforme a lo que disponga la legislación sobre demarcación y planta judicial, que fijará la ciudad donde tendrán su sede. Los Juzgados de lo Penal tomarán su denominación de la población donde tengan su sede.
+
+2. Los Juzgados de lo Penal enjuiciarán las causas por delito que la ley determine.
+
+A fin de facilitar el conocimiento de los asuntos instruidos por los Juzgados de Violencia sobre la Mujer, y atendiendo al número de asuntos existentes, deberán especializarse uno o varios Juzgados en cada provincia, de conformidad con lo previsto en el artículo 98 de la presente Ley.
+
+Corresponde asimismo a los Juzgados de lo Penal la ejecución de las sentencias dictadas en causas por delito por los Juzgados de Instrucción, y el reconocimiento y ejecución de las resoluciones que impongan sanciones pecuniarias transmitidas por las autoridades competentes de otros Estados miembros de la Unión Europea, cuando las mismas deban cumplirse en territorio español.
+
+3. En la Villa de Madrid, con jurisdicción en toda España, habrá uno o varios Juzgados Centrales de lo Penal que conocerán, en los casos en que así lo establezcan las leyes procesales, de las causas por los delitos a que se refiere el artículo 65 y de los demás asuntos que señalen las leyes.
+
+Corresponde asimismo a los Juzgados Centrales de lo Penal la ejecución de las sentencias dictadas en causas por delito por los Juzgados Centrales de Instrucción.
+
+4. Corresponde a los Juzgados de lo Penal la emisión y la ejecución de los instrumentos de reconocimiento mutuo de resoluciones penales en la Unión Europea que les atribuya la ley.
+
+---
+
+### Anterior (vigente hasta el 2014-11-19 — en vigor desde 2010-03-12 | redacción BOE-A-2010-4046 | Se añade el apartado 4 por el art. único de la Ley Orgánica 3/2010, de 10 de marzo. Ref. BOE-A-2010-4046.)
+
+# Artículo 89 bis.
+
+1. En cada provincia, y con sede en su capital, habrá uno o varios Juzgados de lo Penal. Podrán establecerse Juzgados de lo Penal cuya jurisdicción se extienda a uno o varios partidos de la misma provincia, conforme a lo que disponga la legislación sobre demarcación y planta judicial, que fijará la ciudad donde tendrán su sede. Los Juzgados de lo Penal tomarán su denominación de la población donde tengan su sede.
+
+2. Los Juzgados de lo Penal enjuiciarán las causas por delito que la ley determine.
+
+A fin de facilitar el conocimiento de los asuntos instruidos por los Juzgados de Violencia sobre la Mujer, y atendiendo al número de asuntos existentes, deberán especializarse uno o varios Juzgados en cada provincia, de conformidad con lo previsto en el artículo 98 de la presente Ley.
+
+Corresponde asimismo a los Juzgados de lo Penal la ejecución de las sentencias dictadas en causas por delito por los Juzgados de Instrucción, y el reconocimiento y ejecución de las resoluciones que impongan sanciones pecuniarias transmitidas por las autoridades competentes de otros Estados miembros de la Unión Europea, cuando las mismas deban cumplirse en territorio español.
+
+3. En la Villa de Madrid, con jurisdicción en toda España, habrá uno o varios Juzgados Centrales de lo Penal que conocerán, en los casos en que así lo establezcan las leyes procesales, de las causas por los delitos a que se refiere el artículo 65 y de los demás asuntos que señalen las leyes.
+
+Corresponde asimismo a los Juzgados Centrales de lo Penal la ejecución de las sentencias dictadas en causas por delito por los Juzgados Centrales de Instrucción.
+
+4. Corresponde a los Juzgados de lo Penal el reconocimiento y ejecución de las resoluciones de decomiso transmitidas por las autoridades competentes de otros Estados miembros de la Unión Europea, cuando las mismas deban cumplirse en territorio español.
+
+---
+
+### Anterior (vigente hasta el 2010-03-12 — en vigor desde 2008-12-25 | redacción BOE-A-2008-19660 | Se añade el último párrafo de los apartados 2 y 3 por el art. único.2 y 3 de la Ley Orgánica 2/2008, de 4 de diciembre. Ref. BOE-A-2008-19660.)
+
+# Artículo 89 bis.
+
+1. En cada provincia, y con sede en su capital, habrá uno o varios Juzgados de lo Penal. Podrán establecerse Juzgados de lo Penal cuya jurisdicción se extienda a uno o varios partidos de la misma provincia, conforme a lo que disponga la legislación sobre demarcación y planta judicial, que fijará la ciudad donde tendrán su sede. Los Juzgados de lo Penal tomarán su denominación de la población donde tengan su sede.
+
+2. Los Juzgados de lo Penal enjuiciarán las causas por delito que la ley determine.
+
+A fin de facilitar el conocimiento de los asuntos instruidos por los Juzgados de Violencia sobre la Mujer, y atendiendo al número de asuntos existentes, deberán especializarse uno o varios Juzgados en cada provincia, de conformidad con lo previsto en el artículo 98 de la presente Ley.
+
+Corresponde asimismo a los Juzgados de lo Penal la ejecución de las sentencias dictadas en causas por delito por los Juzgados de Instrucción, y el reconocimiento y ejecución de las resoluciones que impongan sanciones pecuniarias transmitidas por las autoridades competentes de otros Estados miembros de la Unión Europea, cuando las mismas deban cumplirse en territorio español.
+
+3. En la Villa de Madrid, con jurisdicción en toda España, habrá uno o varios Juzgados Centrales de lo Penal que conocerán, en los casos en que así lo establezcan las leyes procesales, de las causas por los delitos a que se refiere el artículo 65 y de los demás asuntos que señalen las leyes.
+
+Corresponde asimismo a los Juzgados Centrales de lo Penal la ejecución de las sentencias dictadas en causas por delito por los Juzgados Centrales de Instrucción.
+
+---
+
+### Anterior (vigente hasta el 2008-12-25 — en vigor desde 2005-01-28 | redacción BOE-A-2004-21760 | Se añade el párrafo segundo del apartado 2 por la disposición adicional 10.3 bis de la Ley Orgánica 1/2004, de 28 de diciembre. Ref. BOE-A-2004-21760.)
+
+# Artículo 89 bis.
+
+1. En cada provincia, y con sede en su capital, habrá uno o varios Juzgados de lo Penal. Podrán establecerse Juzgados de lo Penal cuya jurisdicción se extienda a uno o varios partidos de la misma provincia, conforme a lo que disponga la legislación sobre demarcación y planta judicial, que fijará la ciudad donde tendrán su sede. Los Juzgados de lo Penal tomarán su denominación de la población donde tengan su sede.
+
+2. Los Juzgados de lo Penal enjuiciarán las causas por delito que la ley determine.
+
+A fin de facilitar el conocimiento de los asuntos instruidos por los Juzgados de Violencia sobre la Mujer, y atendiendo al número de asuntos existentes, deberán especializarse uno o varios Juzgados en cada provincia, de conformidad con lo previsto en el artículo 98 de la presente Ley.
+
+3. En la Villa de Madrid, con jurisdicción en toda España, habrá uno o varios Juzgados Centrales de lo Penal que conocerán, en los casos en que así lo establezcan las leyes procesales, de las causas por los delitos a que se refiere el artículo 65 y de los demás asuntos que señalen las leyes.
+
+---
+
+### Anterior (vigente hasta el 2005-01-28 — en vigor desde 1989-01-01 | redacción BOE-A-1988-29621 | Se añade por el art. 2.4 de la Ley Orgánica 7/1988, de 28 de diciembre. Ref. BOE-A-1988-29621)
+
+# Artículo 89 bis.
+
+1. En cada provincia, y con sede en su capital, habrá uno o varios Juzgados de lo Penal. Podrán establecerse Juzgados de lo Penal cuya jurisdicción se extienda a uno o varios partidos de la misma provincia, conforme a lo que disponga la legislación sobre demarcación y planta judicial, que fijará la ciudad donde tendrán su sede. Los Juzgados de lo Penal tomarán su denominación de la población donde tengan su sede.
+
+2. Los Juzgados de lo Penal enjuiciarán las causas por delito que la ley determine.
+
+3. En la Villa de Madrid, con jurisdicción en toda España, habrá uno o varios Juzgados Centrales de lo Penal que conocerán, en los casos en que así lo establezcan las leyes procesales, de las causas por los delitos a que se refiere el artículo 65 y de los demás asuntos que señalen las leyes.

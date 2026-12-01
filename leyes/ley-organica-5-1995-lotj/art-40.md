@@ -18,7 +18,7 @@ El actor civil y los terceros responsables civiles no pueden formular recusació
 
 ## 📜 Historial de redacciones anteriores
 
-### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Ref. BOE-A-1995-12095 (vigencia 1995-11-23))
+### Anterior (vigente hasta el 1995-11-23 — en vigor desde 1995-11-18 | redacción BOE-A-1995-24958 | Se modifican los apartados 1 y 3 por el art. 1.40 y .41 de la Ley Orgánica 8/1995, de 16 de noviembre. Ref. BOE-A-1995-24958.)
 
 # Artículo 40. Selección de los jurados y constitución del Tribunal.
 

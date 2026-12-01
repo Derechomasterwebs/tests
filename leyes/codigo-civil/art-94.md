@@ -11,3 +11,31 @@ No procederá el establecimiento de un régimen de visita o estancia, y si exist
 No procederá en ningún caso el establecimiento de un régimen de visitas respecto del progenitor en situación de prisión, provisional o por sentencia firme, acordada en procedimiento penal por los delitos previstos en el párrafo anterior.
 
 Igualmente, la autoridad judicial podrá reconocer el derecho de comunicación y visita previsto en el apartado segundo del artículo 160, previa audiencia de los progenitores y de quien lo hubiera solicitado por su condición de hermano, abuelo, pariente o allegado del menor o del mayor con discapacidad que precise apoyo para tomar la decisión, que deberán prestar su consentimiento. La autoridad judicial resolverá teniendo siempre presente el interés del menor o la voluntad, deseos y preferencias del mayor con discapacidad.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2021-09-03 — en vigor desde 2003-11-23 | redacción BOE-A-2003-21338 | Se añade el segundo párrafo por el art. 1.3 de la Ley 42/2003, de 21 de noviembre. Ref. BOE-A-2003-21338.)
+
+# Artículo 94.
+
+El progenitor que no tenga consigo a los hijos menores o incapacitados gozará del derecho de visitarlos, comunicar con ellos y tenerlos en su compañía. El Juez determinará el tiempo, modo y lugar del ejercicio de este derecho, que podrá limitar o suspender si se dieren graves circunstancias que así lo aconsejen o se incumplieren grave o reiteradamente los deberes impuestos por la resolución judicial.
+
+Igualmente podrá determinar, previa audiencia de los padres y de los abuelos, que deberán prestar su consentimiento, el derecho de comunicación y visita de los nietos con los abuelos, conforme al artículo 160 de este Código, teniendo siempre presente el interés del menor.
+
+---
+
+### Anterior (vigente hasta el 2003-11-23 — en vigor desde 1981-08-09 | redacción BOE-A-1981-16216 | Se modifica por el art. 1 de la Ley 30/1981, de 7 de julio. Ref. BOE-A-1981-16216.)
+
+# Artículo 94.
+
+El progenitor que no tenga consigo a los hijos menores o incapacitados gozará del derecho de visitarlos, comunicar con ellos y tenerlos en su compañía. El Juez determinará el tiempo, modo y lugar del ejercicio de este derecho, que podrá limitar o suspender si se dieren graves circunstancias que así lo aconsejen o se incumplieren grave o reiteradamente los deberes impuestos por la resolución judicial.
+
+---
+
+### Anterior (vigente hasta el 1981-08-09 — en vigor desde 1889-08-16 | redacción BOE-A-1889-4763)
+
+# Artículo 94.
+
+Los Contadores de los buques de guerra y los Capitanes de los mercantes autorizarán los matrimonios que se celebren a bordo en inminente peligro de muerte. También estos matrimonios se entenderán condicionales.

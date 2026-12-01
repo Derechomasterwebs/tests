@@ -37,3 +37,13 @@ c) Que el número total de plazas judiciales del Tribunal de Instancia sea igual
 5. Se podrá establecer que algunas de las Secciones que integren los Tribunales de Instancia extiendan su jurisdicción a uno o varios partidos judiciales de la misma provincia, o de varias provincias limítrofes dentro del ámbito de un mismo Tribunal Superior de Justicia.
 
 6. En el Tribunal de Instancia se podrá nombrar a dos de sus jueces, juezas, magistrados o magistradas, conforme a un turno anual preestablecido y público, para que, junto con aquel o aquella a quien le hubiere sido turnado el asunto inicialmente, se encarguen de la instrucción de un determinado proceso penal o conozcan en primera instancia de un procedimiento de cualquier orden jurisdiccional cuando, en atención al volumen, la especial complejidad o el número de intervinientes de un procedimiento, tal nombramiento favorezca el ejercicio de la función jurisdiccional. En estos casos, para la adopción de cuantas resoluciones se dictaren en el curso del proceso, actuará como ponente aquel o aquella a quien le hubiere sido turnado el asunto inicialmente. Estos jueces, juezas, magistrados o magistradas conocerán de dicho procedimiento hasta su completa terminación, sin perjuicio de que se les puedan seguir repartiendo otros asuntos.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2025-01-23 — en vigor desde 1985-07-03 | redacción BOE-A-1985-12666)
+
+# Artículo 84.
+
+En cada partido habrá uno o más Juzgados de Primera Instancia e Instrucción con sede en la capital de aquél y jurisdicción en todo su ámbito territorial. Tomarán su designación del municipio de su sede.

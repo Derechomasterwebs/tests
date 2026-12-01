@@ -8,7 +8,7 @@
 
 ## 📜 Historial de redacciones anteriores
 
-### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Ref. BOE-A-1995-12095 (vigencia 1995-11-23))
+### Anterior (vigente hasta el 1995-11-23 — en vigor desde 1995-11-18 | redacción BOE-A-1995-24958 | Se modifica el apartado 1 por el art. 1.24 de la Ley Orgánica 8/1995, de 16 de noviembre. Ref. BOE-A-1995-24958.)
 
 # Artículo 24. Incoación del procedimiento ante el Tribunal del Jurado.
 

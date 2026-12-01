@@ -21,3 +21,17 @@ h) Cuando se recusara a un Juez Central, decidirá la recusación la Sección de
 i) Cuando el recusado sea un Juez de lo Penal o de Instrucción, la Audiencia Provincial o, si ésta se compusiere de dos o más Secciones, la Sección Segunda.
 
 j) Cuando el recusado sea un Juez de paz, resolverá el mismo Juez instructor del incidente de recusación.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2001-01-08 — en vigor desde 1997-06-01 | redacción BOE-A-1882-6036)
+
+# Artículo 68.
+
+Decidirán los incidentes de recusación:
+
+Cuando el recusado fuese el Presidente o un Presidente de Sala de Audiencia Territorial o del Tribunal Supremo, el Tribunal en pleno. De igual manera se procederá cuando los recusados fueren dos o más Magistrados de una misma Sala o Sección de estos Tribunales.
+
+En los demás casos decidirán estos incidentes los Tribunales o Salas a que pertenezcan los Magistrados instructores de las piezas separadas.
