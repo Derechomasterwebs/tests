@@ -1,10 +1,9 @@
 (function () {
-  // 1. Inyectar Web App Manifest dinámico en memoria (evita errores 403 en .json)
   function injectDynamicManifest() {
     const origin = window.location.origin;
     const manifestData = {
-      name: 'TestMaster - Portal Jurídico MBC',
-      short_name: 'TestMaster',
+      name: 'bcloud portal',
+      short_name: 'bcloud portal',
       description: 'Apuntes jurídicos, leyes consolidadas del BOE y simulador de tests offline.',
       start_url: origin + '/index.html',
       scope: origin + '/',
@@ -104,12 +103,12 @@
         font-size: 10.5px;
         line-height: 1.2;
         color: #666;
-        background: rgba(255, 255, 255, 0.78);
+        background: rgba(255, 255, 255, 0.85);
         backdrop-filter: blur(4px);
         padding: 3px 7px;
         border-radius: 4px;
         border: 1px solid rgba(0, 0, 0, 0.08);
-        opacity: 0.65;
+        opacity: 0.75;
         transition: opacity 0.2s ease;
         user-select: none;
         cursor: pointer;
@@ -128,7 +127,7 @@
     badge.title = 'Clic para comprobar actualizaciones de apuntes y leyes ahora';
 
     const savedTime = localStorage.getItem('tm_last_sync_str');
-    badge.textContent = savedTime ? `App · Act. ${savedTime}` : 'App · Sincronizando...';
+    badge.textContent = savedTime ? `App · Act. ${savedTime}` : 'App · Iniciando caché...';
 
     badge.addEventListener('click', () => {
       badge.textContent = 'App · Buscando cambios...';
@@ -148,10 +147,15 @@
     return `${dia}/${mes} ${hora}:${min}`;
   }
 
-  function triggerUpdateCheck() {
-    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-      navigator.serviceWorker.controller.postMessage({ type: 'TM_CHECK_UPDATES' });
-    }
+  async function triggerUpdateCheck() {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const target = navigator.serviceWorker.controller || reg.active;
+      if (target) {
+        target.postMessage({ type: 'TM_CHECK_UPDATES' });
+      }
+    } catch (_) {}
   }
 
   function mountInstallButton() {
@@ -194,7 +198,7 @@
       } else if (isIOS) {
         alert('En Safari (iPhone/iPad): pulsa el botón Compartir (cuadrado con flecha) y selecciona "Añadir a pantalla de inicio".');
       } else if (isWindows) {
-        alert('Puedes instalar TestMaster desde el icono de instalación en la barra de direcciones de Edge/Chrome o desde Microsoft Store.');
+        window.open('ms-windows-store://pdp/?ProductId=9N15PBTH7GD5', '_blank');
       }
     });
 
@@ -224,16 +228,26 @@
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.addEventListener('message', (event) => {
-          if (event.data && event.data.type === 'TM_SYNC_DONE') {
-            const formatted = formatSyncDate(event.data.timestamp);
+          const data = event.data;
+          if (!data) return;
+
+          if (data.type === 'TM_SYNC_PROGRESS') {
+            badge.textContent = `App · Descargando ${data.done}/${data.total}...`;
+          } else if (data.type === 'TM_SYNC_DONE') {
+            const formatted = formatSyncDate(data.timestamp);
             localStorage.setItem('tm_last_sync_str', formatted);
-            const suffix = event.data.updatedCount > 0 ? ` (+${event.data.updatedCount})` : '';
+            const suffix = data.updatedCount > 0 ? ` (+${data.updatedCount})` : '';
             badge.textContent = `App · Act. ${formatted}${suffix}`;
+          } else if (data.type === 'TM_SYNC_OFFLINE') {
+            const saved = localStorage.getItem('tm_last_sync_str');
+            badge.textContent = saved ? `App · Offline (Act. ${saved})` : 'App · Sin conexión';
+          } else if (data.type === 'TM_SYNC_ERROR') {
+            badge.textContent = 'App · Reintentar sincronización';
           }
         });
       }
 
-      setTimeout(triggerUpdateCheck, 3000);
+      setTimeout(triggerUpdateCheck, 1500);
       setInterval(triggerUpdateCheck, 60 * 1000);
     } else {
       mountInstallButton();
