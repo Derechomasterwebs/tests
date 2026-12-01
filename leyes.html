@@ -1,1035 +1,1239 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visor de Leyes (BOE) by MBC</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/x-icon" sizes="96x96" href="/apple-touch-icon.ico">
-  <link rel="apple-touch-icon" sizes="96x96" href="/apple-touch-icon.ico">
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="darkmode.js"></script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Visor de Leyes (BOE) by MBC</title>
+ <link rel="icon" href="/favicon.ico" sizes="any">
+ <link rel="icon" type="image/x-icon" sizes="96x96" href="/apple-touch-icon.ico">
+ <link rel="apple-touch-icon" sizes="96x96" href="/apple-touch-icon.ico">
+ <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+ <script src="darkmode.js"></script>
 
-  <style>
-    :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --text: #212529;
-      --accent: #0d6efd;
-      --border: #dee2e6;
-      --muted: #6c757d;
-      --badge-bg: #e7f1ff;
-      --badge-text: #0d6efd;
-      --sidebar-width: 330px;
-    }
+ <style>
+ :root {
+ --bg: #f8f9fa;
+ --surface: #ffffff;
+ --text: #212529;
+ --accent: #0d6efd;
+ --border: #dee2e6;
+ --muted: #6c757d;
+ --badge-bg: #e7f1ff;
+ --badge-text: #0d6efd;
+ --sidebar-width: 330px;
+ }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body {
+ font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+ background-color: var(--bg);
+ color: var(--text);
+ display: flex;
+ flex-direction: column;
+ height: 100vh;
+ overflow: hidden;
+ }
 
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-    header a, header select, header button {
-      padding: 6px 11px;
-      font-size: 13.5px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      background: var(--surface);
-      color: inherit;
-      cursor: pointer;
-    }
-    header a {
-      text-decoration: none;
-      color: var(--accent);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    header button:disabled, header select:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+ header {
+ background: var(--surface);
+ border-bottom: 1px solid var(--border);
+ padding: 10px 18px;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ flex-wrap: wrap;
+ flex-shrink: 0;
+ }
+ header a, header select, header button {
+ padding: 6px 11px;
+ font-size: 13.5px;
+ border: 1px solid var(--border);
+ border-radius: 5px;
+ background: var(--surface);
+ color: inherit;
+ cursor: pointer;
+ }
+ header a {
+ text-decoration: none;
+ color: var(--accent);
+ font-weight: 500;
+ white-space: nowrap;
+ }
+ header button:disabled, header select:disabled {
+ opacity: 0.55;
+ cursor: not-allowed;
+ }
 
-    #select-ley {
-      min-width: 210px;
-      max-width: 300px;
-    }
+ #select-ley {
+ min-width: 210px;
+ max-width: 300px;
+ }
 
-    .view-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      overflow: hidden;
-    }
-    .view-switch button {
-      border: none;
-      border-radius: 0;
-      padding: 6px 10px;
-      font-size: 12.5px;
-      background: transparent;
-    }
-    .view-switch button.active {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
+ .view-switch {
+ display: inline-flex;
+ border: 1px solid var(--border);
+ border-radius: 5px;
+ overflow: hidden;
+ }
+ .view-switch button {
+ border: none;
+ border-radius: 0;
+ padding: 6px 10px;
+ font-size: 12.5px;
+ background: transparent;
+ }
+ .view-switch button.active {
+ background: var(--accent);
+ color: #fff;
+ font-weight: 600;
+ }
 
-    .header-actions {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    #link-boe-oficial {
-      font-size: 13px;
-      display: none;
-    }
-    #link-boe-oficial.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+ .header-actions {
+ margin-left: auto;
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ }
+ #link-boe-oficial {
+ font-size: 13px;
+ display: none;
+ }
+ #link-boe-oficial.visible {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ }
 
-    .layout {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
+ .layout {
+ display: flex;
+ flex: 1;
+ overflow: hidden;
+ }
 
-    aside {
-      width: var(--sidebar-width);
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-    }
-    .aside-top {
-      padding: 12px 14px 10px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .aside-top h3 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    #filtro-articulos {
-      width: 100%;
-      padding: 7px 10px;
-      font-size: 13px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
-    }
-    #filtro-articulos:focus {
-      border-color: var(--accent);
-    }
+ aside {
+ width: var(--sidebar-width);
+ background: var(--surface);
+ border-right: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ flex-shrink: 0;
+ }
+ .aside-top {
+ padding: 12px 14px 10px 14px;
+ border-bottom: 1px solid var(--border);
+ }
+ .aside-top h3 {
+ font-size: 12px;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ color: var(--muted);
+ margin-bottom: 8px;
+ }
+ #filtro-articulos {
+ width: 100%;
+ padding: 7px 10px;
+ font-size: 13px;
+ border: 1px solid var(--border);
+ border-radius: 5px;
+ background: var(--bg);
+ color: var(--text);
+ outline: none;
+ }
+ #filtro-articulos:focus {
+ border-color: var(--accent);
+ }
 
-    #lista-articulos {
-      list-style: none;
-      overflow-y: auto;
-      padding: 8px 10px 56px 10px;
-      flex: 1;
-    }
-    .toc-group-header {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      color: var(--muted);
-      padding: 10px 6px 4px 6px;
-      margin-top: 6px;
-      border-top: 1px solid var(--border);
-      line-height: 1.35;
-    }
-    .toc-group-header:first-child {
-      border-top: none;
-      margin-top: 0;
-    }
-    .art-item-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      padding: 6px 8px;
-      border-radius: 5px;
-      font-size: 13px;
-      line-height: 1.35;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .art-item-btn:hover {
-      background: rgba(13, 110, 253, 0.1);
-      color: var(--accent);
-    }
-    .art-item-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .toc-badges {
-      display: inline-flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .mini-badge {
-      font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-    .mini-badge.hist {
-      background: rgba(245, 158, 11, 0.18);
-      color: #b45309;
-    }
-    .mini-badge.cita {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-    }
-    .art-item-btn.active .mini-badge {
-      background: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-    }
+ #lista-articulos {
+ list-style: none;
+ overflow-y: auto;
+ padding: 8px 10px 56px 10px;
+ flex: 1;
+ }
+ .toc-group-header {
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ color: var(--muted);
+ padding: 10px 6px 4px 6px;
+ margin-top: 6px;
+ border-top: 1px solid var(--border);
+ line-height: 1.35;
+ }
+ .toc-group-header:first-child {
+ border-top: none;
+ margin-top: 0;
+ }
+ .art-item-btn {
+ width: 100%;
+ text-align: left;
+ background: transparent;
+ border: none;
+ color: var(--text);
+ padding: 6px 8px;
+ border-radius: 5px;
+ font-size: 13px;
+ line-height: 1.35;
+ cursor: pointer;
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 6px;
+ }
+ .art-item-btn:hover {
+ background: rgba(13, 110, 253, 0.1);
+ color: var(--accent);
+ }
+ .art-item-btn.active {
+ background: var(--accent);
+ color: #ffffff;
+ font-weight: 600;
+ }
+ .art-item-btn.is-derogado {
+ opacity: 0.72;
+ }
+ .toc-badges {
+ display: inline-flex;
+ gap: 4px;
+ flex-shrink: 0;
+ }
+ .mini-badge {
+ font-size: 10px;
+ padding: 1px 5px;
+ border-radius: 4px;
+ font-weight: 600;
+ }
+ .mini-badge.hist {
+ background: rgba(245, 158, 11, 0.18);
+ color: #b45309;
+ }
+ .mini-badge.cita {
+ background: var(--badge-bg);
+ color: var(--badge-text);
+ }
+ .mini-badge.derog {
+ background: rgba(220, 53, 69, 0.14);
+ color: #b02a37;
+ }
+ .art-item-btn.active .mini-badge {
+ background: rgba(255, 255, 255, 0.25);
+ color: #ffffff;
+ }
 
-    main {
-      flex: 1;
-      overflow-y: auto;
-      padding: 28px 20px 76px 20px;
-      scroll-behavior: smooth;
-    }
-    .doc-shell {
-      max-width: 880px;
-      margin: 0 auto;
-    }
+ main {
+ flex: 1;
+ overflow-y: auto;
+ padding: 28px 20px 76px 20px;
+ scroll-behavior: smooth;
+ }
+ .doc-shell {
+ max-width: 880px;
+ margin: 0 auto;
+ }
 
-    /* Miga de pan jerárquica */
-    .hierarchy-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 7px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .hierarchy-banner strong {
-      color: var(--text);
-      display: block;
-      font-size: 14px;
-      margin-top: 2px;
-    }
+ /* Miga de pan jerárquica */
+ .hierarchy-banner {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-left: 4px solid var(--accent);
+ border-radius: 7px;
+ padding: 12px 16px;
+ margin-bottom: 16px;
+ font-size: 12.5px;
+ color: var(--muted);
+ line-height: 1.45;
+ }
+ .hierarchy-banner strong {
+ color: var(--text);
+ display: block;
+ font-size: 14px;
+ margin-top: 2px;
+ }
+ .banner-pills {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 8px;
+ }
+ .status-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ font-size: 11.5px;
+ font-weight: 600;
+ padding: 2px 8px;
+ border-radius: 999px;
+ background: var(--bg);
+ border: 1px solid var(--border);
+ color: var(--muted);
+ }
+ .status-pill.ok {
+ background: rgba(25, 135, 84, 0.12);
+ border-color: rgba(25, 135, 84, 0.35);
+ color: #146c43;
+ }
+ .status-pill.warn {
+ background: rgba(245, 158, 11, 0.14);
+ border-color: rgba(245, 158, 11, 0.4);
+ color: #996500;
+ }
+ .status-pill.danger {
+ background: rgba(220, 53, 69, 0.12);
+ border-color: rgba(220, 53, 69, 0.35);
+ color: #b02a37;
+ }
 
-    /* Tarjeta de cada artículo dentro del capítulo */
-    .art-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px 28px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      scroll-margin-top: 18px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .art-card.highlighted {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.18);
-    }
+ /* Tarjeta de cada artículo dentro del capítulo */
+ .art-card {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 8px;
+ padding: 24px 28px;
+ margin-bottom: 16px;
+ box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+ scroll-margin-top: 18px;
+ transition: border-color 0.2s ease, box-shadow 0.2s ease;
+ }
+ .art-card.highlighted {
+ border-color: var(--accent);
+ box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.18);
+ }
 
-    .art-card-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .art-citas-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .cita-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      text-decoration: none;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-    .cita-chip:hover {
-      opacity: 0.85;
-    }
-    .btn-copy-art {
-      margin-left: auto;
-      font-size: 12px;
-      padding: 4px 9px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      background: var(--bg);
-      color: var(--text);
-      cursor: pointer;
-    }
-    .btn-copy-art:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+ .art-card-toolbar {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ flex-wrap: wrap;
+ margin-bottom: 12px;
+ padding-bottom: 8px;
+ border-bottom: 1px solid var(--border);
+ }
+ .art-citas-row {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ flex-wrap: wrap;
+ font-size: 12px;
+ color: var(--muted);
+ }
+ .cita-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ background: var(--badge-bg);
+ color: var(--badge-text);
+ text-decoration: none;
+ padding: 3px 8px;
+ border-radius: 999px;
+ font-size: 11.5px;
+ font-weight: 600;
+ }
+ .cita-chip:hover {
+ opacity: 0.85;
+ }
+ .btn-copy-art {
+ margin-left: auto;
+ font-size: 12px;
+ padding: 4px 9px;
+ border: 1px solid var(--border);
+ border-radius: 5px;
+ background: var(--bg);
+ color: var(--text);
+ cursor: pointer;
+ }
+ .btn-copy-art:hover {
+ border-color: var(--accent);
+ color: var(--accent);
+ }
 
-    .art-body h1 {
-      font-size: 19px;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-    .art-body p, .art-body li {
-      font-size: 15.5px;
-      line-height: 1.65;
-      margin-bottom: 0.85em;
-      text-align: justify;
-      text-justify: inter-word;
-    }
-    .art-body ul, .art-body ol {
-      margin-left: 22px;
-      margin-bottom: 0.9em;
-    }
-    .art-body blockquote {
-      border-left: 4px solid var(--accent);
-      padding-left: 14px;
-      color: var(--muted);
-      margin: 0.9em 0;
-    }
-    .art-body a.boe-ref-interna {
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-style: dotted;
-      font-weight: 500;
-    }
+ .art-body h1 {
+ font-size: 19px;
+ margin-bottom: 12px;
+ color: var(--text);
+ }
+ .art-body p, .art-body li {
+ font-size: 15.5px;
+ line-height: 1.65;
+ margin-bottom: 0.85em;
+ text-align: justify;
+ text-justify: inter-word;
+ }
+ .art-body ul, .art-body ol {
+ margin-left: 22px;
+ margin-bottom: 0.9em;
+ }
+ .art-body blockquote {
+ border-left: 4px solid var(--accent);
+ padding-left: 14px;
+ color: var(--muted);
+ margin: 0.9em 0;
+ }
+ .art-body a.boe-ref-interna {
+ color: var(--accent);
+ text-decoration: underline;
+ text-decoration-style: dotted;
+ font-weight: 500;
+ }
+ .art-body table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1em 0;
+ font-size: 14px;
+ }
+ .art-body th, .art-body td {
+ border: 1px solid var(--border);
+ padding: 6px 10px;
+ text-align: left;
+ }
 
-    .boe-historial-details {
-      margin-top: 14px;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.07);
-      border-radius: 6px;
-      padding: 10px 14px;
-    }
-    .boe-historial-details summary {
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      color: #b45309;
-      user-select: none;
-    }
-    .boe-historial-content {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(245, 158, 11, 0.4);
-      font-size: 14px;
-    }
-    .boe-historial-content h2 {
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-    .boe-historial-content h3 {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 10px 0 6px 0;
-    }
+ .boe-historial-details {
+ margin-top: 14px;
+ border: 1px solid rgba(245, 158, 11, 0.45);
+ background: rgba(245, 158, 11, 0.07);
+ border-radius: 6px;
+ padding: 10px 14px;
+ }
+ .boe-historial-details summary {
+ cursor: pointer;
+ font-size: 13px;
+ font-weight: 600;
+ color: #b45309;
+ user-select: none;
+ }
+ .boe-historial-content {
+ margin-top: 12px;
+ padding-top: 10px;
+ border-top: 1px dashed rgba(245, 158, 11, 0.4);
+ font-size: 14px;
+ }
+ .boe-historial-content h2 {
+ font-size: 14px;
+ margin-bottom: 8px;
+ }
+ .boe-historial-content h3 {
+ font-size: 13px;
+ color: var(--muted);
+ margin: 10px 0 6px 0;
+ }
 
-    /* Índice estructural cuando aún no se ha elegido capítulo/artículo */
-    .estructura-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-    .estructura-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 7px;
-      padding: 14px 16px;
-      cursor: pointer;
-      text-align: left;
-      color: var(--text);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .estructura-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      border-color: var(--accent);
-    }
-    .estructura-card .sup {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .estructura-card .tit {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .estructura-card .meta {
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 500;
-    }
+ /* Índice estructural y panel de novedades en portada */
+ .estructura-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+ gap: 12px;
+ margin-top: 14px;
+ }
+ .estructura-card {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-left: 3px solid var(--accent);
+ border-radius: 7px;
+ padding: 14px 16px;
+ cursor: pointer;
+ text-align: left;
+ color: var(--text);
+ transition: transform 0.15s ease, box-shadow 0.15s ease;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ gap: 6px;
+ }
+ .estructura-card:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+ border-color: var(--accent);
+ }
+ .estructura-card.reciente {
+ border-left-color: #198754;
+ }
+ .estructura-card .sup {
+ font-size: 11px;
+ color: var(--muted);
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 6px;
+ }
+ .estructura-card .tit {
+ font-size: 14px;
+ font-weight: 600;
+ }
+ .estructura-card .meta {
+ font-size: 12px;
+ color: var(--accent);
+ font-weight: 500;
+ }
+ .estructura-card .sub-meta {
+ font-size: 11.5px;
+ color: var(--muted);
+ }
 
-    .nav-articulos {
-      margin-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .nav-articulos button {
-      padding: 8px 14px;
-      font-size: 13.5px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-weight: 500;
-    }
-    .nav-articulos button:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .nav-articulos button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .ley-meta-footer {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
+ .nav-articulos {
+ margin-top: 18px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+ }
+ .nav-articulos button {
+ padding: 8px 14px;
+ font-size: 13.5px;
+ border: 1px solid var(--border);
+ border-radius: 6px;
+ background: var(--surface);
+ color: var(--text);
+ cursor: pointer;
+ font-weight: 500;
+ }
+ .nav-articulos button:hover:not(:disabled) {
+ border-color: var(--accent);
+ color: var(--accent);
+ }
+ .nav-articulos button:disabled {
+ opacity: 0.45;
+ cursor: not-allowed;
+ }
+ .ley-meta-footer {
+ font-size: 12px;
+ color: var(--muted);
+ text-align: center;
+ }
 
-    footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 8px 16px;
-      font-size: 12px;
-      color: var(--muted);
-      z-index: 100;
-    }
+ footer {
+ position: fixed;
+ bottom: 0;
+ left: 0;
+ width: 100%;
+ background: var(--surface);
+ border-top: 1px solid var(--border);
+ text-align: center;
+ padding: 8px 16px;
+ font-size: 12px;
+ color: var(--muted);
+ z-index: 100;
+ }
 
-    @media (max-width: 768px) {
-      .layout { flex-direction: column; }
-      aside {
-        width: 100%;
-        max-height: 220px;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .art-card { padding: 18px 16px; }
-      #select-ley { max-width: 100%; flex: 1; }
-    }
+ @media (max-width: 768px) {
+ .layout { flex-direction: column; }
+ aside {
+ width: 100%;
+ max-height: 220px;
+ border-right: none;
+ border-bottom: 1px solid var(--border);
+ }
+ .art-card { padding: 18px 16px; }
+ #select-ley { max-width: 100%; flex: 1; }
+ }
 
-    @media print {
-      body, .layout, main {
-        display: block !important;
-        height: auto !important;
-        overflow: visible !important;
-        background: #fff !important;
-        padding: 0 !important;
-      }
-      header, aside, footer, .nav-articulos, .btn-copy-art {
-        display: none !important;
-      }
-      .art-card {
-        box-shadow: none !important;
-        border: none !important;
-        border-bottom: 1px solid #ccc !important;
-        padding: 8px 0 !important;
-      }
-    }
-  </style>
+ @media print {
+ body, .layout, main {
+ display: block !important;
+ height: auto !important;
+ overflow: visible !important;
+ background: #fff !important;
+ padding: 0 !important;
+ }
+ header, aside, footer, .nav-articulos, .btn-copy-art {
+ display: none !important;
+ }
+ .art-card {
+ box-shadow: none !important;
+ border: none !important;
+ border-bottom: 1px solid #ccc !important;
+ padding: 8px 0 !important;
+ }
+ }
+ </style>
 </head>
 <body>
 
-  <header>
-    <a href="index.html">🔙 Volver al menú</a>
-    <select id="select-ley" disabled>
-      <option value="">Cargando leyes...</option>
-    </select>
-    <div class="view-switch" title="Cambiar modo de lectura">
-      <button type="button" id="mode-capitulo-btn" class="active">📖 Por Capítulo</button>
-      <button type="button" id="mode-articulo-btn">📄 Solo Artículo</button>
-    </div>
-    <div class="header-actions">
-      <a id="link-boe-oficial" href="#" target="_blank" rel="noopener noreferrer">📜 Ver en BOE</a>
-      <button type="button" id="btn-print" onclick="window.print()">🖨️ Imprimir</button>
-    </div>
-  </header>
+ <header>
+ <a href="index.html">🔙 Volver al menú</a>
+ <select id="select-ley" disabled>
+ <option value="">Cargando leyes...</option>
+ </select>
+ <div class="view-switch" title="Cambiar modo de lectura">
+ <button type="button" id="mode-capitulo-btn" class="active">📖 Por Capítulo</button>
+ <button type="button" id="mode-articulo-btn">📄 Solo Artículo</button>
+ </div>
+ <div class="header-actions">
+ <a id="link-boe-oficial" href="#" target="_blank" rel="noopener noreferrer">📜 Ver en BOE</a>
+ <button type="button" id="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+ </div>
+ </header>
 
-  <div class="layout">
-    <aside>
-      <div class="aside-top">
-        <h3>Índice de la Norma</h3>
-        <input type="search" id="filtro-articulos" placeholder="Buscar artículo, capítulo..." disabled autocomplete="off">
-      </div>
-      <ul id="lista-articulos">
-        <li style="color: var(--muted); font-size: 13px; padding: 8px;">Selecciona una ley para cargar su índice.</li>
-      </ul>
-    </aside>
+ <div class="layout">
+ <aside>
+ <div class="aside-top">
+ <h3>Índice de la Norma</h3>
+ <input type="search" id="filtro-articulos" placeholder="Buscar artículo, capítulo..." disabled autocomplete="off">
+ </div>
+ <ul id="lista-articulos">
+ <li style="color: var(--muted); font-size: 13px; padding: 8px;">Selecciona una ley para cargar su índice.</li>
+ </ul>
+ </aside>
 
-    <main id="main-scroll">
-      <div class="doc-shell" id="doc-shell">
-        <div class="art-card">
-          <div class="art-body">
-            <h1>📜 Visor Consolidado del BOE</h1>
-            <p>Elige una norma en la barra superior para navegar por sus Libros, Títulos y Capítulos con carga bajo demanda, historial de reformas y enlaces cruzados con tus apuntes.</p>
-          </div>
-        </div>
-      </div>
+ <main id="main-scroll">
+ <div class="doc-shell" id="doc-shell">
+ <div class="art-card">
+ <div class="art-body">
+ <h1>📜 Visor Consolidado del BOE</h1>
+ <p>Cargando catálogo de normas consolidadas...</p>
+ </div>
+ </div>
+ </div>
 
-      <div class="doc-shell">
-        <div class="nav-articulos" id="nav-articulos" style="display: none;">
-          <button type="button" id="btn-prev-art">← Bloque / Art. anterior</button>
-          <span class="ley-meta-footer" id="ley-actualizado-label"></span>
-          <button type="button" id="btn-next-art">Bloque / Art. siguiente →</button>
-        </div>
-      </div>
-    </main>
-  </div>
+ <div class="doc-shell">
+ <div class="nav-articulos" id="nav-articulos" style="display: none;">
+ <button type="button" id="btn-prev-art">← Bloque / Art. anterior</button>
+ <span class="ley-meta-footer" id="ley-actualizado-label"></span>
+ <button type="button" id="btn-next-art">Bloque / Art. siguiente →</button>
+ </div>
+ </div>
+ </main>
+ </div>
 
-  <footer>
-    © 2026 Manuel Bernal Carvajal. Todos los derechos reservados. Prohibida su reutilización con fines de lucro sin autorización previa.
-  </footer>
+ <footer>
+ © 2026 Manuel Bernal Carvajal. Todos los derechos reservados. Prohibida su reutilización con fines de lucro sin autorización previa.
+ </footer>
 
-  <script src="apuntes_config.js"></script>
-  <script src="leyes/leyes_config.js"></script>
-  <script src="leyes/citas_apuntes.js"></script>
-  <script>
-    (function () {
-      "use strict";
+ <script src="apuntes_config.js"></script>
+ <script src="leyes/leyes_config.js"></script>
+ <script src="leyes/citas_apuntes.js"></script>
+ <script>
+ (function () {
+ "use strict";
 
-      const MARCADOR_HISTORIAL = "<!-- HISTORIAL_BOE -->";
-      const scriptsCargados = new Set();
-      const cacheMarkdown = new Map();
+ const MARCADOR_HISTORIAL = "<!-- HISTORIAL_BOE -->";
+ const scriptsCargados = new Set();
+ const cacheMarkdown = new Map();
 
-      const selLey = document.getElementById("select-ley");
-      const filtroInput = document.getElementById("filtro-articulos");
-      const listaArticulos = document.getElementById("lista-articulos");
-      const docShell = document.getElementById("doc-shell");
-      const linkBoe = document.getElementById("link-boe-oficial");
-      const navBox = document.getElementById("nav-articulos");
-      const btnPrev = document.getElementById("btn-prev-art");
-      const btnNext = document.getElementById("btn-next-art");
-      const actualLabel = document.getElementById("ley-actualizado-label");
-      const mainScroll = document.getElementById("main-scroll");
-      const btnModoCap = document.getElementById("mode-capitulo-btn");
-      const btnModoArt = document.getElementById("mode-articulo-btn");
+ const selLey = document.getElementById("select-ley");
+ const filtroInput = document.getElementById("filtro-articulos");
+ const listaArticulos = document.getElementById("lista-articulos");
+ const docShell = document.getElementById("doc-shell");
+ const linkBoe = document.getElementById("link-boe-oficial");
+ const navBox = document.getElementById("nav-articulos");
+ const btnPrev = document.getElementById("btn-prev-art");
+ const btnNext = document.getElementById("btn-next-art");
+ const actualLabel = document.getElementById("ley-actualizado-label");
+ const mainScroll = document.getElementById("main-scroll");
+ const btnModoCap = document.getElementById("mode-capitulo-btn");
+ const btnModoArt = document.getElementById("mode-articulo-btn");
 
-      let articulosActuales = [];
-      let indiceSeleccionado = -1;
-      let leyActualId = "";
-      let leyActualNombre = "";
-      let modoVista = "capitulo"; // "capitulo" | "articulo"
+ let articulosActuales = [];
+ let indiceSeleccionado = -1;
+ let leyActualId = "";
+ let leyActualNombre = "";
+ let modoVista = "capitulo"; // "capitulo" | "articulo"
 
-      function obtenerClaveGrupo(art) {
-        return [art.libro, art.tituloNorma, art.capitulo, art.seccion]
-          .filter(Boolean)
-          .join(" › ") || "Disposiciones generales";
-      }
+ // Formatea '20261125T103000Z' o '20270125' o '2026-12-01' a '25/11/2026'
+ function formatearFechaBoe(raw) {
+ if (!raw) return "";
+ const s = String(raw).trim();
+ if (/^\d{8}/.test(s)) {
+ return `${s.slice(6, 8)}/${s.slice(4, 6)}/${s.slice(0, 4)}`;
+ }
+ if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+ return `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}`;
+ }
+ return s;
+ }
 
-      function resolverCitasApuntes(leyId, artId) {
-        if (!window.CITAS_APUNTES_BOE) return [];
-        const rutas = window.CITAS_APUNTES_BOE[`${leyId}/${artId}`] || [];
-        return rutas.map((clave) => {
-          const rutaFull = `apuntes/${clave}`;
-          if (typeof APUNTES_CONFIG !== "undefined") {
-            for (const asig of APUNTES_CONFIG) {
-              const tema = asig.temas.find((t) => t.archivo === rutaFull);
-              if (tema) {
-                const match = tema.titulo.match(/^T0*(\d+(?:\.\d+)?)/i);
-                const tShort = match ? `T${match[1]}` : tema.titulo.split(":")[0];
-                const aShort = asig.asignatura.replace(/^Derecho\s+/i, "");
-                return {
-                  etiqueta: `${aShort} · ${tShort}`,
-                  titulo: tema.titulo,
-                  url: `apuntes.html?asig=${encodeURIComponent(asig.id)}&tema=${encodeURIComponent(tema.id)}`,
-                };
-              }
-            }
-          }
-          return { etiqueta: clave, titulo: clave, url: "apuntes.html" };
-        });
-      }
+ function parsearDateBoe(raw) {
+ if (!raw) return null;
+ const s = String(raw).trim();
+ if (/^\d{8}/.test(s)) {
+ return new Date(Date.UTC(Number(s.slice(0, 4)), Number(s.slice(4, 6)) - 1, Number(s.slice(6, 8))));
+ }
+ if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+ return new Date(Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10))));
+ }
+ return null;
+ }
 
-      function poblarLeyes() {
-        if (!Array.isArray(window.LEYES_CONFIG) || window.LEYES_CONFIG.length === 0) {
-          selLey.innerHTML = '<option value="">No hay leyes configuradas</option>';
-          return;
-        }
-        selLey.innerHTML = '<option value="">Selecciona una ley...</option>';
-        for (const ley of window.LEYES_CONFIG) {
-          const opt = document.createElement("option");
-          opt.value = ley.id;
-          opt.textContent = `${ley.nombre} (${ley.totalArticulos})`;
-          selLey.appendChild(opt);
-        }
-        selLey.disabled = false;
-      }
+ function diasDesde(raw) {
+ const d = parsearDateBoe(raw);
+ if (!d) return Infinity;
+ const hoy = new Date();
+ const hoyUtc = Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate());
+ return Math.floor((hoyUtc - d.getTime()) / 86400000);
+ }
 
-      function cargarIndiceLey(leyMeta) {
-        return new Promise((resolve, reject) => {
-          window.INDICES_LEYES = window.INDICES_LEYES || {};
-          if (window.INDICES_LEYES[leyMeta.id]) {
-            resolve(window.INDICES_LEYES[leyMeta.id]);
-            return;
-          }
-          const src = leyMeta.indiceScript;
-          if (scriptsCargados.has(src)) {
-            const timer = setInterval(() => {
-              if (window.INDICES_LEYES[leyMeta.id]) {
-                clearInterval(timer);
-                resolve(window.INDICES_LEYES[leyMeta.id]);
-              }
-            }, 30);
-            setTimeout(() => {
-              clearInterval(timer);
-              reject(new Error("Tiempo de espera agotado"));
-            }, 6000);
-            return;
-          }
-          scriptsCargados.add(src);
-          const script = document.createElement("script");
-          script.src = src;
-          script.async = true;
-          script.onload = () => {
-            if (window.INDICES_LEYES[leyMeta.id]) resolve(window.INDICES_LEYES[leyMeta.id]);
-            else reject(new Error("Índice no válido"));
-          };
-          script.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
-          document.body.appendChild(script);
-        });
-      }
+ function obtenerClaveGrupo(art) {
+ return [art.libro, art.tituloNorma, art.capitulo, art.seccion]
+ .filter(Boolean)
+ .join(" › ") || "Disposiciones generales";
+ }
 
-      async function obtenerMarkdownArticulo(rutaArchivo) {
-        if (cacheMarkdown.has(rutaArchivo)) return cacheMarkdown.get(rutaArchivo);
-        const res = await fetch(rutaArchivo);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const md = await res.text();
-        cacheMarkdown.set(rutaArchivo, md);
-        return md;
-      }
+ function resolverCitasApuntes(leyId, artId) {
+ if (!window.CITAS_APUNTES_BOE) return [];
+ const rutas = window.CITAS_APUNTES_BOE[`${leyId}/${artId}`] || [];
+ return rutas.map((clave) => {
+ const rutaFull = `apuntes/${clave}`;
+ if (typeof APUNTES_CONFIG !== "undefined") {
+ for (const asig of APUNTES_CONFIG) {
+ const tema = asig.temas.find((t) => t.archivo === rutaFull);
+ if (tema) {
+ const match = tema.titulo.match(/^T0*(\d+(?:\.\d+)?)/i);
+ const tShort = match ? `T${match[1]}` : tema.titulo.split(":")[0];
+ const aShort = asig.asignatura.replace(/^Derecho\s+/i, "");
+ return {
+ etiqueta: `${aShort} · ${tShort}`,
+ titulo: tema.titulo,
+ url: `apuntes.html?asig=${encodeURIComponent(asig.id)}&tema=${encodeURIComponent(tema.id)}`,
+ };
+ }
+ }
+ }
+ return { etiqueta: clave, titulo: clave, url: "apuntes.html" };
+ });
+ }
 
-      function enlazarReferenciasInternas(html) {
-        const mapaIds = new Set(articulosActuales.map((a) => a.id));
-        return html.replace(
-          /\bart[íi]culo\s+(\d+(?:\s+(?:bis|ter|quater|quinquies|sexies|[a-z]))?)/gi,
-          (match, numRaw) => {
-            const slug =
-              "art-" +
-              numRaw
-                .normalize("NFKD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .toLowerCase()
-                .trim()
-                .replace(/[^a-z0-9]+/g, "-");
-            if (mapaIds.has(slug)) {
-              return `<a href="?ley=${encodeURIComponent(leyActualId)}&art=${encodeURIComponent(slug)}" class="boe-ref-interna" data-target-art="${slug}">${match}</a>`;
-            }
-            return match;
-          }
-        );
-      }
+ function poblarLeyes() {
+ if (!Array.isArray(window.LEYES_CONFIG) || window.LEYES_CONFIG.length === 0) {
+ selLey.innerHTML = '<option value="">No hay leyes configuradas</option>';
+ return;
+ }
+ selLey.innerHTML = '<option value="">Inicio · Resumen y novedades BOE</option>';
+ for (const ley of window.LEYES_CONFIG) {
+ const opt = document.createElement("option");
+ opt.value = ley.id;
+ opt.textContent = `${ley.nombre} (${ley.totalArticulos})`;
+ selLey.appendChild(opt);
+ }
+ selLey.disabled = false;
+ }
 
-      function renderListaLateral(filtroTexto = "") {
-        const q = filtroTexto.trim().toLowerCase();
-        listaArticulos.innerHTML = "";
+ // Portada inicial cuando no hay ninguna ley seleccionada: muestra estado de sincronización y últimas reformas
+ function renderInicioCatalogo() {
+ const leyes = Array.isArray(window.LEYES_CONFIG) ? [...window.LEYES_CONFIG] : [];
+ if (leyes.length === 0) {
+ docShell.innerHTML = '<div class="art-card"><div class="art-body"><h1>📜 Visor Consolidado del BOE</h1><p>No hay leyes configuradas.</p></div></div>';
+ return;
+ }
 
-        const filtrados = articulosActuales
-          .map((art, idx) => ({ art, idx }))
-          .filter(({ art }) => {
-            if (!q) return true;
-            const jer = obtenerClaveGrupo(art).toLowerCase();
-            return (
-              art.titulo.toLowerCase().includes(q) ||
-              art.id.toLowerCase().includes(q) ||
-              jer.includes(q)
-            );
-          });
+ const totalArts = leyes.reduce((acc, l) => acc + (Number(l.totalArticulos) || 0), 0);
+ const ultimaSync = leyes
+ .map((l) => l.actualizado || "")
+ .filter(Boolean)
+ .sort()
+ .pop();
 
-        if (filtrados.length === 0) {
-          listaArticulos.innerHTML = '<li style="color: var(--muted); font-size: 13px; padding: 8px;">Sin coincidencias.</li>';
-          return;
-        }
+ // Ordenar por fecha real de actualización en el BOE (más recientes primero)
+ const ordenadas = leyes.sort((a, b) =>
+ (b.fechaActualizacionBoe || b.actualizado || "").localeCompare(
+ a.fechaActualizacionBoe || a.actualizado || ""
+ )
+ );
 
-        const fragment = document.createDocumentFragment();
-        let ultimoGrupo = null;
+ const recientesCount = ordenadas.filter((l) => diasDesde(l.fechaActualizacionBoe) <= 45).length;
 
-        for (const { art, idx } of filtrados) {
-          const grupo = art.capitulo || art.tituloNorma || art.libro || "Articulado";
-          if (grupo !== ultimoGrupo) {
-            const gh = document.createElement("li");
-            gh.className = "toc-group-header";
-            gh.textContent = grupo;
-            fragment.appendChild(gh);
-            ultimoGrupo = grupo;
-          }
+ const tarjetasHtml = ordenadas
+ .map((ley) => {
+ const fBoe = formatearFechaBoe(ley.fechaActualizacionBoe);
+ const dias = diasDesde(ley.fechaActualizacionBoe);
+ const esReciente = dias <= 45;
+ const fProx = formatearFechaBoe(ley.proximaVigenciaBoe);
 
-          const li = document.createElement("li");
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "art-item-btn" + (idx === indiceSeleccionado ? " active" : "");
+ const badgeEstado = esReciente
+ ? `<span class="status-pill ok">🟢 Reforma reciente (${fBoe})</span>`
+ : fBoe
+ ? `<span>Última reforma BOE: ${fBoe}</span>`
+ : `<span>Sincronizado: ${formatearFechaBoe(ley.actualizado)}</span>`;
 
-          const spanTitulo = document.createElement("span");
-          spanTitulo.textContent = art.titulo;
-          btn.appendChild(spanTitulo);
+ const avisoFuturo = fProx
+ ? `<div class="sub-meta">⏳ Próxima reforma en vacatio legis: <strong>${fProx}</strong></div>`
+ : "";
 
-          const badgesWrap = document.createElement("span");
-          badgesWrap.className = "toc-badges";
+ return `
+ <button type="button" class="estructura-card ${esReciente ? "reciente" : ""}" data-open-ley="${ley.id}">
+ <div class="sup">
+ <span>${ley.idBoe || "BOE Consolidado"}</span>
+ ${badgeEstado}
+ </div>
+ <div class="tit">${ley.nombre}</div>
+ ${avisoFuturo}
+ <div class="meta">${ley.totalArticulos} artículos disponibles →</div>
+ </button>
+ `;
+ })
+ .join("");
 
-          const citas = resolverCitasApuntes(leyActualId, art.id);
-          if (citas.length > 0) {
-            const bCita = document.createElement("span");
-            bCita.className = "mini-badge cita";
-            bCita.title = `Citado en ${citas.length} tema(s) de apuntes`;
-            bCita.textContent = `📚${citas.length}`;
-            badgesWrap.appendChild(bCita);
-          }
-          if (art.historial) {
-            const bHist = document.createElement("span");
-            bHist.className = "mini-badge hist";
-            bHist.title = "Tiene redacciones anteriores";
-            bHist.textContent = "HIST";
-            badgesWrap.appendChild(bHist);
-          }
+ docShell.innerHTML = `
+ <div class="hierarchy-banner">
+ <span>API Legislación Consolidada BOE · ${leyes.length} normas · ${totalArts.toLocaleString("es-ES")} artículos</span>
+ <strong>📜 Visor Consolidado del BOE — Estado de actualización</strong>
+ <div class="banner-pills">
+ ${ultimaSync ? `<span class="status-pill ok">✓ Comprobado con BOE: ${formatearFechaBoe(ultimaSync)}</span>` : ""}
+ ${recientesCount > 0 ? `<span class="status-pill ok">${recientesCount} norma(s) con reformas recientes</span>` : ""}
+ <span class="status-pill">Solo redacciones vigentes + historial de cambios</span>
+ </div>
+ </div>
+ <div class="estructura-grid">${tarjetasHtml}</div>
+ `;
 
-          if (badgesWrap.childNodes.length > 0) btn.appendChild(badgesWrap);
+ docShell.querySelectorAll("[data-open-ley]").forEach((btn) => {
+ btn.addEventListener("click", () => {
+ const id = btn.getAttribute("data-open-ley");
+ if (id) {
+ selLey.value = id;
+ seleccionarLey(id);
+ }
+ });
+ });
+ }
 
-          btn.addEventListener("click", () => seleccionarArticulo(idx));
-          li.appendChild(btn);
-          fragment.appendChild(li);
-        }
-        listaArticulos.appendChild(fragment);
-      }
+ function cargarIndiceLey(leyMeta) {
+ return new Promise((resolve, reject) => {
+ window.INDICES_LEYES = window.INDICES_LEYES || {};
+ if (window.INDICES_LEYES[leyMeta.id]) {
+ resolve(window.INDICES_LEYES[leyMeta.id]);
+ return;
+ }
+ const src = leyMeta.indiceScript;
+ if (scriptsCargados.has(src)) {
+ const timer = setInterval(() => {
+ if (window.INDICES_LEYES[leyMeta.id]) {
+ clearInterval(timer);
+ resolve(window.INDICES_LEYES[leyMeta.id]);
+ }
+ }, 30);
+ setTimeout(() => {
+ clearInterval(timer);
+ reject(new Error("Tiempo de espera agotado"));
+ }, 6000);
+ return;
+ }
+ scriptsCargados.add(src);
+ const script = document.createElement("script");
+ script.src = src;
+ script.async = true;
+ script.onload = () => {
+ if (window.INDICES_LEYES[leyMeta.id]) resolve(window.INDICES_LEYES[leyMeta.id]);
+ else reject(new Error("Índice no válido"));
+ };
+ script.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
+ document.body.appendChild(script);
+ });
+ }
 
-      function construirTarjetaArticuloHtml(art, mdTexto, esDestacado) {
-        let vigenteMd = mdTexto;
-        let historialHtml = "";
+ async function obtenerMarkdownArticulo(rutaArchivo) {
+ if (cacheMarkdown.has(rutaArchivo)) return cacheMarkdown.get(rutaArchivo);
+ const res = await fetch(rutaArchivo);
+ if (!res.ok) throw new Error(`HTTP ${res.status}`);
+ const md = await res.text();
+ cacheMarkdown.set(rutaArchivo, md);
+ return md;
+ }
 
-        if (mdTexto.includes(MARCADOR_HISTORIAL)) {
-          const [vig, hist] = mdTexto.split(MARCADOR_HISTORIAL, 2);
-          vigenteMd = vig.trim();
-          historialHtml = `
-            <details class="boe-historial-details">
-              <summary>📜 Ver redacción anterior / historial de cambios</summary>
-              <div class="boe-historial-content">${marked.parse(hist.trim())}</div>
-            </details>
-          `;
-        }
+ function enlazarReferenciasInternas(html) {
+ const mapaIds = new Set(articulosActuales.map((a) => a.id));
+ return html.replace(
+ /\bart[íi]culo\s+(\d+(?:\s+(?:bis|ter|qu[aá]ter|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies)(?:\s+[a-z])?|\s+[a-z])?)/gi,
+ (match, numRaw) => {
+ const slug =
+ "art-" +
+ numRaw
+ .normalize("NFKD")
+ .replace(/[\u0300-\u036f]/g, "")
+ .toLowerCase()
+ .trim()
+ .replace(/[^a-z0-9]+/g, "-");
+ if (mapaIds.has(slug)) {
+ return `<a href="?ley=${encodeURIComponent(leyActualId)}&art=${encodeURIComponent(slug)}" class="boe-ref-interna" data-target-art="${slug}">${match}</a>`;
+ }
+ return match;
+ }
+ );
+ }
 
-        const cuerpoHtml = enlazarReferenciasInternas(marked.parse(vigenteMd));
-        const citas = resolverCitasApuntes(leyActualId, art.id);
+ function renderListaLateral(filtroTexto = "") {
+ const q = filtroTexto.trim().toLowerCase();
+ listaArticulos.innerHTML = "";
 
-        const citasChipsHtml = citas.length > 0
-          ? `<span>📚 En apuntes:</span>` +
-            citas
-              .map(
-                (c) =>
-                  `<a class="cita-chip" href="${c.url}" title="${c.titulo}">${c.etiqueta}</a>`
-              )
-              .join("")
-          : `<span>${art.id}</span>`;
+ const filtrados = articulosActuales
+ .map((art, idx) => ({ art, idx }))
+ .filter(({ art }) => {
+ if (!q) return true;
+ const jer = obtenerClaveGrupo(art).toLowerCase();
+ return (
+ art.titulo.toLowerCase().includes(q) ||
+ art.id.toLowerCase().includes(q) ||
+ jer.includes(q)
+ );
+ });
 
-        return `
-          <article class="art-card ${esDestacado ? "highlighted" : ""}" id="card-${art.id}">
-            <div class="art-card-toolbar">
-              <div class="art-citas-row">${citasChipsHtml}</div>
-              <button type="button" class="btn-copy-art" data-copy-art="${art.id}">📋 Copiar cita</button>
-            </div>
-            <div class="art-body">${cuerpoHtml}</div>
-            ${historialHtml}
-          </article>
-        `;
-      }
+ if (filtrados.length === 0) {
+ listaArticulos.innerHTML = '<li style="color: var(--muted); font-size: 13px; padding: 8px;">Sin coincidencias.</li>';
+ return;
+ }
 
-      async function seleccionarArticulo(idx) {
-        if (idx < 0 || idx >= articulosActuales.length) return;
-        indiceSeleccionado = idx;
-        const artObjetivo = articulosActuales[idx];
+ const fragment = document.createDocumentFragment();
+ let ultimoGrupo = null;
 
-        const url = new URL(window.location.href);
-        url.searchParams.set("ley", leyActualId);
-        url.searchParams.set("art", artObjetivo.id);
-        window.history.replaceState({}, "", url.toString());
+ for (const { art, idx } of filtrados) {
+ const grupo = art.capitulo || art.tituloNorma || art.libro || "Articulado";
+ if (grupo !== ultimoGrupo) {
+ const gh = document.createElement("li");
+ gh.className = "toc-group-header";
+ gh.textContent = grupo;
+ fragment.appendChild(gh);
+ ultimoGrupo = grupo;
+ }
 
-        renderListaLateral(filtroInput.value);
-        navBox.style.display = "flex";
-        btnPrev.disabled = idx <= 0;
-        btnNext.disabled = idx >= articulosActuales.length - 1;
+ const li = document.createElement("li");
+ const btn = document.createElement("button");
+ btn.type = "button";
+ btn.className =
+ "art-item-btn" +
+ (idx === indiceSeleccionado ? " active" : "") +
+ (art.derogado ? " is-derogado" : "");
 
-        // Determinar si cargamos todo el capítulo/sección o solo el artículo
-        const grupoObjetivo = obtenerClaveGrupo(artObjetivo);
-        const listaACargar =
-          modoVista === "capitulo"
-            ? articulosActuales.filter((a) => obtenerClaveGrupo(a) === grupoObjetivo)
-            : [artObjetivo];
+ const spanTitulo = document.createElement("span");
+ spanTitulo.textContent = art.titulo;
+ btn.appendChild(spanTitulo);
 
-        docShell.innerHTML = `
-          <div class="hierarchy-banner">
-            <span>${grupoObjetivo}</span>
-            <strong>Cargando ${listaACargar.length} artículo(s)...</strong>
-          </div>
-        `;
+ const badgesWrap = document.createElement("span");
+ badgesWrap.className = "toc-badges";
 
-        try {
-          const contenidos = await Promise.all(
-            listaACargar.map(async (item) => ({
-              art: item,
-              md: await obtenerMarkdownArticulo(item.archivo),
-            }))
-          );
+ const citas = resolverCitasApuntes(leyActualId, art.id);
+ if (citas.length > 0) {
+ const bCita = document.createElement("span");
+ bCita.className = "mini-badge cita";
+ bCita.title = `Citado en ${citas.length} tema(s) de apuntes`;
+ bCita.textContent = `📚${citas.length}`;
+ badgesWrap.appendChild(bCita);
+ }
+ if (art.historial) {
+ const bHist = document.createElement("span");
+ bHist.className = "mini-badge hist";
+ bHist.title = "Tiene redacciones anteriores";
+ bHist.textContent = "HIST";
+ badgesWrap.appendChild(bHist);
+ }
+ if (art.derogado) {
+ const bDer = document.createElement("span");
+ bDer.className = "mini-badge derog";
+ bDer.title = "Artículo derogado o sin contenido";
+ bDer.textContent = "DEROG.";
+ badgesWrap.appendChild(bDer);
+ }
 
-          const bannerHtml = `
-            <div class="hierarchy-banner">
-              <span>${leyActualNombre} › ${grupoObjetivo}</span>
-              <strong>${
-                modoVista === "capitulo"
-                  ? `Lectura por bloque (${contenidos.length} artículos)`
-                  : artObjetivo.titulo
-              }</strong>
-            </div>
-          `;
+ if (badgesWrap.childNodes.length > 0) btn.appendChild(badgesWrap);
 
-          const tarjetasHtml = contenidos
-            .map(({ art, md }) =>
-              construirTarjetaArticuloHtml(art, md, art.id === artObjetivo.id)
-            )
-            .join("");
+ btn.addEventListener("click", () => seleccionarArticulo(idx));
+ li.appendChild(btn);
+ fragment.appendChild(li);
+ }
+ listaArticulos.appendChild(fragment);
+ }
 
-          docShell.innerHTML = bannerHtml + tarjetasHtml;
+ function construirTarjetaArticuloHtml(art, mdTexto, esDestacado) {
+ let vigenteMd = mdTexto;
+ let historialHtml = "";
 
-          // Eventos de enlaces internos entre artículos de la misma ley
-          docShell.querySelectorAll("a.boe-ref-interna").forEach((enlace) => {
-            enlace.addEventListener("click", (e) => {
-              e.preventDefault();
-              const targetSlug = enlace.getAttribute("data-target-art");
-              const targetIdx = articulosActuales.findIndex((a) => a.id === targetSlug);
-              if (targetIdx >= 0) seleccionarArticulo(targetIdx);
-            });
-          });
+ if (mdTexto.includes(MARCADOR_HISTORIAL)) {
+ const [vig, hist] = mdTexto.split(MARCADOR_HISTORIAL, 2);
+ vigenteMd = vig.trim();
+ historialHtml = `
+ <details class="boe-historial-details">
+ <summary>📜 Ver redacción anterior / historial de cambios</summary>
+ <div class="boe-historial-content">${marked.parse(hist.trim())}</div>
+ </details>
+ `;
+ }
 
-          // Eventos de copiar cita limpia
-          docShell.querySelectorAll("button.btn-copy-art").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const slug = btn.getAttribute("data-copy-art");
-              const card = document.getElementById(`card-${slug}`);
-              if (!card) return;
-              const titulo = card.querySelector("h1")?.innerText || "";
-              const parrafos = Array.from(card.querySelectorAll(".art-body p, .art-body li"))
-                .map((p) => p.innerText.trim())
-                .join("\n");
-              const textoCita = `${titulo} (${leyActualNombre}):\n${parrafos}`;
-              try {
-                await navigator.clipboard.writeText(textoCita);
-                const prev = btn.textContent;
-                btn.textContent = "✅ Copiado";
-                setTimeout(() => (btn.textContent = prev), 1600);
-              } catch {}
-            });
-          });
+ const cuerpoHtml = enlazarReferenciasInternas(marked.parse(vigenteMd));
+ const citas = resolverCitasApuntes(leyActualId, art.id);
+ const badgeDerogHtml = art.derogado
+ ? `<span class="mini-badge derog">DEROGADO</span>`
+ : "";
 
-          const targetCard = document.getElementById(`card-${artObjetivo.id}`);
-          if (targetCard && modoVista === "capitulo") {
-            targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
-          } else {
-            mainScroll.scrollTop = 0;
-          }
-        } catch (err) {
-          docShell.innerHTML = `<div class="art-card"><p style="color:#dc3545;">Error al cargar: ${err.message}</p></div>`;
-        }
-      }
+ const citasChipsHtml = citas.length > 0
+ ? `${badgeDerogHtml}<span>📚 En apuntes:</span>` +
+ citas
+ .map(
+ (c) =>
+ `<a class="cita-chip" href="${c.url}" title="${c.titulo}">${c.etiqueta}</a>`
+ )
+ .join("")
+ : `${badgeDerogHtml}<span>${art.id}</span>`;
 
-      function renderPortadaLey(leyMeta) {
-        // Agrupar capítulos/títulos para mostrar índice estructural rico en lugar de página vacía
-        const gruposMap = new Map();
-        articulosActuales.forEach((art, idx) => {
-          const clave = obtenerClaveGrupo(art);
-          if (!gruposMap.has(clave)) {
-            gruposMap.set(clave, {
-              clave,
-              superior: [art.libro, art.tituloNorma].filter(Boolean).join(" · ") || leyMeta.nombre,
-              principal: art.seccion || art.capitulo || art.tituloNorma || leyMeta.nombre,
-              primerIdx: idx,
-              count: 0,
-              conHistorial: 0,
-            });
-          }
-          const g = gruposMap.get(clave);
-          g.count += 1;
-          if (art.historial) g.conHistorial += 1;
-        });
+ return `
+ <article class="art-card ${esDestacado ? "highlighted" : ""}" id="card-${art.id}">
+ <div class="art-card-toolbar">
+ <div class="art-citas-row">${citasChipsHtml}</div>
+ <button type="button" class="btn-copy-art" data-copy-art="${art.id}">📋 Copiar cita</button>
+ </div>
+ <div class="art-body">${cuerpoHtml}</div>
+ ${historialHtml}
+ </article>
+ `;
+ }
 
-        const tarjetas = Array.from(gruposMap.values())
-          .map(
-            (g) => `
-            <button type="button" class="estructura-card" data-first-idx="${g.primerIdx}">
-              <div class="sup">${g.superior}</div>
-              <div class="tit">${g.principal}</div>
-              <div class="meta">${g.count} artículos${g.conHistorial ? ` · ${g.conHistorial} con historial` : ""} →</div>
-            </button>
-          `
-          )
-          .join("");
+ async function seleccionarArticulo(idx) {
+ if (idx < 0 || idx >= articulosActuales.length) return;
+ indiceSeleccionado = idx;
+ const artObjetivo = articulosActuales[idx];
 
-        docShell.innerHTML = `
-          <div class="hierarchy-banner">
-            <span>Norma consolidada BOE · ${articulosActuales.length} artículos</span>
-            <strong>${leyMeta.nombre}</strong>
-          </div>
-          <div class="estructura-grid">${tarjetas}</div>
-        `;
+ const url = new URL(window.location.href);
+ url.searchParams.set("ley", leyActualId);
+ url.searchParams.set("art", artObjetivo.id);
+ window.history.replaceState({}, "", url.toString());
 
-        docShell.querySelectorAll(".estructura-card").forEach((card) => {
-          card.addEventListener("click", () => {
-            const idx = Number(card.getAttribute("data-first-idx"));
-            seleccionarArticulo(idx);
-          });
-        });
-      }
+ renderListaLateral(filtroInput.value);
+ navBox.style.display = "flex";
+ btnPrev.disabled = idx <= 0;
+ btnNext.disabled = idx >= articulosActuales.length - 1;
 
-      async function seleccionarLey(leyId, artIdInicial = null) {
-        leyActualId = leyId;
-        indiceSeleccionado = -1;
-        articulosActuales = [];
-        navBox.style.display = "none";
+ const grupoObjetivo = obtenerClaveGrupo(artObjetivo);
+ const listaACargar =
+ modoVista === "capitulo"
+ ? articulosActuales.filter((a) => obtenerClaveGrupo(a) === grupoObjetivo)
+ : [artObjetivo];
 
-        const url = new URL(window.location.href);
-        if (leyId) {
-          url.searchParams.set("ley", leyId);
-          if (!artIdInicial) url.searchParams.delete("art");
-        } else {
-          url.searchParams.delete("ley");
-          url.searchParams.delete("art");
-        }
-        window.history.replaceState({}, "", url.toString());
+ docShell.innerHTML = `
+ <div class="hierarchy-banner">
+ <span>${grupoObjetivo}</span>
+ <strong>Cargando ${listaACargar.length} artículo(s)...</strong>
+ </div>
+ `;
 
-        if (!leyId) {
-          filtroInput.value = "";
-          filtroInput.disabled = true;
-          linkBoe.classList.remove("visible");
-          listaArticulos.innerHTML = '<li style="color: var(--muted); font-size: 13px; padding: 8px;">Selecciona una ley para cargar su índice.</li>';
-          docShell.innerHTML = '<div class="art-card"><div class="art-body"><h1>📜 Visor Consolidado del BOE</h1><p>Elige una norma en la barra superior para navegar por sus Libros, Títulos y Capítulos.</p></div></div>';
-          return;
-        }
+ try {
+ const contenidos = await Promise.all(
+ listaACargar.map(async (item) => ({
+ art: item,
+ md: await obtenerMarkdownArticulo(item.archivo),
+ }))
+ );
 
-        const leyMeta = (window.LEYES_CONFIG || []).find((l) => l.id === leyId);
-        if (!leyMeta) return;
-        leyActualNombre = leyMeta.nombre;
+ const bannerHtml = `
+ <div class="hierarchy-banner">
+ <span>${leyActualNombre} › ${grupoObjetivo}</span>
+ <strong>${
+ modoVista === "capitulo"
+ ? `Lectura por bloque (${contenidos.length} artículos)`
+ : artObjetivo.titulo
+ }</strong>
+ </div>
+ `;
 
-        if (leyMeta.urlBoe) {
-          linkBoe.href = leyMeta.urlBoe;
-          linkBoe.classList.add("visible");
-        } else {
-          linkBoe.classList.remove("visible");
-        }
+ const tarjetasHtml = contenidos
+ .map(({ art, md }) =>
+ construirTarjetaArticuloHtml(art, md, art.id === artObjetivo.id)
+ )
+ .join("");
 
-        filtroInput.value = "";
-        filtroInput.disabled = true;
-        listaArticulos.innerHTML = '<li style="color: var(--muted); font-size: 13px; padding: 8px;">Cargando índice...</li>';
+ docShell.innerHTML = bannerHtml + tarjetasHtml;
 
-        try {
-          const indiceData = await cargarIndiceLey(leyMeta);
-          articulosActuales = Array.isArray(indiceData.articulos) ? indiceData.articulos : [];
-          actualLabel.textContent = indiceData.actualizado
-            ? `Sincronizado BOE: ${indiceData.actualizado}`
-            : "";
-          filtroInput.disabled = false;
-          renderListaLateral("");
+ docShell.querySelectorAll("a.boe-ref-interna").forEach((enlace) => {
+ enlace.addEventListener("click", (e) => {
+ e.preventDefault();
+ const targetSlug = enlace.getAttribute("data-target-art");
+ const targetIdx = articulosActuales.findIndex((a) => a.id === targetSlug);
+ if (targetIdx >= 0) seleccionarArticulo(targetIdx);
+ });
+ });
 
-          if (artIdInicial) {
-            const foundIdx = articulosActuales.findIndex((a) => a.id === artIdInicial);
-            if (foundIdx >= 0) {
-              await seleccionarArticulo(foundIdx);
-              return;
-            }
-          }
+ docShell.querySelectorAll("button.btn-copy-art").forEach((btn) => {
+ btn.addEventListener("click", async () => {
+ const slug = btn.getAttribute("data-copy-art");
+ const card = document.getElementById(`card-${slug}`);
+ if (!card) return;
+ const titulo = card.querySelector("h1")?.innerText || "";
+ const parrafos = Array.from(card.querySelectorAll(".art-body p, .art-body li"))
+ .map((p) => p.innerText.trim())
+ .join("\n");
+ const textoCita = `${titulo} (${leyActualNombre}):\n${parrafos}`;
+ try {
+ await navigator.clipboard.writeText(textoCita);
+ const prev = btn.textContent;
+ btn.textContent = "✅ Copiado";
+ setTimeout(() => (btn.textContent = prev), 1600);
+ } catch {}
+ });
+ });
 
-          renderPortadaLey(leyMeta);
-        } catch (err) {
-          listaArticulos.innerHTML = `<li style="color: #dc3545; font-size: 13px; padding: 8px;">Error: ${err.message}</li>`;
-          docShell.innerHTML = `<div class="art-card"><p style="color:#dc3545;">Error: ${err.message}</p></div>`;
-        }
-      }
+ const targetCard = document.getElementById(`card-${artObjetivo.id}`);
+ if (targetCard && modoVista === "capitulo") {
+ targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+ } else {
+ mainScroll.scrollTop = 0;
+ }
+ } catch (err) {
+ docShell.innerHTML = `<div class="art-card"><p style="color:#dc3545;">Error al cargar: ${err.message}</p></div>`;
+ }
+ }
 
-      btnModoCap.addEventListener("click", () => {
-        if (modoVista === "capitulo") return;
-        modoVista = "capitulo";
-        btnModoCap.classList.add("active");
-        btnModoArt.classList.remove("active");
-        if (indiceSeleccionado >= 0) seleccionarArticulo(indiceSeleccionado);
-      });
+ function renderPortadaLey(leyMeta, indiceData) {
+ const gruposMap = new Map();
+ articulosActuales.forEach((art, idx) => {
+ const clave = obtenerClaveGrupo(art);
+ if (!gruposMap.has(clave)) {
+ gruposMap.set(clave, {
+ clave,
+ superior: [art.libro, art.tituloNorma].filter(Boolean).join(" · ") || leyMeta.nombre,
+ principal: art.seccion || art.capitulo || art.tituloNorma || leyMeta.nombre,
+ primerIdx: idx,
+ count: 0,
+ conHistorial: 0,
+ });
+ }
+ const g = gruposMap.get(clave);
+ g.count += 1;
+ if (art.historial) g.conHistorial += 1;
+ });
 
-      btnModoArt.addEventListener("click", () => {
-        if (modoVista === "articulo") return;
-        modoVista = "articulo";
-        btnModoArt.classList.add("active");
-        btnModoCap.classList.remove("active");
-        if (indiceSeleccionado >= 0) seleccionarArticulo(indiceSeleccionado);
-      });
+ const fBoe = formatearFechaBoe(indiceData.fechaActualizacionBoe || leyMeta.fechaActualizacionBoe);
+ const fSync = formatearFechaBoe(indiceData.actualizado || leyMeta.actualizado);
+ const fProx = formatearFechaBoe(leyMeta.proximaVigenciaBoe);
 
-      selLey.addEventListener("change", () => seleccionarLey(selLey.value));
-      filtroInput.addEventListener("input", () => renderListaLateral(filtroInput.value));
-      btnPrev.addEventListener("click", () => seleccionarArticulo(indiceSeleccionado - 1));
-      btnNext.addEventListener("click", () => seleccionarArticulo(indiceSeleccionado + 1));
+ const pillsHtml = [
+ fBoe ? `<span class="status-pill ok">📌 Última reforma BOE: ${fBoe}</span>` : "",
+ fSync ? `<span class="status-pill">✓ Comprobado: ${fSync}</span>` : "",
+ fProx ? `<span class="status-pill warn">⏳ Reforma pendiente (entra en vigor el ${fProx})</span>` : "",
+ leyMeta.vigenciaAgotada ? `<span class="status-pill danger">⚠️ Vigencia agotada</span>` : "",
+ ].filter(Boolean).join("");
 
-      window.addEventListener("DOMContentLoaded", () => {
-        poblarLeyes();
-        const params = new URLSearchParams(window.location.search);
-        const leyParam = params.get("ley");
-        const artParam = params.get("art");
-        if (leyParam && (window.LEYES_CONFIG || []).some((l) => l.id === leyParam)) {
-          selLey.value = leyParam;
-          seleccionarLey(leyParam, artParam);
-        }
-      });
-    })();
-  </script>
-  <script src="mobile.js" defer></script>
-  <script src="seo.js"></script>
-  <script src="comunity/notas.js" defer></script>
-  <script src="notas-publicas.js" defer></script>
-  <script src="/js/user-sync.js" defer></script>
+ const tarjetas = Array.from(gruposMap.values())
+ .map(
+ (g) => `
+ <button type="button" class="estructura-card" data-first-idx="${g.primerIdx}">
+ <div class="sup">${g.superior}</div>
+ <div class="tit">${g.principal}</div>
+ <div class="meta">${g.count} artículos${g.conHistorial ? ` · ${g.conHistorial} con historial` : ""} →</div>
+ </button>
+ `
+ )
+ .join("");
+
+ docShell.innerHTML = `
+ <div class="hierarchy-banner">
+ <span>Norma consolidada BOE · ${articulosActuales.length} artículos</span>
+ <strong>${leyMeta.nombre}</strong>
+ ${pillsHtml ? `<div class="banner-pills">${pillsHtml}</div>` : ""}
+ </div>
+ <div class="estructura-grid">${tarjetas}</div>
+ `;
+
+ docShell.querySelectorAll(".estructura-card").forEach((card) => {
+ card.addEventListener("click", () => {
+ const idx = Number(card.getAttribute("data-first-idx"));
+ seleccionarArticulo(idx);
+ });
+ });
+ }
+
+ async function seleccionarLey(leyId, artIdInicial = null) {
+ leyActualId = leyId;
+ indiceSeleccionado = -1;
+ articulosActuales = [];
+ navBox.style.display = "none";
+
+ const url = new URL(window.location.href);
+ if (leyId) {
+ url.searchParams.set("ley", leyId);
+ if (!artIdInicial) url.searchParams.delete("art");
+ } else {
+ url.searchParams.delete("ley");
+ url.searchParams.delete("art");
+ }
+ window.history.replaceState({}, "", url.toString());
+
+ if (!leyId) {
+ filtroInput.value = "";
+ filtroInput.disabled = true;
+ linkBoe.classList.remove("visible");
+ listaArticulos.innerHTML = '<li style="color: var(--muted); font-size: 13px; padding: 8px;">Selecciona una ley en el desplegable o en las tarjetas para cargar su índice.</li>';
+ renderInicioCatalogo();
+ return;
+ }
+
+ const leyMeta = (window.LEYES_CONFIG || []).find((l) => l.id === leyId);
+ if (!leyMeta) return;
+ leyActualNombre = leyMeta.nombre;
+
+ if (leyMeta.urlBoe) {
+ linkBoe.href = leyMeta.urlBoe;
+ linkBoe.classList.add("visible");
+ } else {
+ linkBoe.classList.remove("visible");
+ }
+
+ filtroInput.value = "";
+ filtroInput.disabled = true;
+ listaArticulos.innerHTML = '<li style="color: var(--muted); font-size: 13px; padding: 8px;">Cargando índice...</li>';
+
+ try {
+ const indiceData = await cargarIndiceLey(leyMeta);
+ articulosActuales = Array.isArray(indiceData.articulos) ? indiceData.articulos : [];
+
+ const fBoe = formatearFechaBoe(indiceData.fechaActualizacionBoe || leyMeta.fechaActualizacionBoe);
+ const fSync = formatearFechaBoe(indiceData.actualizado || leyMeta.actualizado);
+ actualLabel.textContent = [
+ fBoe ? `Última reforma BOE: ${fBoe}` : "",
+ fSync ? `Comprobado: ${fSync}` : "",
+ ].filter(Boolean).join(" · ");
+
+ filtroInput.disabled = false;
+ renderListaLateral("");
+
+ if (artIdInicial) {
+ const foundIdx = articulosActuales.findIndex((a) => a.id === artIdInicial);
+ if (foundIdx >= 0) {
+ await seleccionarArticulo(foundIdx);
+ return;
+ }
+ }
+
+ renderPortadaLey(leyMeta, indiceData);
+ } catch (err) {
+ listaArticulos.innerHTML = `<li style="color: #dc3545; font-size: 13px; padding: 8px;">Error: ${err.message}</li>`;
+ docShell.innerHTML = `<div class="art-card"><p style="color:#dc3545;">Error: ${err.message}</p></div>`;
+ }
+ }
+
+ btnModoCap.addEventListener("click", () => {
+ if (modoVista === "capitulo") return;
+ modoVista = "capitulo";
+ btnModoCap.classList.add("active");
+ btnModoArt.classList.remove("active");
+ if (indiceSeleccionado >= 0) seleccionarArticulo(indiceSeleccionado);
+ });
+
+ btnModoArt.addEventListener("click", () => {
+ if (modoVista === "articulo") return;
+ modoVista = "articulo";
+ btnModoArt.classList.add("active");
+ btnModoCap.classList.remove("active");
+ if (indiceSeleccionado >= 0) seleccionarArticulo(indiceSeleccionado);
+ });
+
+ selLey.addEventListener("change", () => seleccionarLey(selLey.value));
+ filtroInput.addEventListener("input", () => renderListaLateral(filtroInput.value));
+ btnPrev.addEventListener("click", () => seleccionarArticulo(indiceSeleccionado - 1));
+ btnNext.addEventListener("click", () => seleccionarArticulo(indiceSeleccionado + 1));
+
+ window.addEventListener("DOMContentLoaded", () => {
+ poblarLeyes();
+ const params = new URLSearchParams(window.location.search);
+ const leyParam = params.get("ley");
+ const artParam = params.get("art");
+ if (leyParam && (window.LEYES_CONFIG || []).some((l) => l.id === leyParam)) {
+ selLey.value = leyParam;
+ seleccionarLey(leyParam, artParam);
+ } else {
+ renderInicioCatalogo();
+ }
+ });
+ })();
+ </script>
+ <script src="mobile.js" defer></script>
+ <script src="seo.js"></script>
+ <script src="comunity/notas.js" defer></script>
+ <script src="notas-publicas.js" defer></script>
+ <script src="/js/user-sync.js" defer></script>
 </body>
 </html>
