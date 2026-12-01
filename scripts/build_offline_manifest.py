@@ -2,19 +2,16 @@ import os
 import json
 import hashlib
 
-# Extensiones incluidas en la caché offline de la App (audios excluidos)
 ALLOWED_EXTENSIONS = {'.html', '.js', '.css', '.json', '.md', '.svg', '.png', '.webp', '.ico'}
 
-# Carpetas que nunca deben descargarse en local
 EXCLUDE_DIRS = {
     '.git', '.github', 'scripts', 'audio', 'audios', 'mp3',
     'comunity', 'comunidad', 'node_modules', '__pycache__'
 }
 
-# Archivos de control o metadatos que no van en la caché de contenido
 EXCLUDE_FILES = {
-    'offline-manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml',
-    'CNAME', 'README.md', 'LICENSE'
+    'offline-manifest.json', 'offline-manifest.js', 'manifest.json',
+    'sw.js', 'robots.txt', 'sitemap.xml', 'CNAME', 'README.md', 'LICENSE'
 }
 
 def sha256_file(filepath):
@@ -26,10 +23,8 @@ def sha256_file(filepath):
 
 def classify_file(rel_path):
     lower = rel_path.lower()
-    # Prioridad 1: cualquier archivo dentro de carpetas de leyes o BOE
     if '/leyes/' in f'/{lower}' or '/boe/' in f'/{lower}':
         return 'leyes'
-    # Prioridad 2: cualquier otro Markdown de estudio dentro de apuntes/
     if lower.startswith('apuntes/') and lower.endswith('.md'):
         return 'apuntes'
     return 'core'
@@ -57,10 +52,12 @@ def main():
         'files': files_map
     }
 
-    with open('offline-manifest.json', 'w', encoding='utf-8') as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    js_payload = "self.OFFLINE_MANIFEST = " + json.dumps(manifest, ensure_ascii=False, indent=2) + ";\n"
 
-    print(f"Manifiesto actualizado: {len(files_map)} archivos indexados.")
+    with open('offline-manifest.js', 'w', encoding='utf-8') as f:
+        f.write(js_payload)
+
+    print(f"Manifiesto JS actualizado: {len(files_map)} archivos indexados.")
 
 if __name__ == '__main__':
     main()
