@@ -53,7 +53,8 @@ def limpiar_texto(el) -> str:
 def extraer_articulos_boe(html: str) -> list[dict]:
     """
     Parsea el HTML consolidado del BOE manteniendo la jerarquía
-    (Libro, Título, Capítulo, Sección) para cada artículo.
+    (Libro, Título, Capítulo, Sección) para cada artículo,
+    incluyendo rangos derogados en bloque (ej. 'Artículos 617 a 639').
     """
     soup = BeautifulSoup(html, "html.parser")
     articulos = []
@@ -101,7 +102,7 @@ def extraer_articulos_boe(html: str) -> list[dict]:
             continue
 
         titulo = limpiar_texto(titulo_el)
-        if not re.match(r"^(?:art[íi]culo|art\.?)\b", titulo, re.IGNORECASE):
+        if not re.match(r"^(?:art[íi]culos?|arts?\.?)\b", titulo, re.IGNORECASE):
             continue
 
         nota_mod = ""
@@ -114,8 +115,7 @@ def extraer_articulos_boe(html: str) -> list[dict]:
         for ruido in bloque.select(".notas, .bloque-notas, a.jurisprudencia, span.referencia"):
             ruido.decompose()
 
-        lineas_md = [f"# {titulo}", ""]
-
+        parrafos_md = []
         for hijo in bloque.find_all(["p", "li", "blockquote"], recursive=True):
             if hijo.name == "p" and hijo.find_parent(["li", "blockquote"]):
                 continue
@@ -129,14 +129,47 @@ def extraer_articulos_boe(html: str) -> list[dict]:
                 continue
 
             if hijo.name == "li":
-                lineas_md.append(f"- {texto}")
+                parrafos_md.append(f"- {texto}")
             elif hijo.name == "blockquote":
-                lineas_md.append(f"> {texto}")
+                parrafos_md.append(f"> {texto}")
             else:
-                lineas_md.append(texto)
-            lineas_md.append("")
+                parrafos_md.append(texto)
+            parrafos_md.append("")
 
-        cuerpo_md = "\n".join(lineas_md).strip()
+        cuerpo_sin_titulo = "\n".join(parrafos_md).strip()
+
+        # Caso 1: Rango agrupado (ej. "Artículos 617 a 639. (Derogados)")
+        rango_match = re.match(
+            r"^(?:art[íi]culos|arts\.?)\s+(\d+)\s+a\s+(\d+)\b",
+            titulo,
+            re.IGNORECASE,
+        )
+        if rango_match:
+            inicio, fin = int(rango_match.group(1)), int(rango_match.group(2))
+            if inicio <= fin and (fin - inicio) <= 250:
+                texto_bloque = cuerpo_sin_titulo or "(Derogado)"
+                for num in range(inicio, fin + 1):
+                    tit_ind = f"Artículo {num}."
+                    articulos.append({
+                        "slug": f"art-{num}",
+                        "titulo": tit_ind,
+                        "markdown": f"# {tit_ind}\n\n{texto_bloque}",
+                        "libro": jerarquia["libro"],
+                        "tituloNorma": jerarquia["titulo"],
+                        "capitulo": jerarquia["capitulo"],
+                        "seccion": jerarquia["seccion"],
+                        "notaMod": nota_mod,
+                    })
+                continue
+
+        # Caso 2: Artículo individual (si el título ya dice Derogado pero no hay <p>, lo conservamos)
+        if not cuerpo_sin_titulo:
+            if "derogad" in titulo.lower():
+                cuerpo_sin_titulo = "(Derogado)"
+            else:
+                continue
+
+        cuerpo_md = f"# {titulo}\n\n{cuerpo_sin_titulo}".strip()
         if len(cuerpo_md) <= len(titulo) + 4:
             continue
 
@@ -207,6 +240,54 @@ def guardar_articulo_con_historial(
     return True, True
 
 
+def marcar_huerfanos_derogados(
+    carpeta_ley: Path, slugs_actuales: set[str], fecha_hoy: str
+) -> int:
+    """
+    Si un artículo ya existía en disco pero desapareció del HTML consolidado del BOE,
+    lo marca como derogado y mueve su redacción anterior al historial con fecha.
+    """
+    derogados = 0
+    for ruta_md in sorted(carpeta_ley.glob("art-*.md")):
+        if ruta_md.stem in slugs_actuales:
+            continue
+
+        contenido = ruta_md.read_text(encoding="utf-8")
+        vigente = contenido.split(MARCADOR_HISTORIAL, 1)[0].strip()
+
+        # Si ya está marcado como derogado en su parte vigente, no lo tocamos
+        if "(derogado" in vigente.lower():
+            continue
+
+        primera_linea = vigente.splitlines()[0].strip() if vigente else ""
+        titulo_md = primera_linea if primera_linea.startswith("#") else f"# {ruta_md.stem}"
+        nuevo_md = f"{titulo_md}\n\n(Derogado / suprimido del texto consolidado BOE)"
+
+        cambio, _ = guardar_articulo_con_historial(
+            ruta_md,
+            nuevo_md,
+            fecha_hoy,
+            "Suprimido del texto consolidado del BOE",
+        )
+        if cambio:
+            derogados += 1
+
+    return derogados
+
+
+def cargar_catalogo_previo() -> dict[str, dict]:
+    if not CONFIG_JS_FILE.exists():
+        return {}
+    try:
+        txt = CONFIG_JS_FILE.read_text(encoding="utf-8")
+        m = re.search(r"window\.LEYES_CONFIG\s*=\s*(\[.*\])\s*;?", txt, re.DOTALL)
+        if not m:
+            return {}
+        return {item["id"]: item for item in json.loads(m.group(1)) if "id" in item}
+    except Exception:
+        return {}
+
+
 def leer_lista_leyes() -> list[tuple[str, str]]:
     if not LISTA_FILE.exists():
         raise FileNotFoundError(f"No existe {LISTA_FILE}")
@@ -225,6 +306,7 @@ def leer_lista_leyes() -> list[tuple[str, str]]:
 def main() -> None:
     leyes = leer_lista_leyes()
     fecha_hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    catalogo_previo = cargar_catalogo_previo()
     catalogo = []
 
     for idx, (nombre, url) in enumerate(leyes):
@@ -233,8 +315,21 @@ def main() -> None:
         carpeta_ley.mkdir(parents=True, exist_ok=True)
 
         print(f"[{idx + 1}/{len(leyes)}] Descargando {nombre}...")
-        html = descargar_html(url)
-        articulos = extraer_articulos_boe(html)
+        try:
+            html = descargar_html(url)
+            articulos = extraer_articulos_boe(html)
+        except Exception as exc:
+            print(f"   -> [ERROR] Fallo descargando {nombre}: {exc}. Se conserva versión anterior.")
+            if ley_slug in catalogo_previo:
+                catalogo.append(catalogo_previo[ley_slug])
+            continue
+
+        if not articulos:
+            print(f"   -> [AVISO] 0 artículos detectados para {nombre}. Se conserva versión anterior.")
+            if ley_slug in catalogo_previo:
+                catalogo.append(catalogo_previo[ley_slug])
+            continue
+
         print(f"   -> {len(articulos)} artículos detectados.")
 
         indice_articulos = []
@@ -260,6 +355,9 @@ def main() -> None:
                 "seccion": art["seccion"],
             })
 
+        slugs_actuales = {art["slug"] for art in articulos}
+        huerfanos = marcar_huerfanos_derogados(carpeta_ley, slugs_actuales, fecha_hoy)
+
         indice_js_path = carpeta_ley / f"indice-{ley_slug}.js"
         indice_payload = {
             "id": ley_slug,
@@ -275,7 +373,8 @@ def main() -> None:
             encoding="utf-8",
         )
 
-        print(f"   -> {modificados} artículos nuevos/modificados.")
+        extra_huerf = f" | {huerfanos} huérfanos marcados como derogados" if huerfanos else ""
+        print(f"   -> {modificados} artículos nuevos/modificados{extra_huerf}.")
 
         catalogo.append({
             "id": ley_slug,
