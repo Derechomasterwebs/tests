@@ -1,5 +1,5 @@
-{
-  "total_files": 6496,
+self.OFFLINE_MANIFEST = {
+  "total_files": 6495,
   "files": {
     "404.html": {
       "hash": "8a7538f90c8bc484",
@@ -67,10 +67,6 @@
     },
     "libro.html": {
       "hash": "6bac61036fd9609a",
-      "type": "core"
-    },
-    "manifest.json": {
-      "hash": "550670f833422a0a",
       "type": "core"
     },
     "mobile.js": {
@@ -854,7 +850,7 @@
       "type": "core"
     },
     "js/app-pwa.js": {
-      "hash": "be544e3678777b2a",
+      "hash": "0c9ae5e4f96e8ac4",
       "type": "core"
     },
     "js/comunity-plugin.js": {
@@ -25986,4 +25982,4 @@
       "type": "core"
     }
   }
-}
+};
