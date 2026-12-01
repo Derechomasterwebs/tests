@@ -1,0 +1,53 @@
+name: Recuperar historial incremental (BOE)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ley:
+        description: 'Slug de ley concreta (vacío = detectar leyes nuevas automáticamente)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  recuperar-historial:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Recuperar historial faltante
+        run: |
+          if [ -n "${{ github.event.inputs.ley }}" ]; then
+            python scripts/Recuperadorhistorial.py --ley "${{ github.event.inputs.ley }}"
+          else
+            python scripts/Recuperadorhistorial.py
+          fi
+
+      - name: Actualizar índices JS y citas si hubo cambios
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            python scripts/actualizar_leyes.py --forzar
+            python scripts/indexar_citas.py
+          else
+            echo "Sin historiales nuevos que añadir; se omiten índices."
+          fi
+
+      - name: Commit y push si hay cambios
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "feat(boe): completar historial incremental de redacciones"
+            git push
+          else
+            echo "Todo al día, sin cambios que subir."
+          fi
