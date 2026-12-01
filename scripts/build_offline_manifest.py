@@ -5,7 +5,7 @@ import hashlib
 ALLOWED_EXTENSIONS = {'.html', '.js', '.css', '.json', '.md', '.svg', '.png', '.webp', '.ico'}
 
 EXCLUDE_DIRS = {
-    '.git', '.github', 'scripts', 'audio', 'audios', 'mp3',
+    '.git', '.github', 'scripts', 'store', 'audio', 'audios', 'mp3',
     'comunity', 'comunidad', 'node_modules', '__pycache__'
 }
 
