@@ -1,0 +1,227 @@
+const CACHE_NAME = 'testmaster-offline-v1';
+const META_CACHE = 'testmaster-meta-v1';
+const MANIFEST_URL = '/offline-manifest.json';
+const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac)(\?.*)?$/i;
+
+async function fetchAndCacheInBatches(cache, paths, batchSize = 8) {
+  for (let i = 0; i < paths.length; i += batchSize) {
+    const batch = paths.slice(i, i + batchSize);
+    await Promise.all(
+      batch.map(async (relPath) => {
+        const url = '/' + relPath.replace(/^\/+/, '');
+        try {
+          const response = await fetch(url, { cache: 'no-store' });
+          if (response && response.ok) {
+            await cache.put(url, response.clone());
+          }
+        } catch (err) {
+          console.warn('[SW] No se pudo cachear:', url, err);
+        }
+      })
+    );
+  }
+}
+
+async function getStoredManifest() {
+  const metaCache = await caches.open(META_CACHE);
+  const res = await metaCache.match(MANIFEST_URL);
+  return res ? await res.json() : null;
+}
+
+async function saveStoredManifest(manifestObj) {
+  const metaCache = await caches.open(META_CACHE);
+  await metaCache.put(
+    MANIFEST_URL,
+    new Response(JSON.stringify(manifestObj), {
+      headers: { 'Content-Type': 'application/json' }
+    })
+  );
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const res = await fetch(MANIFEST_URL, { cache: 'no-store' });
+        if (res.ok) {
+          const manifest = await res.json();
+          const allPaths = Object.keys(manifest.files || {});
+          await fetchAndCacheInBatches(cache, allPaths);
+          await saveStoredManifest(manifest);
+        }
+      } catch (e) {
+        console.error('[SW] Error en instalación inicial:', e);
+      }
+      await self.skipWaiting();
+    })()
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((k) => k !== CACHE_NAME && k !== META_CACHE)
+          .map((k) => caches.delete(k))
+      );
+      await self.clients.claim();
+    })()
+  );
+});
+
+async function syncPortalFiles(notifyChanges = true) {
+  if (!self.navigator.onLine) {
+    return { status: 'offline' };
+  }
+
+  try {
+    const res = await fetch(MANIFEST_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return { status: 'error' };
+
+    const remoteManifest = await res.json();
+    const localManifest = await getStoredManifest();
+    const cache = await caches.open(CACHE_NAME);
+
+    const remoteFiles = remoteManifest.files || {};
+    const localFiles = localManifest ? localManifest.files || {} : {};
+
+    const toDownload = [];
+    const changedStudyItems = [];
+
+    for (const [path, info] of Object.entries(remoteFiles)) {
+      const localInfo = localFiles[path];
+      if (!localInfo || localInfo.hash !== info.hash) {
+        toDownload.push(path);
+        if (localManifest && (info.type === 'apuntes' || info.type === 'leyes')) {
+          changedStudyItems.push({ path, type: info.type });
+        }
+      }
+    }
+
+    for (const oldPath of Object.keys(localFiles)) {
+      if (!remoteFiles[oldPath]) {
+        await cache.delete('/' + oldPath.replace(/^\/+/, ''));
+      }
+    }
+
+    if (toDownload.length > 0) {
+      await fetchAndCacheInBatches(cache, toDownload);
+      await saveStoredManifest(remoteManifest);
+    }
+
+    if (notifyChanges && changedStudyItems.length > 0 && self.Notification && Notification.permission === 'granted') {
+      const hasLeyes = changedStudyItems.some((i) => i.type === 'leyes');
+      const hasApuntes = changedStudyItems.some((i) => i.type === 'apuntes');
+
+      let title = 'Actualización en TestMaster';
+      if (hasLeyes && hasApuntes) title = 'Apuntes y Leyes actualizados';
+      else if (hasLeyes) title = 'Legislación (BOE) actualizada';
+      else if (hasApuntes) title = 'Nuevos cambios en Apuntes';
+
+      const names = changedStudyItems
+        .slice(0, 3)
+        .map((i) => i.path.split('/').pop().replace('.md', ''))
+        .join(', ');
+      const extra = changedStudyItems.length > 3 ? ` y ${changedStudyItems.length - 3} más` : '';
+
+      await self.registration.showNotification(title, {
+        body: `Modificado: ${names}${extra}`,
+        icon: '/icons/android/launchericon-192x192.png',
+        badge: '/icons/android/launchericon-192x192.png',
+        tag: 'testmaster-content-update',
+        data: {
+          url: changedStudyItems[0].type === 'leyes' ? '/leyes.html' : '/apuntes.html'
+        }
+      });
+    }
+
+    const syncTimestamp = new Date().toISOString();
+    const clients = await self.clients.matchAll({ type: 'window' });
+    clients.forEach((client) => {
+      client.postMessage({
+        type: 'TM_SYNC_DONE',
+        timestamp: syncTimestamp,
+        updatedCount: toDownload.length
+      });
+    });
+
+    return { status: 'ok', timestamp: syncTimestamp, updatedCount: toDownload.length };
+  } catch (err) {
+    return { status: 'offline' };
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (AUDIO_REGEX.test(url.pathname)) return;
+  if (url.pathname === MANIFEST_URL) return;
+
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+
+      if (req.mode === 'navigate') {
+        const cleanPath = url.pathname === '/' ? '/index.html' : url.pathname;
+        const cachedPage = await cache.match(cleanPath, { ignoreSearch: true });
+        if (cachedPage) return cachedPage;
+      }
+
+      const cached =
+        (await cache.match(req)) ||
+        (url.pathname.endsWith('.html') ? await cache.match(url.pathname, { ignoreSearch: true }) : null);
+
+      if (cached) return cached;
+
+      try {
+        const netRes = await fetch(req);
+        if (netRes && netRes.ok) {
+          cache.put(req, netRes.clone());
+        }
+        return netRes;
+      } catch (e) {
+        if (req.mode === 'navigate') {
+          const fallback = await cache.match('/index.html');
+          if (fallback) return fallback;
+        }
+        throw e;
+      }
+    })()
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'TM_CHECK_UPDATES') {
+    event.waitUntil(syncPortalFiles(true));
+  }
+});
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'testmaster-bg-sync') {
+    event.waitUntil(syncPortalFiles(true));
+  }
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/index.html';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+    })
+  );
+});
