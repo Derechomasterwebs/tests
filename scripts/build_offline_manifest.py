@@ -1,40 +1,49 @@
 import os
 import json
 import hashlib
-from datetime import datetime, timezone
 
-# Extensiones permitidas para caché offline (audios excluidos explícitamente)
+# Extensiones incluidas en la caché offline de la App (audios excluidos)
 ALLOWED_EXTENSIONS = {'.html', '.js', '.css', '.json', '.md', '.svg', '.png', '.webp', '.ico'}
 
-# Carpetas o archivos que NO queremos descargar en local
-EXCLUDE_DIRS = {'.git', '.github', 'scripts', 'audio', 'audios', 'mp3', 'comunity', 'comunidad', 'node_modules'}
-EXCLUDE_FILES = {'offline-manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml'}
+# Carpetas que nunca deben descargarse en local
+EXCLUDE_DIRS = {
+    '.git', '.github', 'scripts', 'audio', 'audios', 'mp3',
+    'comunity', 'comunidad', 'node_modules', '__pycache__'
+}
+
+# Archivos de control o metadatos que no van en la caché de contenido
+EXCLUDE_FILES = {
+    'offline-manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml',
+    'CNAME', 'README.md', 'LICENSE'
+}
 
 def sha256_file(filepath):
     h = hashlib.sha256()
     with open(filepath, 'rb') as f:
         for chunk in iter(lambda: f.read(8192), b''):
             h.update(chunk)
-    return h.hexdigest()[:16]  # 16 caracteres sobran para detectar cambios
+    return h.hexdigest()[:16]
 
 def classify_file(rel_path):
     lower = rel_path.lower()
+    # Ajusta estas rutas si tus leyes están en otra carpeta (ej. leyes/ o boe/)
+    if lower.startswith('leyes/') or lower.startswith('boe/'):
+        return 'leyes'
     if lower.startswith('apuntes/') and lower.endswith('.md'):
         return 'apuntes'
-    if lower.startswith('leyes/') or 'boe' in lower:
-        return 'leyes'
     return 'core'
 
 def main():
     files_map = {}
     for root, dirs, files in os.walk('.'):
-        dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS and not d.startswith('.')]
+        dirs[:] = sorted([d for d in dirs if d not in EXCLUDE_DIRS and not d.startswith('.')])
         for filename in sorted(files):
             if filename in EXCLUDE_FILES or filename.startswith('.'):
                 continue
             ext = os.path.splitext(filename)[1].lower()
             if ext not in ALLOWED_EXTENSIONS:
                 continue
+
             full_path = os.path.join(root, filename)
             rel_path = os.path.relpath(full_path, '.').replace('\\', '/')
             files_map[rel_path] = {
@@ -43,14 +52,14 @@ def main():
             }
 
     manifest = {
-        'generated_at': datetime.now(timezone.utc).isoformat(),
         'total_files': len(files_map),
         'files': files_map
     }
 
     with open('offline-manifest.json', 'w', encoding='utf-8') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
-    print(f"Generado offline-manifest.json con {len(files_map)} archivos.")
+
+    print(f"Manifiesto actualizado: {len(files_map)} archivos indexados.")
 
 if __name__ == '__main__':
     main()
