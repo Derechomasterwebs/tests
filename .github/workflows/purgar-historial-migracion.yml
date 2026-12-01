@@ -1,0 +1,170 @@
+name: Purgar historiales falsos de migración BOE
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha_migracion:
+        description: "Fecha (AAAA-MM-DD) de la migración a auditar"
+        required: true
+        default: "2026-12-01"
+        type: string
+      dry_run:
+        description: "Simular sin modificar archivos (true/false)"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+permissions:
+  contents: write
+
+jobs:
+  purgar-historial:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install beautifulsoup4
+
+      - name: Auditar y purgar entradas fantasma del historial
+        env:
+          FECHA_MIG: ${{ github.event.inputs.fecha_migracion }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          python - << 'EOF'
+          import hashlib
+          import os
+          import re
+          from pathlib import Path
+
+          fecha_mig = os.environ.get("FECHA_MIG", "2026-12-01").strip()
+          dry_run = os.environ.get("DRY_RUN", "true").lower() == "true"
+
+          leyes_dir = Path("leyes")
+          marcador = "<!-- HISTORIAL_BOE -->"
+          cabecera_hist = "## 📜 Historial de redacciones anteriores"
+
+          def norm_hash(texto: str) -> str:
+              # Ignora espacios y posibles diferencias leves de puntuación final en el título
+              limpio = re.sub(r"\s+", " ", texto).strip()
+              return hashlib.sha256(limpio.encode("utf-8")).hexdigest()
+
+          def extraer_cuerpo_entrada(bloque: str) -> str:
+              lineas = bloque.strip().splitlines()
+              if lineas and lineas[0].startswith("### Anterior"):
+                  return "\n".join(lineas[1:]).strip()
+              return bloque.strip()
+
+          archivos_limpiados = 0
+          entradas_purgadas = 0
+
+          for carpeta_ley in sorted(leyes_dir.iterdir()):
+              if not carpeta_ley.is_dir():
+                  continue
+
+              for ruta_md in sorted(carpeta_ley.glob("art-*.md")):
+                  contenido = ruta_md.read_text(encoding="utf-8")
+                  if marcador not in contenido:
+                      continue
+
+                  vigente, historial_raw = contenido.split(marcador, 1)
+                  vigente = vigente.strip()
+                  historial = historial_raw.strip()
+
+                  if historial.startswith(cabecera_hist):
+                      historial = historial[len(cabecera_hist):].strip()
+
+                  entradas = [e.strip() for e in re.split(r"\n---\n", historial) if e.strip()]
+                  if not entradas:
+                      continue
+
+                  nuevas_entradas = []
+                  modificado = False
+
+                  for idx, entrada in enumerate(entradas):
+                      primera_linea = entrada.splitlines()[0].strip() if entrada else ""
+                      es_de_migracion = f"el {fecha_mig}" in primera_linea
+
+                      if es_de_migracion:
+                          cuerpo_ent = extraer_cuerpo_entrada(entrada)
+
+                          # 1) Era una versión futura en vacatio legis que el HTML antiguo mezcló
+                          tiene_vacatio_colada = bool(
+                              re.search(r"entra en vigor el \d{1,2} de [a-záéíóú]+ de 202[6-9]", cuerpo_ent, re.IGNORECASE)
+                          )
+
+                          # 2) El cuerpo de esa entrada es prácticamente idéntico al vigente o a la entrada inmediatamente anterior
+                          igual_al_vigente = norm_hash(cuerpo_ent) == norm_hash(vigente)
+                          igual_al_previo = (
+                              idx + 1 < len(entradas)
+                              and norm_hash(cuerpo_ent) == norm_hash(extraer_cuerpo_entrada(entradas[idx + 1]))
+                          )
+
+                          if tiene_vacatio_colada or igual_al_vigente or igual_al_previo:
+                              motivo = (
+                                  "vacatio legis colada"
+                                  if tiene_vacatio_colada
+                                  else ("idéntico al vigente" if igual_al_vigente else "duplicado de entrada previa")
+                              )
+                              print(f"[PURGAR ENTRADA] {ruta_md} -> {primera_linea} ({motivo})")
+                              entradas_purgadas += 1
+                              modificado = True
+                              continue
+
+                      nuevas_entradas.append(entrada)
+
+                  # Segunda pasada: si tras purgar la entrada de migración, la primera entrada restante
+                  # resulta ser idéntica al texto vigente actual (caso del art. 812 LEC), también la quitamos
+                  while nuevas_entradas:
+                      cuerpo_top = extraer_cuerpo_entrada(nuevas_entradas[0])
+                      if norm_hash(cuerpo_top) == norm_hash(vigente):
+                          linea_top = nuevas_entradas[0].splitlines()[0].strip()
+                          print(f"[PURGAR REDUNDANTE] {ruta_md} -> {linea_top} (idéntica al vigente tras limpiar migración)")
+                          nuevas_entradas.pop(0)
+                          entradas_purgadas += 1
+                          modificado = True
+                      else:
+                          break
+
+                  if modificado:
+                      archivos_limpiados += 1
+                      if not dry_run:
+                          if nuevas_entradas:
+                              cuerpo_hist = "\n\n---\n\n".join(nuevas_entradas)
+                              nuevo_md = f"{vigente}\n\n{marcador}\n\n{cabecera_hist}\n\n{cuerpo_hist}\n"
+                          else:
+                              nuevo_md = f"{vigente}\n"
+                          ruta_md.write_text(nuevo_md, encoding="utf-8")
+
+          modo = "SIMULACIÓN (DRY RUN)" if dry_run else "EJECUCIÓN REAL"
+          print(f"\nResumen [{modo}]: {archivos_limpiados} artículos limpiados | {entradas_purgadas} entradas fantasma purgadas.")
+          EOF
+
+      - name: Regenerar índices JS (flag historial) y referencias cruzadas
+        if: github.event.inputs.dry_run == 'false'
+        run: |
+          python scripts/actualizar_leyes.py --forzar
+          python scripts/indexar_citas.py
+
+      - name: Commit y push de purga
+        if: github.event.inputs.dry_run == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leyes/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: purgar entradas fantasma de migración en historial BOE"
+            git push
+          else
+            echo "No hubo cambios que commitear."
+          fi
