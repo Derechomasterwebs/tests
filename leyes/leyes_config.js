@@ -6,7 +6,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/lo/1995/11/23/10/con",
     "indiceScript": "leyes/codigo-penal/indice-codigo-penal.js",
     "totalArticulos": 723,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "ley-de-enjuiciamiento-penal",
@@ -14,7 +14,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/rd/1882/09/14/(1)/con",
     "indiceScript": "leyes/ley-de-enjuiciamiento-penal/indice-ley-de-enjuiciamiento-penal.js",
     "totalArticulos": 1056,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "ley-de-enjuiciamiento-civil",
@@ -22,7 +22,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/l/2000/01/07/1/con",
     "indiceScript": "leyes/ley-de-enjuiciamiento-civil/indice-ley-de-enjuiciamiento-civil.js",
     "totalArticulos": 867,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "codigo-civil",
@@ -30,7 +30,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/rd/1889/07/24/(1)/con",
     "indiceScript": "leyes/codigo-civil/indice-codigo-civil.js",
     "totalArticulos": 1919,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "ley-organica-del-poder-judicial",
@@ -38,7 +38,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/lo/1985/07/01/6/con",
     "indiceScript": "leyes/ley-organica-del-poder-judicial/indice-ley-organica-del-poder-judicial.js",
     "totalArticulos": 655,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "ley-organica-5-2000-lorpm",
@@ -46,7 +46,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/lo/2000/01/12/5/con",
     "indiceScript": "leyes/ley-organica-5-2000-lorpm/indice-ley-organica-5-2000-lorpm.js",
     "totalArticulos": 64,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "ley-organica-5-1995-lotj",
@@ -54,7 +54,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/lo/1995/05/22/5/con",
     "indiceScript": "leyes/ley-organica-5-1995-lotj/indice-ley-organica-5-1995-lotj.js",
     "totalArticulos": 70,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "ley-15-2015-ljv",
@@ -62,7 +62,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/l/2015/07/02/15/con",
     "indiceScript": "leyes/ley-15-2015-ljv/indice-ley-15-2015-ljv.js",
     "totalArticulos": 165,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "ley-20-2011-del-registro-civil",
@@ -70,7 +70,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/l/2011/07/21/20/con",
     "indiceScript": "leyes/ley-20-2011-del-registro-civil/indice-ley-20-2011-del-registro-civil.js",
     "totalArticulos": 101,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "constitucion-espanola",
@@ -78,7 +78,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/c/1978/12/27/(1)/con",
     "indiceScript": "leyes/constitucion-espanola/indice-constitucion-espanola.js",
     "totalArticulos": 169,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "trlgdcu-defensa-de-los-consumidores-y-usuarios",
@@ -86,7 +86,7 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con",
     "indiceScript": "leyes/trlgdcu-defensa-de-los-consumidores-y-usuarios/indice-trlgdcu-defensa-de-los-consumidores-y-usuarios.js",
     "totalArticulos": 197,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   },
   {
     "id": "ley-de-contratos-de-credito-al-consumo",
@@ -94,6 +94,6 @@ window.LEYES_CONFIG = [
     "urlBoe": "https://www.boe.es/eli/es/l/2011/06/24/16/con",
     "indiceScript": "leyes/ley-de-contratos-de-credito-al-consumo/indice-ley-de-contratos-de-credito-al-consumo.js",
     "totalArticulos": 36,
-    "actualizado": "2026-11-30"
+    "actualizado": "2026-12-01"
   }
 ];

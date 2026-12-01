@@ -4,7 +4,7 @@ window.INDICES_LEYES["trlgdcu-defensa-de-los-consumidores-y-usuarios"] = {
   "id": "trlgdcu-defensa-de-los-consumidores-y-usuarios",
   "nombre": "TRLGDCU, Defensa de los Consumidores y Usuarios",
   "urlBoe": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con",
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-01",
   "articulos": [
     {
       "id": "articulo-unico-aprobacion-del-texto-refundido-de-l",

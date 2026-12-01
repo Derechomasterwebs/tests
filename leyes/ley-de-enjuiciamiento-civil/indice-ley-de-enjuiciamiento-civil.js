@@ -4,7 +4,7 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-civil"] = {
   "id": "ley-de-enjuiciamiento-civil",
   "nombre": "Ley de Enjuiciamiento Civil",
   "urlBoe": "https://www.boe.es/eli/es/l/2000/01/07/1/con",
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-01",
   "articulos": [
     {
       "id": "art-1",
@@ -400,7 +400,7 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-civil"] = {
       "id": "art-33",
       "titulo": "Artículo 33. Designación de procurador y de abogado.",
       "archivo": "leyes/ley-de-enjuiciamiento-civil/art-33.md",
-      "historial": false,
+      "historial": true,
       "libro": "LIBRO I",
       "tituloNorma": "TÍTULO I — De la comparecencia y actuación en juicio",
       "capitulo": "CAPÍTULO V — De la representación procesal y la defensa técnica",
@@ -4090,7 +4090,7 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-civil"] = {
       "id": "art-380",
       "titulo": "Artículo 380. Interrogatorio acerca de los hechos que consten en informes escritos.",
       "archivo": "leyes/ley-de-enjuiciamiento-civil/art-380.md",
-      "historial": false,
+      "historial": true,
       "libro": "LIBRO II",
       "tituloNorma": "TÍTULO I — De las disposiciones comunes a los procesos declarativos",
       "capitulo": "CAPÍTULO VI — De los medios de prueba y las presunciones",
