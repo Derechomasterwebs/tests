@@ -1,5 +1,15 @@
 # Artículo 588 quinquies b. Utilización de dispositivos o medios técnicos de seguimiento y localización.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 588 quinquies b. Utilización de dispositivos o medios técnicos de seguimiento y localización.
+
 1. Cuando concurran acreditadas razones de necesidad y la medida resulte proporcionada, el juez competente podrá autorizar la utilización de dispositivos o medios técnicos de seguimiento y localización.
 
 2. La autorización deberá especificar el medio técnico que va a ser utilizado.

@@ -1,5 +1,15 @@
 # Artículo 803 bis c. Contenido del decreto de propuesta de imposición de pena.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 803 bis c. Contenido del decreto de propuesta de imposición de pena.
+
 El decreto de propuesta de imposición de pena emitido por el Ministerio Fiscal tendrá el siguiente contenido:
 
 1.º Identificación del investigado.

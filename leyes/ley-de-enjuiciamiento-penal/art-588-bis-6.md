@@ -1,5 +1,15 @@
 # Artículo 588 bis f. Solicitud de prórroga.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 588 bis f. Solicitud de prórroga.
+
 1. La solicitud de prórroga se dirigirá por el Ministerio Fiscal o la Policía Judicial al juez competente con la antelación suficiente a la expiración del plazo concedido. Deberá incluir en todo caso:
 
 a) Un informe detallado del resultado de la medida.

@@ -1,5 +1,15 @@
 # Artículo 22 quáter.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 22 quáter.
+
 En defecto de los criterios anteriores, los Tribunales españoles serán competentes:
 
 a) En materia de declaración de ausencia o fallecimiento, cuando el desaparecido hubiera tenido su último domicilio en territorio español o tuviera nacionalidad española.

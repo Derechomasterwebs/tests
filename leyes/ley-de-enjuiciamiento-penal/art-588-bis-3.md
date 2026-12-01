@@ -1,5 +1,15 @@
 # Artículo 588 bis c. Resolución judicial.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 588 bis c. Resolución judicial.
+
 1. El juez de instrucción autorizará o denegará la medida solicitada mediante auto motivado, oído el Ministerio Fiscal. Esta resolución se dictará en el plazo máximo de veinticuatro horas desde que se presente la solicitud.
 
 2. Siempre que resulte necesario para resolver sobre el cumplimiento de alguno de los requisitos expresados en los artículos anteriores, el juez podrá requerir, con interrupción del plazo a que se refiere el apartado anterior, una ampliación o aclaración de los términos de la solicitud.

@@ -1,5 +1,15 @@
 # Artículo 803 ter p. Efectos de la sentencia de decomiso.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 803 ter p. Efectos de la sentencia de decomiso.
+
 1. La sentencia desplegará los efectos materiales de la cosa juzgada en relación con las personas contra las que se haya dirigido la acción y la causa de pedir planteada, consistente en los hechos relevantes para la adopción del decomiso, relativos al hecho punible y la situación frente a los bienes del demandado.
 
 2. Más allá del efecto material de la cosa juzgada establecido en el apartado anterior, el contenido de la sentencia del procedimiento de decomiso autónomo no vinculará en el posterior enjuiciamiento del encausado, si se produce.

@@ -2,9 +2,13 @@
 window.INDICES_LEYES = window.INDICES_LEYES || {};
 window.INDICES_LEYES["ley-15-2015-ljv"] = {
   "id": "ley-15-2015-ljv",
+  "idBoe": "BOE-A-2015-7391",
   "nombre": "Ley 15/2015 LJV",
   "urlBoe": "https://www.boe.es/eli/es/l/2015/07/02/15/con",
   "actualizado": "2026-12-01",
+  "fechaActualizacionBoe": "",
+  "vigenciaAgotada": false,
+  "fuente": "api",
   "articulos": [
     {
       "id": "art-1",
@@ -14,7 +18,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-2",
@@ -24,7 +29,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-3",
@@ -34,7 +40,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-4",
@@ -44,7 +51,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-5",
@@ -54,7 +62,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-6",
@@ -64,7 +73,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-7",
@@ -74,7 +84,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-7-bis",
@@ -84,7 +95,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-8",
@@ -94,7 +106,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO PRELIMINAR — Disposiciones generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-9",
@@ -104,7 +117,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO I — Normas de Derecho internacional privado",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-10",
@@ -114,7 +128,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO I — Normas de Derecho internacional privado",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-11",
@@ -124,7 +139,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO I — Normas de Derecho internacional privado",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-12",
@@ -134,7 +150,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO I — Normas de Derecho internacional privado",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-13",
@@ -144,7 +161,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-14",
@@ -154,7 +172,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-15",
@@ -164,7 +183,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-16",
@@ -174,7 +194,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-17",
@@ -184,17 +205,19 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-18",
       "titulo": "Artículo 18. Celebración de la comparecencia.",
       "archivo": "leyes/ley-15-2015-ljv/art-18.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-19",
@@ -204,7 +227,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-20",
@@ -214,7 +238,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-21",
@@ -224,7 +249,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-22",
@@ -234,7 +260,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De las normas comunes en materia de tramitación de los expedientes de jurisdicción voluntaria",
       "capitulo": "CAPÍTULO II — Normas de tramitación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-23",
@@ -244,7 +271,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I — De la autorización o aprobación judicial del reconocimiento de la filiación no matrimonial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-24",
@@ -254,7 +282,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I — De la autorización o aprobación judicial del reconocimiento de la filiación no matrimonial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-25",
@@ -264,7 +293,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I — De la autorización o aprobación judicial del reconocimiento de la filiación no matrimonial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26",
@@ -274,7 +304,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I — De la autorización o aprobación judicial del reconocimiento de la filiación no matrimonial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26-bis",
@@ -284,7 +315,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I BIS — De la aprobación judicial de la modificación de la mención registral del sexo de personas mayores de doce años y menores de catorce",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26-ter",
@@ -294,7 +326,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I BIS — De la aprobación judicial de la modificación de la mención registral del sexo de personas mayores de doce años y menores de catorce",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26-quater",
@@ -304,7 +337,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I BIS — De la aprobación judicial de la modificación de la mención registral del sexo de personas mayores de doce años y menores de catorce",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26-quinquies",
@@ -314,7 +348,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I BIS — De la aprobación judicial de la modificación de la mención registral del sexo de personas mayores de doce años y menores de catorce",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26-sexies",
@@ -324,7 +359,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I TER — De la aprobación judicial de la nueva modificación de la mención registral relativa al sexo con posterioridad a una reversión de la rectificación de la mención registral",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26-septies",
@@ -334,7 +370,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I TER — De la aprobación judicial de la nueva modificación de la mención registral relativa al sexo con posterioridad a una reversión de la rectificación de la mención registral",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26-octies",
@@ -344,17 +381,19 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I TER — De la aprobación judicial de la nueva modificación de la mención registral relativa al sexo con posterioridad a una reversión de la rectificación de la mención registral",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
-      "id": "art-26-n",
+      "id": "art-26-2",
       "titulo": "Artículo 26 nonies. Resolución.",
-      "archivo": "leyes/ley-15-2015-ljv/art-26-n.md",
+      "archivo": "leyes/ley-15-2015-ljv/art-26-2.md",
       "historial": false,
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO I TER — De la aprobación judicial de la nueva modificación de la mención registral relativa al sexo con posterioridad a una reversión de la rectificación de la mención registral",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-27",
@@ -364,7 +403,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO II — De la habilitación para comparecer en juicio y del nombramiento de defensor judicial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-28",
@@ -374,7 +414,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO II — De la habilitación para comparecer en juicio y del nombramiento de defensor judicial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-29",
@@ -384,7 +425,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO II — De la habilitación para comparecer en juicio y del nombramiento de defensor judicial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-30",
@@ -394,7 +436,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO II — De la habilitación para comparecer en juicio y del nombramiento de defensor judicial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-31",
@@ -404,7 +447,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO II — De la habilitación para comparecer en juicio y del nombramiento de defensor judicial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-32",
@@ -414,7 +458,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO II — De la habilitación para comparecer en juicio y del nombramiento de defensor judicial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-33",
@@ -424,7 +469,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-34",
@@ -434,7 +480,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-35",
@@ -444,7 +491,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-36",
@@ -454,7 +502,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-37",
@@ -464,7 +513,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-38",
@@ -474,7 +524,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-39",
@@ -484,7 +535,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-40",
@@ -494,7 +546,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-41",
@@ -504,7 +557,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-42",
@@ -514,7 +568,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III — De la adopción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-42-bis",
@@ -524,7 +579,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III bis — Del expediente de provisión de medidas judiciales de apoyo a personas con discapacidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-42-bis-2",
@@ -534,7 +590,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III bis — Del expediente de provisión de medidas judiciales de apoyo a personas con discapacidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-42-bis-3",
@@ -544,7 +601,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO III bis — Del expediente de provisión de medidas judiciales de apoyo a personas con discapacidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-43",
@@ -554,7 +612,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 1.ª Disposición común"
+      "seccion": "Sección 1.ª Disposición común",
+      "derogado": false
     },
     {
       "id": "art-44",
@@ -564,7 +623,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-45",
@@ -574,7 +634,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-46",
@@ -584,7 +645,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-47",
@@ -594,7 +656,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-48",
@@ -604,7 +667,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-49",
@@ -614,7 +678,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-50",
@@ -624,7 +689,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-51",
@@ -634,7 +700,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-51-bis",
@@ -644,7 +711,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 2.ª De la tutela y la curatela"
+      "seccion": "Sección 2.ª De la tutela y la curatela",
+      "derogado": false
     },
     {
       "id": "art-52",
@@ -654,7 +722,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IV — De la tutela, la curatela y la guarda de hecho",
-      "seccion": "Sección 3.ª De la guarda de hecho"
+      "seccion": "Sección 3.ª De la guarda de hecho",
+      "derogado": false
     },
     {
       "id": "art-53",
@@ -664,7 +733,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO V — De la concesión judicial de la emancipación y del beneficio de la mayoría de edad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-54",
@@ -674,7 +744,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO V — De la concesión judicial de la emancipación y del beneficio de la mayoría de edad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-55",
@@ -684,7 +755,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO V — De la concesión judicial de la emancipación y del beneficio de la mayoría de edad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-56",
@@ -694,7 +766,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VI — De la protección del patrimonio de las personas con discapacidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-57",
@@ -704,7 +777,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VI — De la protección del patrimonio de las personas con discapacidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-58",
@@ -714,7 +788,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VI — De la protección del patrimonio de las personas con discapacidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-59",
@@ -724,7 +799,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VII — Del derecho al honor, a la intimidad y a la propia imagen del menor o persona con discapacidad con medidas de apoyo para el ejercicio de su capacidad jurídica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-60",
@@ -734,7 +810,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VII — Del derecho al honor, a la intimidad y a la propia imagen del menor o persona con discapacidad con medidas de apoyo para el ejercicio de su capacidad jurídica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-61",
@@ -744,7 +821,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VIII — De la autorización o aprobación judicial para la realización de actos de disposición, gravamen u otros que se refieran a los bienes y derechos de menores y personas con discapacidad con medidas de apoyo para el ejercicio de su capacidad jurídica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-62",
@@ -754,7 +832,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VIII — De la autorización o aprobación judicial para la realización de actos de disposición, gravamen u otros que se refieran a los bienes y derechos de menores y personas con discapacidad con medidas de apoyo para el ejercicio de su capacidad jurídica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-63",
@@ -764,7 +843,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VIII — De la autorización o aprobación judicial para la realización de actos de disposición, gravamen u otros que se refieran a los bienes y derechos de menores y personas con discapacidad con medidas de apoyo para el ejercicio de su capacidad jurídica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-64",
@@ -774,7 +854,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VIII — De la autorización o aprobación judicial para la realización de actos de disposición, gravamen u otros que se refieran a los bienes y derechos de menores y personas con discapacidad con medidas de apoyo para el ejercicio de su capacidad jurídica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-65",
@@ -784,7 +865,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VIII — De la autorización o aprobación judicial para la realización de actos de disposición, gravamen u otros que se refieran a los bienes y derechos de menores y personas con discapacidad con medidas de apoyo para el ejercicio de su capacidad jurídica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-66",
@@ -794,7 +876,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO VIII — De la autorización o aprobación judicial para la realización de actos de disposición, gravamen u otros que se refieran a los bienes y derechos de menores y personas con discapacidad con medidas de apoyo para el ejercicio de su capacidad jurídica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-67",
@@ -804,7 +887,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-68",
@@ -814,7 +898,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-69",
@@ -824,7 +909,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-70",
@@ -834,7 +920,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-71",
@@ -844,7 +931,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-72",
@@ -854,7 +942,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-73",
@@ -864,7 +953,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-74",
@@ -874,7 +964,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-75",
@@ -884,7 +975,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-76",
@@ -894,7 +986,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-77",
@@ -904,7 +997,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO IX — De la declaración de ausencia y fallecimiento",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-78",
@@ -914,7 +1008,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO X — De la extracción de órganos de donantes vivos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-79",
@@ -924,7 +1019,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO X — De la extracción de órganos de donantes vivos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-80",
@@ -934,7 +1030,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO X — De la extracción de órganos de donantes vivos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-80-bis",
@@ -944,7 +1041,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO XI — De los expedientes de jurisdicción voluntaria relativos a declaraciones judiciales sobre hechos pasados",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-80-ter",
@@ -954,7 +1052,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO XI — De los expedientes de jurisdicción voluntaria relativos a declaraciones judiciales sobre hechos pasados",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-80-quater",
@@ -964,7 +1063,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO XI — De los expedientes de jurisdicción voluntaria relativos a declaraciones judiciales sobre hechos pasados",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-80-quinquies",
@@ -974,7 +1074,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
       "capitulo": "CAPÍTULO XI — De los expedientes de jurisdicción voluntaria relativos a declaraciones judiciales sobre hechos pasados",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-81",
@@ -984,7 +1085,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO I — De la dispensa del impedimento matrimonial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-82",
@@ -994,7 +1096,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO I — De la dispensa del impedimento matrimonial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-83",
@@ -1004,7 +1107,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO I — De la dispensa del impedimento matrimonial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-84",
@@ -1014,7 +1118,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO I — De la dispensa del impedimento matrimonial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-85",
@@ -1024,7 +1129,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO II — De la intervención judicial en relación con la patria potestad",
-      "seccion": "Sección 1.ª Disposición común"
+      "seccion": "Sección 1.ª Disposición común",
+      "derogado": false
     },
     {
       "id": "art-86",
@@ -1034,7 +1140,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO II — De la intervención judicial en relación con la patria potestad",
-      "seccion": "Sección 2.ª De la intervención judicial en los casos de desacuerdo en el ejercicio de la patria potestad"
+      "seccion": "Sección 2.ª De la intervención judicial en los casos de desacuerdo en el ejercicio de la patria potestad",
+      "derogado": false
     },
     {
       "id": "art-87",
@@ -1044,7 +1151,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO II — De la intervención judicial en relación con la patria potestad",
-      "seccion": "Sección 3.ª De las medidas de protección relativas al ejercicio inadecuado de la potestad de guarda o de administración de los bienes del menor o persona con discapacidad"
+      "seccion": "Sección 3.ª De las medidas de protección relativas al ejercicio inadecuado de la potestad de guarda o de administración de los bienes del menor o persona con discapacidad",
+      "derogado": false
     },
     {
       "id": "art-88",
@@ -1054,7 +1162,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO II — De la intervención judicial en relación con la patria potestad",
-      "seccion": "Sección 3.ª De las medidas de protección relativas al ejercicio inadecuado de la potestad de guarda o de administración de los bienes del menor o persona con discapacidad"
+      "seccion": "Sección 3.ª De las medidas de protección relativas al ejercicio inadecuado de la potestad de guarda o de administración de los bienes del menor o persona con discapacidad",
+      "derogado": false
     },
     {
       "id": "art-89",
@@ -1064,7 +1173,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO II — De la intervención judicial en relación con la patria potestad",
-      "seccion": "Sección 3.ª De las medidas de protección relativas al ejercicio inadecuado de la potestad de guarda o de administración de los bienes del menor o persona con discapacidad"
+      "seccion": "Sección 3.ª De las medidas de protección relativas al ejercicio inadecuado de la potestad de guarda o de administración de los bienes del menor o persona con discapacidad",
+      "derogado": false
     },
     {
       "id": "art-90",
@@ -1074,7 +1184,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De los expedientes de jurisdicción voluntaria en materia de familia",
       "capitulo": "CAPÍTULO III — De la intervención judicial en los casos de desacuerdo conyugal y en la administración de bienes gananciales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-91",
@@ -1084,7 +1195,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De los expedientes de jurisdicción voluntaria relativos al Derecho sucesorio",
       "capitulo": "CAPÍTULO I — Del albaceazgo",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-92",
@@ -1094,7 +1206,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De los expedientes de jurisdicción voluntaria relativos al Derecho sucesorio",
       "capitulo": "CAPÍTULO II — De los contadores-partidores dativos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-93",
@@ -1104,7 +1217,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De los expedientes de jurisdicción voluntaria relativos al Derecho sucesorio",
       "capitulo": "CAPÍTULO III — De la aceptación y repudiación de la herencia",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-94",
@@ -1114,7 +1228,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De los expedientes de jurisdicción voluntaria relativos al Derecho sucesorio",
       "capitulo": "CAPÍTULO III — De la aceptación y repudiación de la herencia",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-95",
@@ -1124,7 +1239,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De los expedientes de jurisdicción voluntaria relativos al Derecho sucesorio",
       "capitulo": "CAPÍTULO III — De la aceptación y repudiación de la herencia",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-96",
@@ -1134,7 +1250,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De los expedientes de jurisdicción voluntaria relativos al Derecho de obligaciones",
       "capitulo": "CAPÍTULO I — De la fijación del plazo para el cumplimiento de las obligaciones cuando proceda",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-97",
@@ -1144,7 +1261,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De los expedientes de jurisdicción voluntaria relativos al Derecho de obligaciones",
       "capitulo": "CAPÍTULO I — De la fijación del plazo para el cumplimiento de las obligaciones cuando proceda",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-98",
@@ -1154,7 +1272,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De los expedientes de jurisdicción voluntaria relativos al Derecho de obligaciones",
       "capitulo": "CAPÍTULO II — De la consignación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-99",
@@ -1164,7 +1283,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De los expedientes de jurisdicción voluntaria relativos al Derecho de obligaciones",
       "capitulo": "CAPÍTULO II — De la consignación",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-100",
@@ -1174,7 +1294,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — De los expedientes de jurisdicción voluntaria relativos a los derechos reales",
       "capitulo": "CAPÍTULO I — De la autorización judicial al usufructuario para reclamar créditos vencidos que formen parte del usufructo",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-101",
@@ -1184,7 +1305,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — De los expedientes de jurisdicción voluntaria relativos a los derechos reales",
       "capitulo": "CAPÍTULO I — De la autorización judicial al usufructuario para reclamar créditos vencidos que formen parte del usufructo",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-102",
@@ -1194,7 +1316,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — De los expedientes de jurisdicción voluntaria relativos a los derechos reales",
       "capitulo": "CAPÍTULO I — De la autorización judicial al usufructuario para reclamar créditos vencidos que formen parte del usufructo",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-103",
@@ -1204,7 +1327,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — De los expedientes de jurisdicción voluntaria relativos a los derechos reales",
       "capitulo": "CAPÍTULO I — De la autorización judicial al usufructuario para reclamar créditos vencidos que formen parte del usufructo",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-104",
@@ -1214,7 +1338,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — De los expedientes de jurisdicción voluntaria relativos a los derechos reales",
       "capitulo": "CAPÍTULO II — Del expediente de deslinde de fincas no inscritas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-105",
@@ -1224,7 +1349,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — De los expedientes de jurisdicción voluntaria relativos a los derechos reales",
       "capitulo": "CAPÍTULO II — Del expediente de deslinde de fincas no inscritas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-106",
@@ -1234,7 +1360,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — De los expedientes de jurisdicción voluntaria relativos a los derechos reales",
       "capitulo": "CAPÍTULO II — Del expediente de deslinde de fincas no inscritas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-107",
@@ -1244,7 +1371,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — De los expedientes de jurisdicción voluntaria relativos a los derechos reales",
       "capitulo": "CAPÍTULO II — Del expediente de deslinde de fincas no inscritas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-108",
@@ -1254,7 +1382,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De los expedientes de subastas voluntarias",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-109",
@@ -1264,7 +1393,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De los expedientes de subastas voluntarias",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-110",
@@ -1274,7 +1404,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De los expedientes de subastas voluntarias",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-111",
@@ -1284,7 +1415,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De los expedientes de subastas voluntarias",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-112",
@@ -1294,7 +1426,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO I — De la exhibición de libros de las personas obligadas a llevar contabilidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-113",
@@ -1304,7 +1437,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO I — De la exhibición de libros de las personas obligadas a llevar contabilidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-114",
@@ -1314,7 +1448,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO I — De la exhibición de libros de las personas obligadas a llevar contabilidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-115",
@@ -1324,7 +1459,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO I — De la exhibición de libros de las personas obligadas a llevar contabilidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-116",
@@ -1334,7 +1470,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO I — De la exhibición de libros de las personas obligadas a llevar contabilidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-117",
@@ -1344,7 +1481,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO II — De la convocatoria de juntas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-118",
@@ -1354,7 +1492,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO II — De la convocatoria de juntas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-119",
@@ -1364,7 +1503,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO II — De la convocatoria de juntas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-120",
@@ -1374,7 +1514,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO III — Del nombramiento y revocación de liquidador, auditor o interventor de una entidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-121",
@@ -1384,7 +1525,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO III — Del nombramiento y revocación de liquidador, auditor o interventor de una entidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-122",
@@ -1394,7 +1536,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO III — Del nombramiento y revocación de liquidador, auditor o interventor de una entidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-123",
@@ -1404,7 +1547,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO III — Del nombramiento y revocación de liquidador, auditor o interventor de una entidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-124",
@@ -1414,7 +1558,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO IV — De la reducción de capital social y de la amortización o enajenación de las participaciones o acciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-125",
@@ -1424,7 +1569,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO V — De la disolución judicial de sociedades",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-126",
@@ -1434,7 +1580,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO V — De la disolución judicial de sociedades",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-127",
@@ -1444,7 +1591,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO V — De la disolución judicial de sociedades",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-128",
@@ -1454,7 +1602,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO V — De la disolución judicial de sociedades",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-129",
@@ -1464,7 +1613,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VI — De la convocatoria de la asamblea general de obligacionistas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-130",
@@ -1474,7 +1624,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VI — De la convocatoria de la asamblea general de obligacionistas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-131",
@@ -1484,7 +1635,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VI — De la convocatoria de la asamblea general de obligacionistas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-132",
@@ -1494,7 +1646,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VII — Del robo, hurto, extravío o destrucción de título valor o representación de partes de socio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-133",
@@ -1504,7 +1657,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VII — Del robo, hurto, extravío o destrucción de título valor o representación de partes de socio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-134",
@@ -1514,7 +1668,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VII — Del robo, hurto, extravío o destrucción de título valor o representación de partes de socio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-135",
@@ -1524,7 +1679,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VII — Del robo, hurto, extravío o destrucción de título valor o representación de partes de socio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-136",
@@ -1534,7 +1690,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VIII — Del nombramiento de perito en los contratos de seguro",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-137",
@@ -1544,7 +1701,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VIII — Del nombramiento de perito en los contratos de seguro",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-138",
@@ -1554,7 +1712,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De los expedientes de jurisdicción voluntaria en materia mercantil",
       "capitulo": "CAPÍTULO VIII — Del nombramiento de perito en los contratos de seguro",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-139",
@@ -1564,7 +1723,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-140",
@@ -1574,7 +1734,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-141",
@@ -1584,7 +1745,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-142",
@@ -1594,7 +1756,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-143",
@@ -1604,7 +1767,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-144",
@@ -1614,7 +1778,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-145",
@@ -1624,7 +1789,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-146",
@@ -1634,7 +1800,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-147",
@@ -1644,7 +1811,8 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-148",
@@ -1654,7 +1822,19 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — De la conciliación",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
+    },
+    {
+      "id": "art-26-n",
+      "titulo": "Artículo 26 nonies. Resolución.",
+      "archivo": "leyes/ley-15-2015-ljv/art-26-n.md",
+      "historial": true,
+      "libro": "",
+      "tituloNorma": "TÍTULO II — De los expedientes de jurisdicción voluntaria en materia de personas",
+      "capitulo": "CAPÍTULO I TER — De la aprobación judicial de la nueva modificación de la mención registral relativa al sexo con posterioridad a una reversión de la rectificación de la mención registral",
+      "seccion": "",
+      "derogado": true
     }
   ]
 };

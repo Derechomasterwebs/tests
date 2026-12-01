@@ -1,5 +1,15 @@
 # Artículo 468 quáter.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 468 quáter.
+
 1. Las sanciones que se pueden imponer a los Letrados de la Administración de Justicia por las faltas cometidas en el ejercicio de su cargo son:
 
 a) Apercibimiento.

@@ -1,5 +1,15 @@
 # Artículo 61 quáter.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 61 quáter.
+
 1. El Pleno del Consejo General del Poder Judicial nombrará al Director del Gabinete Técnico, a propuesta vinculante del Presidente del Tribunal Supremo, debiendo acreditar los requisitos legalmente exigidos para poder acceder a la categoría de Magistrado del Tribunal Supremo, teniendo dicha consideración, a efectos representativos, mientras desempeñe el cargo.
 
 2. Los Letrados que hayan de prestar servicio en el Gabinete Técnico serán seleccionados mediante concurso de méritos, estableciéndose en el anuncio de la convocatoria los criterios de selección.

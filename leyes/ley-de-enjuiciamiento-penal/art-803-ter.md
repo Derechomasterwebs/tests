@@ -1,5 +1,15 @@
 # Artículo 803 ter a. Resolución judicial de llamada al proceso.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 803 ter a. Resolución judicial de llamada al proceso.
+
 1. El juez o tribunal acordará, de oficio o a instancia de parte, la intervención en el proceso penal de aquellas personas que puedan resultar afectadas por el decomiso cuando consten hechos de los que pueda derivarse razonablemente:
 
 a) que el bien cuyo decomiso se solicita pertenece a un tercero distinto del investigado o encausado, o

@@ -2,9 +2,13 @@
 window.INDICES_LEYES = window.INDICES_LEYES || {};
 window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
   "id": "ley-de-contratos-de-credito-al-consumo",
+  "idBoe": "BOE-A-2011-10970",
   "nombre": "Ley de contratos de crédito al consumo",
   "urlBoe": "https://www.boe.es/eli/es/l/2011/06/24/16/con",
   "actualizado": "2026-12-01",
+  "fechaActualizacionBoe": "",
+  "vigenciaAgotada": false,
+  "fuente": "api",
   "articulos": [
     {
       "id": "art-1",
@@ -14,7 +18,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-2",
@@ -24,7 +29,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-3",
@@ -34,7 +40,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-4",
@@ -44,7 +51,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-5",
@@ -54,7 +62,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-6",
@@ -64,7 +73,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-7",
@@ -74,7 +84,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-8",
@@ -84,7 +95,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO II — Información y actuaciones previas a la celebración del contrato de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-9",
@@ -94,7 +106,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO II — Información y actuaciones previas a la celebración del contrato de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-10",
@@ -104,7 +117,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO II — Información y actuaciones previas a la celebración del contrato de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-11",
@@ -114,7 +128,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO II — Información y actuaciones previas a la celebración del contrato de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-12",
@@ -124,7 +139,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO II — Información y actuaciones previas a la celebración del contrato de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-13",
@@ -134,7 +150,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO II — Información y actuaciones previas a la celebración del contrato de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-14",
@@ -144,7 +161,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO II — Información y actuaciones previas a la celebración del contrato de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-15",
@@ -154,7 +172,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO III — Acceso a ficheros",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-16",
@@ -164,7 +183,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-17",
@@ -174,7 +194,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-18",
@@ -184,7 +205,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-19",
@@ -194,7 +216,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-20",
@@ -204,7 +227,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-21",
@@ -214,7 +238,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-22",
@@ -224,7 +249,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-23",
@@ -234,7 +260,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-24",
@@ -244,7 +271,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-25",
@@ -254,7 +282,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26",
@@ -264,7 +293,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-27",
@@ -274,7 +304,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-28",
@@ -284,7 +315,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-29",
@@ -294,7 +326,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-30",
@@ -304,7 +337,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-31",
@@ -314,7 +348,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO IV — Información y derechos en relación con los contratos de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-32",
@@ -324,7 +359,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO V — Tasa anual equivalente",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-33",
@@ -334,7 +370,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO VI — Intermediarios de crédito",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-34",
@@ -344,7 +381,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO VII — Régimen sancionador",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-35",
@@ -354,7 +392,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO VIII — Régimen de impugnaciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-36",
@@ -364,7 +403,8 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPÍTULO VIII — Régimen de impugnaciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     }
   ]
 };

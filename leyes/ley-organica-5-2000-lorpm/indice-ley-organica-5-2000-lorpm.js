@@ -2,9 +2,13 @@
 window.INDICES_LEYES = window.INDICES_LEYES || {};
 window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
   "id": "ley-organica-5-2000-lorpm",
+  "idBoe": "BOE-A-2000-641",
   "nombre": "Ley Orgánica 5/2000 LORPM",
   "urlBoe": "https://www.boe.es/eli/es/lo/2000/01/12/5/con",
   "actualizado": "2026-12-01",
+  "fechaActualizacionBoe": "",
+  "vigenciaAgotada": false,
+  "fuente": "api",
   "articulos": [
     {
       "id": "art-1",
@@ -12,9 +16,10 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "archivo": "leyes/ley-organica-5-2000-lorpm/art-1.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": "JUAN CARLOS I"
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-2",
@@ -24,7 +29,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — Del ámbito de aplicación de la Ley",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-3",
@@ -34,7 +40,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — Del ámbito de aplicación de la Ley",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-4",
@@ -44,7 +51,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — Del ámbito de aplicación de la Ley",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-5",
@@ -54,7 +62,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — Del ámbito de aplicación de la Ley",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-6",
@@ -64,7 +73,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — Del ámbito de aplicación de la Ley",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-7",
@@ -74,7 +84,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-8",
@@ -84,7 +95,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-9",
@@ -94,7 +106,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-10",
@@ -104,7 +117,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-11",
@@ -114,7 +128,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-12",
@@ -124,7 +139,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-13",
@@ -134,7 +150,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-14",
@@ -144,7 +161,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-15",
@@ -154,7 +172,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De las medidas",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-16",
@@ -164,7 +183,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-17",
@@ -174,7 +194,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-18",
@@ -184,7 +205,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-19",
@@ -194,7 +216,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-20",
@@ -204,7 +227,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-21",
@@ -214,7 +238,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-22",
@@ -224,7 +249,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-23",
@@ -234,7 +260,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-24",
@@ -244,7 +271,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-25",
@@ -254,7 +282,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26",
@@ -264,7 +293,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-27",
@@ -274,7 +304,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO I — Reglas generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-28",
@@ -284,7 +315,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO II — De las medidas cautelares",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-29",
@@ -294,7 +326,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO II — De las medidas cautelares",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-30",
@@ -304,7 +337,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De la instrucción del procedimiento",
       "capitulo": "CAPÍTULO III — De la conclusión de la instrucción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-31",
@@ -314,7 +348,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De la fase de audiencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-32",
@@ -324,7 +359,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De la fase de audiencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-33",
@@ -334,7 +370,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De la fase de audiencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-34",
@@ -344,7 +381,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De la fase de audiencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-35",
@@ -354,7 +392,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De la fase de audiencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-36",
@@ -364,7 +403,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De la fase de audiencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-37",
@@ -374,7 +414,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — De la fase de audiencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-38",
@@ -384,7 +425,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De la sentencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-39",
@@ -394,7 +436,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De la sentencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-40",
@@ -404,7 +447,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De la sentencia",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-41",
@@ -414,7 +458,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del régimen de recursos",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-42",
@@ -424,7 +469,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del régimen de recursos",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-43",
@@ -434,7 +480,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-44",
@@ -444,7 +491,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-45",
@@ -454,7 +502,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-46",
@@ -464,7 +513,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO II — Reglas para la ejecución de las medidas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-47",
@@ -474,7 +524,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO II — Reglas para la ejecución de las medidas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-48",
@@ -484,7 +535,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO II — Reglas para la ejecución de las medidas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-49",
@@ -494,7 +546,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO II — Reglas para la ejecución de las medidas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-50",
@@ -504,7 +557,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO II — Reglas para la ejecución de las medidas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-51",
@@ -514,7 +568,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO II — Reglas para la ejecución de las medidas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-52",
@@ -524,7 +579,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO II — Reglas para la ejecución de las medidas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-53",
@@ -534,7 +590,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO II — Reglas para la ejecución de las medidas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-54",
@@ -544,7 +601,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO III — Reglas especiales para la ejecución de las medidas privativas de libertad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-55",
@@ -554,7 +612,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO III — Reglas especiales para la ejecución de las medidas privativas de libertad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-56",
@@ -564,7 +623,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO III — Reglas especiales para la ejecución de las medidas privativas de libertad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-57",
@@ -574,7 +634,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO III — Reglas especiales para la ejecución de las medidas privativas de libertad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-58",
@@ -584,7 +645,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO III — Reglas especiales para la ejecución de las medidas privativas de libertad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-59",
@@ -594,7 +656,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO III — Reglas especiales para la ejecución de las medidas privativas de libertad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-60",
@@ -604,7 +667,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — De la ejecución de las medidas",
       "capitulo": "CAPÍTULO III — Reglas especiales para la ejecución de las medidas privativas de libertad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-61",
@@ -614,7 +678,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la responsabilidad civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-62",
@@ -624,7 +689,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la responsabilidad civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-63",
@@ -634,7 +700,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la responsabilidad civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-64",
@@ -644,7 +711,8 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la responsabilidad civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     }
   ]
 };

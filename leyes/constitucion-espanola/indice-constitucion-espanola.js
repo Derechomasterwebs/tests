@@ -2,9 +2,13 @@
 window.INDICES_LEYES = window.INDICES_LEYES || {};
 window.INDICES_LEYES["constitucion-espanola"] = {
   "id": "constitucion-espanola",
+  "idBoe": "BOE-A-1978-31229",
   "nombre": "Constitución Española",
   "urlBoe": "https://www.boe.es/eli/es/c/1978/12/27/(1)/con",
   "actualizado": "2026-12-01",
+  "fechaActualizacionBoe": "",
+  "vigenciaAgotada": false,
+  "fuente": "api",
   "articulos": [
     {
       "id": "art-1",
@@ -12,9 +16,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-1.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-2",
@@ -22,9 +27,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-2.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-3",
@@ -32,9 +38,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-3.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-4",
@@ -42,9 +49,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-4.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-5",
@@ -52,9 +60,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-5.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-6",
@@ -62,9 +71,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-6.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-7",
@@ -72,9 +82,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-7.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-8",
@@ -82,9 +93,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-8.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-9",
@@ -92,9 +104,10 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "archivo": "leyes/constitucion-espanola/art-9.md",
       "historial": false,
       "libro": "",
-      "tituloNorma": "",
+      "tituloNorma": "TÍTULO PRELIMINAR",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-10",
@@ -104,7 +117,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-11",
@@ -114,7 +128,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO PRIMERO — De los españoles y los extranjeros",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-12",
@@ -124,7 +139,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO PRIMERO — De los españoles y los extranjeros",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-13",
@@ -134,7 +150,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO PRIMERO — De los españoles y los extranjeros",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-14",
@@ -144,7 +161,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-15",
@@ -154,7 +172,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-16",
@@ -164,7 +183,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-17",
@@ -174,7 +194,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-18",
@@ -184,7 +205,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-19",
@@ -194,7 +216,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-20",
@@ -204,7 +227,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-21",
@@ -214,7 +238,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-22",
@@ -224,7 +249,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-23",
@@ -234,7 +260,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-24",
@@ -244,7 +271,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-25",
@@ -254,7 +282,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-26",
@@ -264,7 +293,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-27",
@@ -274,7 +304,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-28",
@@ -284,7 +315,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-29",
@@ -294,7 +326,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas"
+      "seccion": "Sección 1.ª De los derechos fundamentales y de las libertades públicas",
+      "derogado": false
     },
     {
       "id": "art-30",
@@ -304,7 +337,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-31",
@@ -314,7 +348,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-32",
@@ -324,7 +359,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-33",
@@ -334,7 +370,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-34",
@@ -344,7 +381,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-35",
@@ -354,7 +392,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-36",
@@ -364,7 +403,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-37",
@@ -374,7 +414,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-38",
@@ -384,7 +425,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y libertades",
-      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos"
+      "seccion": "Sección 2.ª De los derechos y deberes de los ciudadanos",
+      "derogado": false
     },
     {
       "id": "art-39",
@@ -394,7 +436,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-40",
@@ -404,7 +447,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-41",
@@ -414,7 +458,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-42",
@@ -424,7 +469,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-43",
@@ -434,7 +480,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-44",
@@ -444,7 +491,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-45",
@@ -454,7 +502,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-46",
@@ -464,7 +513,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-47",
@@ -474,7 +524,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-48",
@@ -484,7 +535,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-49",
@@ -494,7 +546,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-50",
@@ -504,7 +557,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-51",
@@ -514,7 +568,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-52",
@@ -524,7 +579,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO TERCERO — De los principios rectores de la política social y económica",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-53",
@@ -534,7 +590,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO CUARTO — De las garantías de las libertades y derechos fundamentales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-54",
@@ -544,7 +601,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO CUARTO — De las garantías de las libertades y derechos fundamentales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-55",
@@ -554,7 +612,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — De los derechos y deberes fundamentales",
       "capitulo": "CAPÍTULO QUINTO — De la suspensión de los derechos y libertades",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-56",
@@ -564,7 +623,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-57",
@@ -574,7 +634,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-58",
@@ -584,7 +645,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-59",
@@ -594,7 +656,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-60",
@@ -604,7 +667,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-61",
@@ -614,7 +678,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-62",
@@ -624,7 +689,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-63",
@@ -634,7 +700,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-64",
@@ -644,7 +711,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-65",
@@ -654,7 +722,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — De la Corona",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-66",
@@ -664,7 +733,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-67",
@@ -674,7 +744,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-68",
@@ -684,7 +755,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-69",
@@ -694,7 +766,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-70",
@@ -704,7 +777,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-71",
@@ -714,7 +788,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-72",
@@ -724,7 +799,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-73",
@@ -734,7 +810,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-74",
@@ -744,7 +821,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-75",
@@ -754,7 +832,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-76",
@@ -764,7 +843,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-77",
@@ -774,7 +854,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-78",
@@ -784,7 +865,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-79",
@@ -794,7 +876,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-80",
@@ -804,7 +887,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO PRIMERO — De las Cámaras",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-81",
@@ -814,7 +898,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-82",
@@ -824,7 +909,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-83",
@@ -834,7 +920,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-84",
@@ -844,7 +931,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-85",
@@ -854,7 +942,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-86",
@@ -864,7 +953,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-87",
@@ -874,7 +964,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-88",
@@ -884,7 +975,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-89",
@@ -894,7 +986,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-90",
@@ -904,7 +997,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-91",
@@ -914,7 +1008,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-92",
@@ -924,7 +1019,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO SEGUNDO — De la elaboración de las leyes",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-93",
@@ -934,7 +1030,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO TERCERO — De los Tratados Internacionales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-94",
@@ -944,7 +1041,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO TERCERO — De los Tratados Internacionales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-95",
@@ -954,7 +1052,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO TERCERO — De los Tratados Internacionales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-96",
@@ -964,7 +1063,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — De las Cortes Generales",
       "capitulo": "CAPÍTULO TERCERO — De los Tratados Internacionales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-97",
@@ -974,7 +1074,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-98",
@@ -984,7 +1085,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-99",
@@ -994,7 +1096,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-100",
@@ -1004,7 +1107,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-101",
@@ -1014,7 +1118,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-102",
@@ -1024,7 +1129,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-103",
@@ -1034,7 +1140,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-104",
@@ -1044,7 +1151,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-105",
@@ -1054,7 +1162,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-106",
@@ -1064,7 +1173,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-107",
@@ -1074,7 +1184,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Del Gobierno y de la Administración",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-108",
@@ -1084,7 +1195,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-109",
@@ -1094,7 +1206,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-110",
@@ -1104,7 +1217,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-111",
@@ -1114,7 +1228,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-112",
@@ -1124,7 +1239,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-113",
@@ -1134,7 +1250,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-114",
@@ -1144,7 +1261,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-115",
@@ -1154,7 +1272,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-116",
@@ -1164,7 +1283,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — De las relaciones entre el Gobierno y las Cortes Generales",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-117",
@@ -1174,7 +1294,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-118",
@@ -1184,7 +1305,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-119",
@@ -1194,7 +1316,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-120",
@@ -1204,7 +1327,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-121",
@@ -1214,7 +1338,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-122",
@@ -1224,7 +1349,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-123",
@@ -1234,7 +1360,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-124",
@@ -1244,7 +1371,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-125",
@@ -1254,7 +1382,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-126",
@@ -1264,7 +1393,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-127",
@@ -1274,7 +1404,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Del Poder Judicial",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-128",
@@ -1284,7 +1415,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-129",
@@ -1294,7 +1426,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-130",
@@ -1304,7 +1437,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-131",
@@ -1314,7 +1448,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-132",
@@ -1324,7 +1459,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-133",
@@ -1334,7 +1470,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-134",
@@ -1344,7 +1481,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-135",
@@ -1354,7 +1492,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-136",
@@ -1364,7 +1503,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Economía y Hacienda",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-137",
@@ -1374,7 +1514,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO PRIMERO — Principios generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-138",
@@ -1384,7 +1525,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO PRIMERO — Principios generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-139",
@@ -1394,7 +1536,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO PRIMERO — Principios generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-140",
@@ -1404,7 +1547,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO SEGUNDO — De la Administración Local",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-141",
@@ -1414,7 +1558,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO SEGUNDO — De la Administración Local",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-142",
@@ -1424,7 +1569,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO SEGUNDO — De la Administración Local",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-143",
@@ -1434,7 +1580,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-144",
@@ -1444,7 +1591,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-145",
@@ -1454,7 +1602,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-146",
@@ -1464,7 +1613,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-147",
@@ -1474,7 +1624,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-148",
@@ -1484,7 +1635,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-149",
@@ -1494,7 +1646,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-150",
@@ -1504,7 +1657,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-151",
@@ -1514,7 +1668,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-152",
@@ -1524,7 +1679,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-153",
@@ -1534,7 +1690,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-154",
@@ -1544,7 +1701,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-155",
@@ -1554,7 +1712,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-156",
@@ -1564,7 +1723,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-157",
@@ -1574,7 +1734,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-158",
@@ -1584,7 +1745,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — De la Organización Territorial del Estado",
       "capitulo": "CAPÍTULO TERCERO — De las Comunidades Autónomas",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-159",
@@ -1594,7 +1756,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Del Tribunal Constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-160",
@@ -1604,7 +1767,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Del Tribunal Constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-161",
@@ -1614,7 +1778,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Del Tribunal Constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-162",
@@ -1624,7 +1789,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Del Tribunal Constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-163",
@@ -1634,7 +1800,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Del Tribunal Constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-164",
@@ -1644,7 +1811,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Del Tribunal Constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-165",
@@ -1654,7 +1822,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Del Tribunal Constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-166",
@@ -1664,7 +1833,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — De la reforma constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-167",
@@ -1674,7 +1844,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — De la reforma constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-168",
@@ -1684,7 +1855,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — De la reforma constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-169",
@@ -1694,7 +1866,8 @@ window.INDICES_LEYES["constitucion-espanola"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — De la reforma constitucional",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     }
   ]
 };

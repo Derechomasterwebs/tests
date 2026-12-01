@@ -1,5 +1,15 @@
 # Artículo 66 quáter. Prohibición de envíos y suministros no solicitados.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 66 quáter. Prohibición de envíos y suministros no solicitados.
+
 1. Queda prohibido el envío y el suministro al consumidor y usuario de bienes, de agua, gas o electricidad, de calefacción mediante sistemas urbanos, de contenido digital o de prestación de servicios no solicitados por él, cuando dichos envíos y suministros incluyan una pretensión de pago de cualquier naturaleza.
 
 En caso de que así se haga, y sin perjuicio de la infracción que ello suponga, el consumidor y usuario receptor no estará obligado a su devolución o custodia, ni podrá reclamársele pago alguno por parte del empresario que envió el bien o suministró el servicio no solicitado. En tal caso, la falta de respuesta del consumidor y usuario a dicho envío, suministro o prestación de servicios no solicitados no se considerará consentimiento.

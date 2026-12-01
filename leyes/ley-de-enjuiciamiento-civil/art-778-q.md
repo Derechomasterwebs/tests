@@ -1,5 +1,15 @@
 # Artículo 778 quáter. Ámbito de aplicación. Normas generales.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 778 quáter. Ámbito de aplicación. Normas generales.
+
 1. En los supuestos en que, siendo aplicables un convenio internacional o las disposiciones de la Unión Europea, se pretenda la restitución de un menor o su retorno al lugar de procedencia por haber sido objeto de un traslado o retención ilícito y se encuentre en España, se procederá de acuerdo con lo previsto en este Capítulo. No será de aplicación a los supuestos en los que el menor procediera de un Estado que no forma parte de la Unión Europea ni sea parte de algún convenio internacional.
 
 2. En estos procesos, será competente el Juzgado de Primera Instancia de la capital de la provincia, de Ceuta o Melilla, con competencias en materia de derecho de familia, en cuya circunscripción se halle el menor que haya sido objeto de un traslado o retención ilícitos, si lo hubiere y, en su defecto, al que por turno de reparto corresponda. El Tribunal examinará de oficio su competencia.

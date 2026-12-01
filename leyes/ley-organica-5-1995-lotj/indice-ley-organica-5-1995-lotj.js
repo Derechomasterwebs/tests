@@ -2,9 +2,13 @@
 window.INDICES_LEYES = window.INDICES_LEYES || {};
 window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
   "id": "ley-organica-5-1995-lotj",
+  "idBoe": "BOE-A-1995-12095",
   "nombre": "Ley Orgánica 5/1995 LOTJ",
   "urlBoe": "https://www.boe.es/eli/es/lo/1995/05/22/5/con",
   "actualizado": "2026-12-01",
+  "fechaActualizacionBoe": "",
+  "vigenciaAgotada": false,
+  "fuente": "api",
   "articulos": [
     {
       "id": "art-1",
@@ -14,27 +18,30 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-2",
       "titulo": "Artículo 2. Composición del Tribunal del Jurado.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-2.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-3",
       "titulo": "Artículo 3. Función de los jurados.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-3.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-4",
@@ -44,17 +51,19 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-5",
       "titulo": "Artículo 5. Determinación de la competencia del Tribunal del Jurado.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-5.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO I — Disposiciones generales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-6",
@@ -64,7 +73,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 1.ª Disposiciones generales"
+      "seccion": "Sección 1.ª Disposiciones generales",
+      "derogado": false
     },
     {
       "id": "art-7",
@@ -74,7 +84,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 1.ª Disposiciones generales"
+      "seccion": "Sección 1.ª Disposiciones generales",
+      "derogado": false
     },
     {
       "id": "art-8",
@@ -84,7 +95,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas"
+      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas",
+      "derogado": false
     },
     {
       "id": "art-9",
@@ -94,7 +106,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas"
+      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas",
+      "derogado": false
     },
     {
       "id": "art-10",
@@ -104,7 +117,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas"
+      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas",
+      "derogado": false
     },
     {
       "id": "art-11",
@@ -114,7 +128,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas"
+      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas",
+      "derogado": false
     },
     {
       "id": "art-12",
@@ -124,7 +139,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas"
+      "seccion": "Sección 2.ª Requisitos, incapacidades, incompatibilidades, prohibiciones y excusas",
+      "derogado": false
     },
     {
       "id": "art-13",
@@ -134,7 +150,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-14",
@@ -144,7 +161,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-15",
@@ -154,7 +172,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-16",
@@ -164,7 +183,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-17",
@@ -174,7 +194,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-18",
@@ -184,7 +205,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-19",
@@ -194,7 +216,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-20",
@@ -204,7 +227,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-21",
@@ -214,7 +238,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-22",
@@ -224,7 +249,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-23",
@@ -234,77 +260,85 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO II — Los jurados",
-      "seccion": "Sección 3.ª Designación de los jurados"
+      "seccion": "Sección 3.ª Designación de los jurados",
+      "derogado": false
     },
     {
       "id": "art-24",
       "titulo": "Artículo 24. Incoación del procedimiento ante el Tribunal del Jurado.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-24.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 1.ª Incoación e instrucción complementaria"
+      "seccion": "Sección 1.ª Incoación e instrucción complementaria",
+      "derogado": false
     },
     {
       "id": "art-25",
       "titulo": "Artículo 25. Traslado de la imputación.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-25.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 1.ª Incoación e instrucción complementaria"
+      "seccion": "Sección 1.ª Incoación e instrucción complementaria",
+      "derogado": false
     },
     {
       "id": "art-26",
       "titulo": "Artículo 26. Decisión sobre la continuación del procedimiento.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-26.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 1.ª Incoación e instrucción complementaria"
+      "seccion": "Sección 1.ª Incoación e instrucción complementaria",
+      "derogado": false
     },
     {
       "id": "art-27",
       "titulo": "Artículo 27. Diligencias de investigación.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-27.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 1.ª Incoación e instrucción complementaria"
+      "seccion": "Sección 1.ª Incoación e instrucción complementaria",
+      "derogado": false
     },
     {
       "id": "art-28",
-      "titulo": "Artículo 28. Indicios de distinto delito.",
+      "titulo": "Artículo 28. Imputación de distinto delito.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-28.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 1.ª Incoación e instrucción complementaria"
+      "seccion": "Sección 1.ª Incoación e instrucción complementaria",
+      "derogado": false
     },
     {
       "id": "art-29",
       "titulo": "Artículo 29. Escrito de solicitud de juicio oral y calificación.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-29.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 1.ª Incoación e instrucción complementaria"
+      "seccion": "Sección 1.ª Incoación e instrucción complementaria",
+      "derogado": false
     },
     {
       "id": "art-30",
       "titulo": "Artículo 30. Convocatoria de la audiencia preliminar.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-30.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 2.ª Audiencia preliminar"
+      "seccion": "Sección 2.ª Audiencia preliminar",
+      "derogado": false
     },
     {
       "id": "art-31",
@@ -314,7 +348,8 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 2.ª Audiencia preliminar"
+      "seccion": "Sección 2.ª Audiencia preliminar",
+      "derogado": false
     },
     {
       "id": "art-32",
@@ -324,37 +359,41 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 2.ª Audiencia preliminar"
+      "seccion": "Sección 2.ª Audiencia preliminar",
+      "derogado": false
     },
     {
       "id": "art-33",
       "titulo": "Artículo 33. Contenido del auto de apertura del juicio oral.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-33.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 2.ª Audiencia preliminar"
+      "seccion": "Sección 2.ª Audiencia preliminar",
+      "derogado": false
     },
     {
       "id": "art-34",
       "titulo": "Artículo 34. Testimonios.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-34.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 2.ª Audiencia preliminar"
+      "seccion": "Sección 2.ª Audiencia preliminar",
+      "derogado": false
     },
     {
       "id": "art-35",
-      "titulo": "Artículo 35. Emplazamiento de las partes y designación del Magistrado-Presidente.",
+      "titulo": "Artículo 35. Emplazamiento de las partes y designación del Magistrado-presidente.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-35.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 2.ª Audiencia preliminar"
+      "seccion": "Sección 2.ª Audiencia preliminar",
+      "derogado": false
     },
     {
       "id": "art-36",
@@ -364,57 +403,63 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 3.ª Cuestiones previas al juicio ante el Tribunal del Jurado"
+      "seccion": "Sección 3.ª Cuestiones previas al juicio ante el Tribunal del Jurado",
+      "derogado": false
     },
     {
       "id": "art-37",
       "titulo": "Artículo 37. Auto de hechos justiciables, procedencia de prueba y señalamiento de día para la vista del juicio oral.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-37.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 3.ª Cuestiones previas al juicio ante el Tribunal del Jurado"
+      "seccion": "Sección 3.ª Cuestiones previas al juicio ante el Tribunal del Jurado",
+      "derogado": false
     },
     {
       "id": "art-38",
-      "titulo": "Artículo 38. Concurrencia de los integrantes del Tribunal del Jurado y recusación de candidatos a jurados.",
+      "titulo": "Artículo 38. Concurrencia de los integrantes del Tribunal del Jurado y recusación de jurados.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-38.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 4.ª Constitución del Tribunal del Jurado"
+      "seccion": "Sección 4.ª Constitución del Tribunal del Jurado",
+      "derogado": false
     },
     {
       "id": "art-39",
-      "titulo": "Artículo 39. Forma de completar el número mínimo de candidatos a jurados y posibles sanciones.",
+      "titulo": "Artículo 39. Forma de completar el número mínimo de jurados y posibles sanciones.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-39.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 4.ª Constitución del Tribunal del Jurado"
+      "seccion": "Sección 4.ª Constitución del Tribunal del Jurado",
+      "derogado": false
     },
     {
       "id": "art-40",
       "titulo": "Artículo 40. Selección de los jurados y constitución del Tribunal.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-40.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 4.ª Constitución del Tribunal del Jurado"
+      "seccion": "Sección 4.ª Constitución del Tribunal del Jurado",
+      "derogado": false
     },
     {
       "id": "art-41",
       "titulo": "Artículo 41. Juramento o promesa de los designados.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-41.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 4.ª Constitución del Tribunal del Jurado"
+      "seccion": "Sección 4.ª Constitución del Tribunal del Jurado",
+      "derogado": false
     },
     {
       "id": "art-42",
@@ -424,57 +469,63 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-43",
       "titulo": "Artículo 43. Celebración a puerta cerrada.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-43.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-44",
       "titulo": "Artículo 44. Asistencia del acusado y del abogado defensor.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-44.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-45",
       "titulo": "Artículo 45. Alegaciones previas de las partes al Jurado.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-45.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-46",
       "titulo": "Artículo 46. Especialidades probatorias.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-46.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-47",
       "titulo": "Artículo 47. Suspensión del procedimiento.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-47.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-48",
@@ -484,67 +535,74 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-49",
       "titulo": "Artículo 49. Disolución anticipada del Jurado.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-49.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-50",
       "titulo": "Artículo 50. Disolución del Jurado por conformidad de las partes.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-50.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-51",
       "titulo": "Artículo 51. Disolución del Jurado por desistimiento en la petición de condena.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-51.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO III — Del procedimiento para las causas ante el Tribunal del Jurado",
-      "seccion": "Sección 5.ª El juicio oral"
+      "seccion": "Sección 5.ª El juicio oral",
+      "derogado": false
     },
     {
       "id": "art-52",
       "titulo": "Artículo 52. Objeto del veredicto.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-52.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 1.ª Determinación del objeto del veredicto"
+      "seccion": "Sección 1.ª Determinación del objeto del veredicto",
+      "derogado": false
     },
     {
       "id": "art-53",
       "titulo": "Artículo 53. Audiencia a las partes.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-53.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 1.ª Determinación del objeto del veredicto"
+      "seccion": "Sección 1.ª Determinación del objeto del veredicto",
+      "derogado": false
     },
     {
       "id": "art-54",
       "titulo": "Artículo 54. Instrucciones a los jurados.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-54.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 1.ª Determinación del objeto del veredicto"
+      "seccion": "Sección 1.ª Determinación del objeto del veredicto",
+      "derogado": false
     },
     {
       "id": "art-55",
@@ -554,107 +612,118 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-56",
       "titulo": "Artículo 56. Incomunicación del Jurado.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-56.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-57",
       "titulo": "Artículo 57. Ampliación de instrucciones.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-57.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-58",
       "titulo": "Artículo 58. Votación nominal.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-58.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-59",
       "titulo": "Artículo 59. Votación sobre los hechos.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-59.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-60",
       "titulo": "Artículo 60. Votación sobre culpabilidad o inculpabilidad, remisión condicional de la pena y petición de indulto.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-60.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-61",
       "titulo": "Artículo 61. Acta de la votación.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-61.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-62",
       "titulo": "Artículo 62. Lectura del veredicto.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-62.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-63",
       "titulo": "Artículo 63. Devolución del acta al Jurado.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-63.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-64",
       "titulo": "Artículo 64. Justificación de la devolución del acta.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-64.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-65",
       "titulo": "Artículo 65. Disolución del Jurado y nuevo juicio oral.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-65.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-66",
@@ -664,47 +733,52 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO IV — Del veredicto",
-      "seccion": "Sección 2.ª Deliberación y veredicto"
+      "seccion": "Sección 2.ª Deliberación y veredicto",
+      "derogado": false
     },
     {
       "id": "art-67",
       "titulo": "Artículo 67. Veredicto de inculpabilidad.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-67.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO V — De la sentencia",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-68",
       "titulo": "Artículo 68. Veredicto de culpabilidad.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-68.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO V — De la sentencia",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-69",
       "titulo": "Artículo 69. Acta de las sesiones.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-69.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO V — De la sentencia",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-70",
       "titulo": "Artículo 70. Contenido de la sentencia.",
       "archivo": "leyes/ley-organica-5-1995-lotj/art-70.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "",
       "capitulo": "CAPITULO V — De la sentencia",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     }
   ]
 };

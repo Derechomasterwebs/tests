@@ -2,9 +2,13 @@
 window.INDICES_LEYES = window.INDICES_LEYES || {};
 window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
   "id": "ley-20-2011-del-registro-civil",
+  "idBoe": "BOE-A-2011-12628",
   "nombre": "Ley 20/2011 del Registro Civil",
   "urlBoe": "https://www.boe.es/eli/es/l/2011/07/21/20/con",
   "actualizado": "2026-12-01",
+  "fechaActualizacionBoe": "",
+  "vigenciaAgotada": false,
+  "fuente": "api",
   "articulos": [
     {
       "id": "art-1",
@@ -14,7 +18,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-2",
@@ -24,7 +29,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-3",
@@ -34,7 +40,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-4",
@@ -44,7 +51,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-5",
@@ -54,7 +62,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-6",
@@ -64,7 +73,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-7",
@@ -74,7 +84,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-8",
@@ -84,7 +95,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-9",
@@ -94,7 +106,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-10",
@@ -104,7 +117,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO PRIMERO — Naturaleza, contenido y competencias del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-11",
@@ -114,7 +128,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y deberes ante el Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-12",
@@ -124,7 +139,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO I — El Registro Civil. Disposiciones generales",
       "capitulo": "CAPÍTULO SEGUNDO — Derechos y deberes ante el Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-13",
@@ -134,7 +150,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — Principios de funcionamiento del Registro Civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-14",
@@ -144,7 +161,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — Principios de funcionamiento del Registro Civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-15",
@@ -154,7 +172,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — Principios de funcionamiento del Registro Civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-16",
@@ -164,7 +183,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — Principios de funcionamiento del Registro Civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-17",
@@ -174,7 +194,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — Principios de funcionamiento del Registro Civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-18",
@@ -184,7 +205,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — Principios de funcionamiento del Registro Civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-19",
@@ -194,7 +216,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO II — Principios de funcionamiento del Registro Civil",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-20",
@@ -204,7 +227,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — Estructura y dependencia del Registro Civil",
       "capitulo": "CAPÍTULO PRIMERO — Oficinas del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-21",
@@ -214,7 +238,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — Estructura y dependencia del Registro Civil",
       "capitulo": "CAPÍTULO PRIMERO — Oficinas del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-22",
@@ -224,7 +249,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — Estructura y dependencia del Registro Civil",
       "capitulo": "CAPÍTULO PRIMERO — Oficinas del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-23",
@@ -234,7 +260,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — Estructura y dependencia del Registro Civil",
       "capitulo": "CAPÍTULO PRIMERO — Oficinas del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-24",
@@ -244,7 +271,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — Estructura y dependencia del Registro Civil",
       "capitulo": "CAPÍTULO PRIMERO — Oficinas del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-25",
@@ -254,7 +282,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — Estructura y dependencia del Registro Civil",
       "capitulo": "CAPÍTULO SEGUNDO — La Dirección General de los Registros y del Notariado",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-26",
@@ -264,7 +293,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO III — Estructura y dependencia del Registro Civil",
       "capitulo": "CAPÍTULO SEGUNDO — La Dirección General de los Registros y del Notariado",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-27",
@@ -274,7 +304,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Títulos que acceden al Registro Civil. Control de legalidad",
       "capitulo": "CAPÍTULO PRIMERO — Títulos que acceden al Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-28",
@@ -284,7 +315,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Títulos que acceden al Registro Civil. Control de legalidad",
       "capitulo": "CAPÍTULO PRIMERO — Títulos que acceden al Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-29",
@@ -294,7 +326,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Títulos que acceden al Registro Civil. Control de legalidad",
       "capitulo": "CAPÍTULO PRIMERO — Títulos que acceden al Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-30",
@@ -304,7 +337,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Títulos que acceden al Registro Civil. Control de legalidad",
       "capitulo": "CAPÍTULO SEGUNDO — Control de legalidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-31",
@@ -314,7 +348,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Títulos que acceden al Registro Civil. Control de legalidad",
       "capitulo": "CAPÍTULO SEGUNDO — Control de legalidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-32",
@@ -324,7 +359,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IV — Títulos que acceden al Registro Civil. Control de legalidad",
       "capitulo": "CAPÍTULO SEGUNDO — Control de legalidad",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-33",
@@ -334,7 +370,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO PRIMERO — Competencia para efectuar los asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-34",
@@ -344,7 +381,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO PRIMERO — Competencia para efectuar los asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-35",
@@ -354,7 +392,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO PRIMERO — Competencia para efectuar los asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-36",
@@ -364,7 +403,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO SEGUNDO — Reglas generales para la práctica de asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-37",
@@ -374,7 +414,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO SEGUNDO — Reglas generales para la práctica de asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-38",
@@ -384,7 +425,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO TERCERO — Clases de asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-39",
@@ -394,7 +436,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO TERCERO — Clases de asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-40",
@@ -404,7 +447,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO TERCERO — Clases de asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-41",
@@ -414,7 +458,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO TERCERO — Clases de asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-42",
@@ -424,7 +469,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO CUARTO — Promoción de la inscripción y de otros asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-43",
@@ -434,7 +480,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO V — Los asientos registrales",
       "capitulo": "CAPÍTULO CUARTO — Promoción de la inscripción y de otros asientos",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-44",
@@ -444,7 +491,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción"
+      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción",
+      "derogado": false
     },
     {
       "id": "art-45",
@@ -454,7 +502,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción"
+      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción",
+      "derogado": false
     },
     {
       "id": "art-46",
@@ -464,7 +513,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción"
+      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción",
+      "derogado": false
     },
     {
       "id": "art-47",
@@ -474,7 +524,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción"
+      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción",
+      "derogado": false
     },
     {
       "id": "art-48",
@@ -484,7 +535,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción"
+      "seccion": "Sección 1.ª Hecho inscribible y personas obligadas a promover la inscripción",
+      "derogado": false
     },
     {
       "id": "art-49",
@@ -494,7 +546,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-50",
@@ -504,7 +557,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-51",
@@ -514,7 +568,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-52",
@@ -524,7 +579,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-53",
@@ -534,7 +590,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-54",
@@ -544,7 +601,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-55",
@@ -554,7 +612,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-56",
@@ -564,7 +623,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-57",
@@ -574,7 +634,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO PRIMERO — Inscripción de nacimiento",
-      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento"
+      "seccion": "Sección 2.ª Contenido de la inscripción de nacimiento",
+      "derogado": false
     },
     {
       "id": "art-58",
@@ -584,7 +645,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO SEGUNDO — Inscripciones relativas al matrimonio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-58-bis",
@@ -594,27 +656,30 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO SEGUNDO — Inscripciones relativas al matrimonio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-59",
       "titulo": "Artículo 59. Inscripción del matrimonio.",
       "archivo": "leyes/ley-20-2011-del-registro-civil/art-59.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO SEGUNDO — Inscripciones relativas al matrimonio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-60",
       "titulo": "Artículo 60. Inscripción del régimen económico del matrimonio.",
       "archivo": "leyes/ley-20-2011-del-registro-civil/art-60.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO SEGUNDO — Inscripciones relativas al matrimonio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-61",
@@ -624,7 +689,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO SEGUNDO — Inscripciones relativas al matrimonio",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-62",
@@ -634,7 +700,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO TERCERO — Inscripción de la defunción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-63",
@@ -644,7 +711,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO TERCERO — Inscripción de la defunción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-64",
@@ -654,7 +722,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO TERCERO — Inscripción de la defunción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-65",
@@ -664,7 +733,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO TERCERO — Inscripción de la defunción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-66",
@@ -674,7 +744,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO TERCERO — Inscripción de la defunción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-67",
@@ -684,7 +755,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO TERCERO — Inscripción de la defunción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-68",
@@ -694,7 +766,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-69",
@@ -704,7 +777,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-70",
@@ -714,7 +788,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-71",
@@ -724,7 +799,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-72",
@@ -734,7 +810,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-73",
@@ -744,17 +821,19 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-74",
       "titulo": "Artículo 74. Inscripción de determinadas representaciones legales.",
       "archivo": "leyes/ley-20-2011-del-registro-civil/art-74.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-75",
@@ -764,7 +843,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-76",
@@ -774,7 +854,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-77",
@@ -784,17 +865,19 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-78",
       "titulo": "Artículo 78. Inscripciones de declaración de ausencia y fallecimiento.",
       "archivo": "leyes/ley-20-2011-del-registro-civil/art-78.md",
-      "historial": false,
+      "historial": true,
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO CUARTO — Otras inscripciones",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-79",
@@ -804,7 +887,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VI — Hechos y actos inscribibles",
       "capitulo": "CAPÍTULO QUINTO — Inscripciones en circunstancias excepcionales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-80",
@@ -814,7 +898,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Publicidad del Registro Civil",
       "capitulo": "CAPÍTULO PRIMERO — Instrumentos de publicidad registral",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-81",
@@ -824,7 +909,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Publicidad del Registro Civil",
       "capitulo": "CAPÍTULO PRIMERO — Instrumentos de publicidad registral",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-82",
@@ -834,7 +920,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Publicidad del Registro Civil",
       "capitulo": "CAPÍTULO PRIMERO — Instrumentos de publicidad registral",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-83",
@@ -844,7 +931,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Publicidad del Registro Civil",
       "capitulo": "CAPÍTULO SEGUNDO — Datos sometidos a régimen de protección especial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-84",
@@ -854,7 +942,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VII — Publicidad del Registro Civil",
       "capitulo": "CAPÍTULO SEGUNDO — Datos sometidos a régimen de protección especial",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-85",
@@ -864,7 +953,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — Régimen de recursos",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-86",
@@ -874,7 +964,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — Régimen de recursos",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-87",
@@ -884,7 +975,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO VIII — Régimen de recursos",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-88",
@@ -894,7 +986,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Los procedimientos registrales",
       "capitulo": "CAPÍTULO PRIMERO — Reglas generales de los procedimientos registrales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-89",
@@ -904,7 +997,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Los procedimientos registrales",
       "capitulo": "CAPÍTULO PRIMERO — Reglas generales de los procedimientos registrales",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-90",
@@ -914,7 +1008,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Los procedimientos registrales",
       "capitulo": "CAPÍTULO SEGUNDO — Rectificación de los asientos del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-91",
@@ -924,7 +1019,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Los procedimientos registrales",
       "capitulo": "CAPÍTULO SEGUNDO — Rectificación de los asientos del Registro Civil",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-92",
@@ -934,7 +1030,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Los procedimientos registrales",
       "capitulo": "CAPÍTULO TERCERO — Declaraciones con valor de simple presunción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-93",
@@ -944,7 +1041,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO IX — Los procedimientos registrales",
       "capitulo": "CAPÍTULO TERCERO — Declaraciones con valor de simple presunción",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-94",
@@ -954,7 +1052,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — Normas de Derecho internacional privado",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-95",
@@ -964,7 +1063,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — Normas de Derecho internacional privado",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-96",
@@ -974,7 +1074,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — Normas de Derecho internacional privado",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-97",
@@ -984,7 +1085,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — Normas de Derecho internacional privado",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-98",
@@ -994,7 +1096,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — Normas de Derecho internacional privado",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-99",
@@ -1004,7 +1107,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — Normas de Derecho internacional privado",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     },
     {
       "id": "art-100",
@@ -1014,7 +1118,8 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
       "libro": "",
       "tituloNorma": "TÍTULO X — Normas de Derecho internacional privado",
       "capitulo": "",
-      "seccion": ""
+      "seccion": "",
+      "derogado": false
     }
   ]
 };

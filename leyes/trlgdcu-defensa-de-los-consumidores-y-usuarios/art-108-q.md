@@ -1,5 +1,15 @@
 # Artículo 108 quáter. Pago del servicio prestado antes del desistimiento.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 108 quáter. Pago del servicio prestado antes del desistimiento.
+
 1. El consumidor que ejerza el derecho de desistimiento solamente estará obligado a pagar, sin demora indebida, los servicios que el empresario haya prestado realmente de conformidad con el contrato a distancia.
 
 El importe que el consumidor deba pagar no podrá rebasar el importe proporcional de la parte ya prestada del servicio comparada con la cobertura total del contrato a distancia, ni ser en ningún caso de tal magnitud que equivalga a una penalización.

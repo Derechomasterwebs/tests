@@ -1,5 +1,15 @@
 # Artículo 803 ter b. Especialidades de la intervención y citación a juicio del tercero afectado.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 803 ter b. Especialidades de la intervención y citación a juicio del tercero afectado.
+
 1. La persona que pueda resultar afectada por el decomiso podrá participar en el proceso penal desde que se hubiera acordado su intervención, aunque esta participación vendrá limitada a los aspectos que afecten directamente a sus bienes, derechos o situación jurídica y no se podrá extender a las cuestiones relacionadas con la responsabilidad penal del encausado.
 
 2. Para la intervención del tercero afectado por el decomiso será preceptiva la asistencia letrada.

@@ -1,5 +1,15 @@
 # Artículo 803 ter l. Demanda de solicitud de decomiso autónomo.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 803 ter l. Demanda de solicitud de decomiso autónomo.
+
 1. La demanda de decomiso autónomo se presentará por escrito que expresará en apartados separados y numerados:
 
 a) Las personas contra las que se dirige la solicitud y sus domicilios.

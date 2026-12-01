@@ -1,5 +1,15 @@
 # Artículo 588 ter d. Solicitud de autorización judicial.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 588 ter d. Solicitud de autorización judicial.
+
 1. La solicitud de autorización judicial deberá contener, además de los requisitos mencionados en el artículo 588 bis b, los siguientes:
 
 a) la identificación del número de abonado, del terminal o de la etiqueta técnica,

@@ -1,5 +1,15 @@
 # Artículo 803 ter e. Objeto.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 803 ter e. Objeto.
+
 1. Podrá ser objeto del procedimiento de decomiso autónomo regulado en el presente Título la acción mediante la cual se solicita el decomiso de bienes, efectos o ganancias, o un valor equivalente a los mismos, cuando no hubiera sido ejercitada con anterioridad, salvo lo dispuesto en el artículo 803 ter p.
 
 2. En particular, será aplicable este procedimiento en los siguientes casos:

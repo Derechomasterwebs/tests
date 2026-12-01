@@ -1,5 +1,15 @@
 # Artículo 803 ter o. Juicio y sentencia.
 
+(Derogado / suprimido del texto consolidado BOE)
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (redacción derogada/modificada aprox. el 2026-12-01 — Nota BOE: Suprimido del texto consolidado del BOE)
+
+# Artículo 803 ter o. Juicio y sentencia.
+
 1. El juicio se desarrollará conforme a lo dispuesto en el artículo 433 de la Ley de Enjuiciamiento Civil y el juez o tribunal resolverá mediante sentencia en el plazo de 20 días desde su finalización, con alguno de los siguientes pronunciamientos:
 
 1.º Estimar la demanda de decomiso y acordar el decomiso definitivo de los bienes.
