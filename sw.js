@@ -3,8 +3,16 @@ const CONTENT_CACHE = 'testmaster-content-v6';
 const META_CACHE = 'testmaster-meta-v6';
 const ACTIVE_CACHES = new Set([CORE_CACHE, CONTENT_CACHE, META_CACHE]);
 
+const ORIGIN = self.location.origin;
 const MANIFEST_SCRIPT_URL = '/offline-manifest.js';
 const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac|vtt)(\?.*)?$/i;
+
+// Concurrencia adaptativa: suave mientras navegas, máxima al minimizar/cerrar
+const ACTIVE_CONCURRENCY = 4;
+const TURBO_CONCURRENCY = 20;
+const ACTIVE_ITEM_DELAY_MS = 40;
+const NAV_YIELD_MS = 2500;
+const PROGRESS_THROTTLE_MS = 350;
 
 const BYPASS_PREFIXES = [
   '/comunity/',
@@ -32,46 +40,83 @@ const EXTERNAL_ASSETS = [
   'https://cdn.jsdelivr.net/npm/marked-katex-extension@5.1.2/lib/index.umd.js'
 ];
 
-const ALLOWED_CDN_ORIGINS = new Set(['https://cdn.jsdelivr.net']);
+const CDN_PREFIX = 'https://cdn.jsdelivr.net/';
 
-// Handles cacheados en memoria para no reabrir CacheStorage en cada petición
+// Instancias cacheadas en RAM para evitar reabrir CacheStorage o crear microtasks innecesarias
+let coreCacheInst = null;
+let contentCacheInst = null;
+let metaCacheInst = null;
 let coreCachePromise = null;
 let contentCachePromise = null;
 let metaCachePromise = null;
 
-// Estado en RAM: null = sin comprobar, false = visitante web normal (bypass total), true = app offline activa
+// Estado en RAM
 let hasOfflineCache = null;
 let isSyncing = false;
+let turboMode = false;
 let pauseSyncUntil = 0;
+let lastProgressBroadcast = 0;
+
+// Sistema de despertar inmediato para escalar de 4 a 20 workers en 0 ms
+let wakeResolvers = [];
+
+function wakeWorkers() {
+  if (wakeResolvers.length === 0) return;
+  const list = wakeResolvers;
+  wakeResolvers = [];
+  for (let i = 0; i < list.length; i++) {
+    list[i]();
+  }
+}
+
+function waitForWake(ms) {
+  return new Promise((resolve) => {
+    const entry = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(() => {
+      const idx = wakeResolvers.indexOf(entry);
+      if (idx !== -1) wakeResolvers.splice(idx, 1);
+      resolve();
+    }, ms);
+    wakeResolvers.push(entry);
+  });
+}
 
 function getCoreCache() {
-  if (!coreCachePromise) coreCachePromise = caches.open(CORE_CACHE);
+  if (coreCacheInst) return Promise.resolve(coreCacheInst);
+  if (!coreCachePromise) {
+    coreCachePromise = caches.open(CORE_CACHE).then((c) => (coreCacheInst = c));
+  }
   return coreCachePromise;
 }
 
 function getContentCache() {
-  if (!contentCachePromise) contentCachePromise = caches.open(CONTENT_CACHE);
+  if (contentCacheInst) return Promise.resolve(contentCacheInst);
+  if (!contentCachePromise) {
+    contentCachePromise = caches.open(CONTENT_CACHE).then((c) => (contentCacheInst = c));
+  }
   return contentCachePromise;
 }
 
 function getMetaCache() {
-  if (!metaCachePromise) metaCachePromise = caches.open(META_CACHE);
+  if (metaCacheInst) return Promise.resolve(metaCacheInst);
+  if (!metaCachePromise) {
+    metaCachePromise = caches.open(META_CACHE).then((c) => (metaCacheInst = c));
+  }
   return metaCachePromise;
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// Clave canónica idéntica a url.origin + url.pathname (evita ignoreSearch: true -> búsqueda O(1))
 function toCanonicalKey(relPath) {
-  const clean = '/' + relPath.replace(/^\/+/, '');
-  const u = new URL(clean, self.location.origin);
+  const clean = relPath.charCodeAt(0) === 47 ? relPath : '/' + relPath.replace(/^\/+/, '');
+  const u = new URL(clean, ORIGIN);
   return u.origin + u.pathname;
 }
 
 function isMarkdownPath(pathname) {
-  return pathname.toLowerCase().endsWith('.md');
+  const len = pathname.length;
+  return len > 3 && pathname.charCodeAt(len - 3) === 46 && pathname.slice(len - 2).toLowerCase() === 'md';
 }
 
 function shouldBypassPath(pathname) {
@@ -84,13 +129,13 @@ function shouldBypassPath(pathname) {
 }
 
 async function getSyncState() {
-  const meta = await getMetaCache();
+  const meta = metaCacheInst || (await getMetaCache());
   const res = await meta.match('/sync-state');
   return res ? await res.json() : null;
 }
 
 async function saveSyncState(stateObj) {
-  const meta = await getMetaCache();
+  const meta = metaCacheInst || (await getMetaCache());
   await meta.put(
     '/sync-state',
     new Response(JSON.stringify(stateObj), {
@@ -110,11 +155,44 @@ async function initOfflineFlag() {
   return hasOfflineCache;
 }
 
-async function broadcastToClients(payload) {
-  const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-  for (const client of clients) {
-    client.postMessage(payload);
-  }
+async function refreshTurboFromClients() {
+  try {
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const hasVisibleWindow = clients.some((c) => c.visibilityState === 'visible');
+    const shouldTurbo = !hasVisibleWindow;
+    if (shouldTurbo !== turboMode) {
+      turboMode = shouldTurbo;
+      if (turboMode) {
+        pauseSyncUntil = 0;
+        wakeWorkers();
+      }
+    }
+  } catch (_) {}
+}
+
+function broadcastToClients(payload) {
+  return self.clients
+    .matchAll({ type: 'window', includeUncontrolled: true })
+    .then((clients) => {
+      for (let i = 0; i < clients.length; i++) {
+        clients[i].postMessage(payload);
+      }
+    })
+    .catch(() => {});
+}
+
+function emitProgressThrottled(currentCached, total, force = false) {
+  const now = Date.now();
+  if (!force && now - lastProgressBroadcast < PROGRESS_THROTTLE_MS) return;
+  lastProgressBroadcast = now;
+  const clamped = Math.min(total, currentCached);
+  const percent = total > 0 ? Math.min(100, Math.round((clamped / total) * 100)) : 100;
+  broadcastToClients({
+    type: 'TM_SYNC_PROGRESS',
+    cached: clamped,
+    total,
+    percent
+  });
 }
 
 async function getManifestHeadSignature() {
@@ -153,7 +231,7 @@ async function fetchRemoteManifest() {
 }
 
 async function precacheExternalAssets() {
-  const coreCache = await getCoreCache();
+  const coreCache = coreCacheInst || (await getCoreCache());
   await Promise.all(
     EXTERNAL_ASSETS.map(async (cdnUrl) => {
       try {
@@ -171,58 +249,82 @@ async function precacheExternalAssets() {
   );
 }
 
-async function downloadPathsCooperatively(items, totalManifestFiles, initialCachedCount, batchSize, delayMs) {
-  const coreCache = await getCoreCache();
-  const contentCache = await getContentCache();
-  let newlyCached = 0;
+// Pool de workers deslizante con escalado instantáneo 4 <-> 20 hilos
+async function downloadWithAdaptivePool(items, totalManifestFiles, initialCachedCount) {
+  if (items.length === 0) return { downloaded: 0, failed: [] };
 
-  for (let i = 0; i < items.length; i += batchSize) {
-    // Ceder el paso inmediatamente si el usuario navega o abre un tema
-    while (Date.now() < pauseSyncUntil) {
-      await sleep(300);
-    }
+  const coreCache = coreCacheInst || (await getCoreCache());
+  const contentCache = contentCacheInst || (await getContentCache());
 
-    const batch = items.slice(i, i + batchSize);
-    await Promise.all(
-      batch.map(async ({ path, isUpdate }) => {
-        const key = toCanonicalKey(path);
-        const targetCache = isMarkdownPath(path) ? contentCache : coreCache;
-        try {
-          const fetchOpts = isUpdate
-            ? { cache: 'no-store', priority: 'low' }
-            : { priority: 'low' };
-          const response = await fetch(key, fetchOpts);
-          if (response && response.ok) {
-            await targetCache.put(key, response);
-            newlyCached++;
-          }
-        } catch (_) {}
-      })
-    );
+  let cursor = 0;
+  let downloaded = 0;
+  const failed = [];
+  const workerCount = Math.min(TURBO_CONCURRENCY, items.length);
 
-    const currentCached = Math.min(totalManifestFiles, initialCachedCount + newlyCached);
-    const percent = totalManifestFiles > 0
-      ? Math.min(100, Math.round((currentCached / totalManifestFiles) * 100))
-      : 100;
+  async function worker(workerId) {
+    while (true) {
+      if (!self.navigator.onLine) {
+        wakeWorkers();
+        return;
+      }
 
-    if (newlyCached % 40 === 0 || i + batchSize >= items.length) {
-      await broadcastToClients({
-        type: 'TM_SYNC_PROGRESS',
-        cached: currentCached,
-        total: totalManifestFiles,
-        percent
-      });
-    }
+      if (!turboMode) {
+        if (workerId >= ACTIVE_CONCURRENCY) {
+          await waitForWake(500);
+          if (cursor >= items.length) return;
+          continue;
+        }
+        while (!turboMode && Date.now() < pauseSyncUntil) {
+          await waitForWake(250);
+        }
+      }
 
-    if (delayMs > 0 && i + batchSize < items.length) {
-      await sleep(delayMs);
+      const idx = cursor++;
+      if (idx >= items.length) {
+        wakeWorkers();
+        return;
+      }
+
+      const item = items[idx];
+      const key = toCanonicalKey(item.path);
+      const targetCache = isMarkdownPath(item.path) ? contentCache : coreCache;
+
+      let ok = false;
+      try {
+        const fetchOpts = item.isUpdate
+          ? { cache: 'no-store', priority: turboMode ? 'high' : 'low' }
+          : { priority: turboMode ? 'high' : 'low' };
+        const response = await fetch(key, fetchOpts);
+        if (response && response.status === 200) {
+          await targetCache.put(key, response);
+          ok = true;
+        }
+      } catch (_) {}
+
+      if (ok) {
+        downloaded++;
+        emitProgressThrottled(initialCachedCount + downloaded, totalManifestFiles, false);
+      } else {
+        failed.push(item);
+      }
+
+      if (!turboMode && ACTIVE_ITEM_DELAY_MS > 0 && cursor < items.length) {
+        await waitForWake(ACTIVE_ITEM_DELAY_MS);
+      }
     }
   }
 
-  return newlyCached;
+  const workers = new Array(workerCount);
+  for (let w = 0; w < workerCount; w++) {
+    workers[w] = worker(w);
+  }
+  await Promise.all(workers);
+
+  emitProgressThrottled(initialCachedCount + downloaded, totalManifestFiles, true);
+  return { downloaded, failed };
 }
 
-// Instalación y activación INSTANTÁNEAS (< 10 ms): NUNCA descargan archivos aquí
+// Instalación y activación instantáneas (< 10 ms)
 self.addEventListener('install', () => {
   self.skipWaiting();
 });
@@ -232,9 +334,7 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const keys = await caches.keys();
       await Promise.all(
-        keys
-          .filter((k) => !ACTIVE_CACHES.has(k))
-          .map((k) => caches.delete(k))
+        keys.filter((k) => !ACTIVE_CACHES.has(k)).map((k) => caches.delete(k))
       );
       await initOfflineFlag();
       await self.clients.claim();
@@ -245,15 +345,16 @@ self.addEventListener('activate', (event) => {
 async function syncPortalFiles(notifyChanges = true, force = false) {
   if (isSyncing) return { status: 'busy' };
   if (!self.navigator.onLine) {
-    await broadcastToClients({ type: 'TM_SYNC_OFFLINE' });
+    broadcastToClients({ type: 'TM_SYNC_OFFLINE' });
     return { status: 'offline' };
   }
 
   isSyncing = true;
   try {
+    await refreshTurboFromClients();
     let state = await getSyncState();
+    const wasCompletedBefore = Boolean(state && state.completed);
 
-    // Activar bandera offline la primera vez que la app instalada pide sincronizar
     if (!state || !state.enabled) {
       state = {
         enabled: true,
@@ -269,11 +370,11 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
       hasOfflineCache = true;
     }
 
-    // Vía ultrarrápida (~20 ms): si ya está al 100% y el HEAD de offline-manifest.js no cambió, salir ya
+    // Vía ultrarrápida (~20 ms): si ya está al 100% y el HEAD no cambió, salir sin descargar nada
     const headSig = await getManifestHeadSignature();
     if (!force && state.completed && headSig && state.headSig === headSig) {
       const syncTimestamp = new Date().toISOString();
-      await broadcastToClients({
+      broadcastToClients({
         type: 'TM_SYNC_DONE',
         timestamp: syncTimestamp,
         updatedCount: 0,
@@ -286,7 +387,7 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
 
     const remoteManifest = await fetchRemoteManifest();
     if (!remoteManifest || !remoteManifest.files) {
-      await broadcastToClients({ type: 'TM_SYNC_ERROR' });
+      broadcastToClients({ type: 'TM_SYNC_ERROR' });
       return { status: 'error' };
     }
 
@@ -295,28 +396,31 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     const remoteFiles = remoteManifest.files || {};
     const localFiles = state.files || {};
     const allPaths = Object.keys(remoteFiles);
-    const totalManifestFiles = allPaths.length;
 
-    // Solo inspeccionamos CacheStorage si la descarga anterior quedó a medias (reemplaza el escaneo en cada ciclo)
+    // Inspeccionar CacheStorage solo si la descarga anterior quedó incompleta
     let existingKeys = null;
     if (!state.completed) {
       const [coreKeys, contentKeys] = await Promise.all([
-        (await getCoreCache()).keys(),
-        (await getContentCache()).keys()
+        (coreCacheInst || (await getCoreCache())).keys(),
+        (contentCacheInst || (await getContentCache())).keys()
       ]);
       existingKeys = new Set();
-      for (const r of coreKeys) existingKeys.add(r.url);
-      for (const r of contentKeys) existingKeys.add(r.url);
+      for (let i = 0; i < coreKeys.length; i++) existingKeys.add(coreKeys[i].url);
+      for (let i = 0; i < contentKeys.length; i++) existingKeys.add(contentKeys[i].url);
     }
 
     const coreToDownload = [];
     const contentToDownload = [];
     const changedStudyItems = [];
+    let eligibleTotal = 0;
 
-    for (const path of allPaths) {
+    for (let i = 0; i < allPaths.length; i++) {
+      const path = allPaths[i];
+      const normalized = path.charCodeAt(0) === 47 ? path : '/' + path.replace(/^\/+/, '');
+      if (shouldBypassPath(normalized)) continue;
+
+      eligibleTotal++;
       const info = remoteFiles[path];
-      if (shouldBypassPath('/' + path.replace(/^\/+/, ''))) continue;
-
       const localInfo = localFiles[path];
       const canonical = toCanonicalKey(path);
       const isHashChanged = Boolean(localInfo && localInfo.hash !== info.hash);
@@ -331,7 +435,7 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
         }
 
         if (
-          state.completed &&
+          wasCompletedBefore &&
           (isHashChanged || !localInfo) &&
           info.url &&
           (info.type === 'apuntes' || info.type === 'leyes')
@@ -346,109 +450,119 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
       }
     }
 
-    // Limpiar archivos eliminados del repositorio
-    const coreCache = await getCoreCache();
-    const contentCache = await getContentCache();
+    // Limpiar en paralelo los archivos eliminados del repositorio
+    const coreCache = coreCacheInst || (await getCoreCache());
+    const contentCache = contentCacheInst || (await getContentCache());
+    const deletions = [];
     for (const oldPath of Object.keys(localFiles)) {
       if (!remoteFiles[oldPath]) {
         const key = toCanonicalKey(oldPath);
         const target = isMarkdownPath(oldPath) ? contentCache : coreCache;
-        await target.delete(key);
+        deletions.push(target.delete(key));
       }
+    }
+    if (deletions.length > 0) {
+      await Promise.all(deletions);
     }
 
     const totalToDownload = coreToDownload.length + contentToDownload.length;
-    let currentBase = Math.max(0, totalManifestFiles - totalToDownload);
+    let currentCached = Math.max(0, eligibleTotal - totalToDownload);
+    let allFailed = [];
 
-    // Fase 1: bajar núcleo (HTML, JS, CSS, iconos) primero para que la app responda offline en ~1 segundo
+    // Fase 1: núcleo primero (HTML, JS, CSS, iconos)
     if (coreToDownload.length > 0) {
-      const doneCore = await downloadPathsCooperatively(
-        coreToDownload,
-        totalManifestFiles,
-        currentBase,
-        6,
-        50
-      );
-      currentBase += doneCore;
+      const rCore = await downloadWithAdaptivePool(coreToDownload, eligibleTotal, currentCached);
+      currentCached += rCore.downloaded;
+      if (rCore.failed.length > 0) allFailed = allFailed.concat(rCore.failed);
     }
 
-    // Fase 2: bajar los Markdown en segundo plano muy suave (lotes de 4, pausa de 150 ms)
-    if (contentToDownload.length > 0) {
-      const doneContent = await downloadPathsCooperatively(
-        contentToDownload,
-        totalManifestFiles,
-        currentBase,
-        4,
-        150
-      );
-      currentBase += doneContent;
+    // Fase 2: archivos Markdown (apuntes y BOE)
+    if (contentToDownload.length > 0 && self.navigator.onLine) {
+      const rContent = await downloadWithAdaptivePool(contentToDownload, eligibleTotal, currentCached);
+      currentCached += rContent.downloaded;
+      if (rContent.failed.length > 0) allFailed = allFailed.concat(rContent.failed);
     }
 
-    const completedNow = currentBase >= totalManifestFiles;
+    // Reintento rápido único si hubo algún fallo puntual de red
+    if (allFailed.length > 0 && allFailed.length <= 60 && self.navigator.onLine) {
+      const rRetry = await downloadWithAdaptivePool(allFailed, eligibleTotal, currentCached);
+      currentCached += rRetry.downloaded;
+      allFailed = rRetry.failed;
+    }
+
+    const completedNow = allFailed.length === 0 && currentCached >= eligibleTotal;
     await saveSyncState({
       enabled: true,
       completed: completedNow,
       headSig: completedNow ? headSig : null,
-      totalFiles: totalManifestFiles,
-      cachedCount: currentBase,
+      totalFiles: eligibleTotal,
+      cachedCount: Math.min(eligibleTotal, currentCached),
       files: remoteFiles
     });
 
-    if (
-      notifyChanges &&
-      changedStudyItems.length > 0 &&
-      self.Notification &&
-      Notification.permission === 'granted'
-    ) {
-      const hasLeyes = changedStudyItems.some((i) => i.type === 'leyes');
-      const hasApuntes = changedStudyItems.some((i) => i.type === 'apuntes');
+    // Notificaciones nativas
+    if (notifyChanges && self.Notification && Notification.permission === 'granted') {
+      if (!wasCompletedBefore && completedNow) {
+        // Primera descarga completa al 100%
+        await self.registration.showNotification('bcloud portal listo sin conexión', {
+          body: `Descarga completada al 100% (${eligibleTotal} archivos). Ya puedes estudiar en modo avión.`,
+          icon: '/icons/android/launchericon-192x192.png',
+          badge: '/icons/android/launchericon-192x192.png',
+          tag: 'testmaster-offline-ready',
+          data: { url: '/index.html' }
+        });
+      } else if (changedStudyItems.length > 0) {
+        // Actualización de apuntes o reformas del BOE
+        const hasLeyes = changedStudyItems.some((i) => i.type === 'leyes');
+        const hasApuntes = changedStudyItems.some((i) => i.type === 'apuntes');
 
-      let title = 'Actualización en TestMaster';
-      if (hasLeyes && hasApuntes) title = 'Apuntes y Leyes actualizados';
-      else if (hasLeyes) title = 'Legislación (BOE) actualizada';
-      else if (hasApuntes) title = 'Nuevos cambios en Apuntes';
+        let title = 'Actualización en bcloud portal';
+        if (hasLeyes && hasApuntes) title = 'Apuntes y Leyes actualizados';
+        else if (hasLeyes) title = 'Legislación (BOE) actualizada';
+        else if (hasApuntes) title = 'Nuevos cambios en Apuntes';
 
-      const firstItem = changedStudyItems[0];
-      const names = changedStudyItems
-        .slice(0, 2)
-        .map((i) => i.label)
-        .join(' · ');
-      const extra = changedStudyItems.length > 2 ? ` (+${changedStudyItems.length - 2} más)` : '';
+        const firstItem = changedStudyItems[0];
+        const names = changedStudyItems
+          .slice(0, 2)
+          .map((i) => i.label)
+          .join(' · ');
+        const extra = changedStudyItems.length > 2 ? ` (+${changedStudyItems.length - 2} más)` : '';
 
-      await self.registration.showNotification(title, {
-        body: `${names}${extra}\nPulsa para abrir directamente.`,
-        icon: '/icons/android/launchericon-192x192.png',
-        badge: '/icons/android/launchericon-192x192.png',
-        tag: 'testmaster-content-update',
-        data: { url: firstItem.url }
-      });
+        await self.registration.showNotification(title, {
+          body: `${names}${extra}\nPulsa para abrir directamente.`,
+          icon: '/icons/android/launchericon-192x192.png',
+          badge: '/icons/android/launchericon-192x192.png',
+          tag: 'testmaster-content-update',
+          data: { url: firstItem.url }
+        });
+      }
     }
 
-    const finalPct = totalManifestFiles > 0
-      ? Math.min(100, Math.round((currentBase / totalManifestFiles) * 100))
+    const finalPct = eligibleTotal > 0
+      ? Math.min(100, Math.round((currentCached / eligibleTotal) * 100))
       : 100;
     const syncTimestamp = new Date().toISOString();
 
-    await broadcastToClients({
+    broadcastToClients({
       type: 'TM_SYNC_DONE',
       timestamp: syncTimestamp,
-      updatedCount: totalToDownload,
-      cached: currentBase,
-      total: totalManifestFiles,
+      updatedCount: totalToDownload - allFailed.length,
+      cached: Math.min(eligibleTotal, currentCached),
+      total: eligibleTotal,
       percent: finalPct
     });
 
     return { status: 'ok', timestamp: syncTimestamp };
   } catch (err) {
     console.error('[SW] Error en syncPortalFiles:', err);
-    await broadcastToClients({ type: 'TM_SYNC_ERROR' });
+    broadcastToClients({ type: 'TM_SYNC_ERROR' });
     return { status: 'error' };
   } finally {
     isSyncing = false;
   }
 }
 
-async function handleCachedFetch(req, url, isSameOrigin) {
+async function handleCachedFetch(req, cleanPath, isSameOrigin) {
   const enabled = await initOfflineFlag();
   if (!enabled) {
     return fetch(req);
@@ -458,28 +572,29 @@ async function handleCachedFetch(req, url, isSameOrigin) {
   let exactKey;
 
   if (isSameOrigin) {
-    const cleanPath = url.pathname === '/' ? '/index.html' : url.pathname;
-    exactKey = url.origin + cleanPath;
-    targetCache = isMarkdownPath(cleanPath) ? await getContentCache() : await getCoreCache();
+    exactKey = ORIGIN + cleanPath;
+    targetCache = isMarkdownPath(cleanPath)
+      ? contentCacheInst || (await getContentCache())
+      : coreCacheInst || (await getCoreCache());
   } else {
     exactKey = req.url;
-    targetCache = await getCoreCache();
+    targetCache = coreCacheInst || (await getCoreCache());
   }
 
-  // Búsqueda exacta O(1) sin ignoreSearch
+  // Búsqueda O(1) directa por clave canónica
   const cached = await targetCache.match(exactKey);
   if (cached) return cached;
 
   try {
     const netRes = await fetch(req);
-    if (netRes && (netRes.ok || netRes.type === 'opaque')) {
-      // Guardar en segundo plano sin retrasar la respuesta al navegador
+    if (netRes && (netRes.status === 200 || netRes.type === 'opaque')) {
       targetCache.put(exactKey, netRes.clone()).catch(() => {});
     }
     return netRes;
   } catch (err) {
     if (isSameOrigin && req.mode === 'navigate') {
-      const fallback = await (await getCoreCache()).match(self.location.origin + '/index.html');
+      const core = coreCacheInst || (await getCoreCache());
+      const fallback = await core.match(ORIGIN + '/index.html');
       if (fallback) return fallback;
     }
     throw err;
@@ -490,33 +605,65 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Visitante web normal sin modo offline activado -> bypass síncrono con 0 ms de sobrecarga
+  // Visitante web normal -> bypass síncrono con 0 ms de sobrecarga
   if (hasOfflineCache === false && self.navigator.onLine) return;
 
-  const url = new URL(req.url);
-  const isSameOrigin = url.origin === self.location.origin;
-  const isAllowedCdn = ALLOWED_CDN_ORIGINS.has(url.origin);
+  const rawUrl = req.url;
+  const isSameOrigin = rawUrl.startsWith(ORIGIN) && (rawUrl.length === ORIGIN.length || rawUrl.charCodeAt(ORIGIN.length) === 47);
+  const isAllowedCdn = !isSameOrigin && rawUrl.startsWith(CDN_PREFIX);
 
+  // Fast-path: no construir objeto URL para dominios de terceros
   if (!isSameOrigin && !isAllowedCdn) return;
-  if (isSameOrigin && shouldBypassPath(url.pathname)) return;
 
-  // Prioridad absoluta al usuario si la sincronización sigue en marcha
-  if (isSyncing) {
-    pauseSyncUntil = Date.now() + 3000;
+  let cleanPath = '';
+  if (isSameOrigin) {
+    const qIdx = rawUrl.indexOf('?', ORIGIN.length);
+    const hIdx = rawUrl.indexOf('#', ORIGIN.length);
+    let endIdx = rawUrl.length;
+    if (qIdx !== -1 && qIdx < endIdx) endIdx = qIdx;
+    if (hIdx !== -1 && hIdx < endIdx) endIdx = hIdx;
+    cleanPath = rawUrl.slice(ORIGIN.length, endIdx) || '/';
+    if (cleanPath === '/') cleanPath = '/index.html';
+
+    if (shouldBypassPath(cleanPath)) return;
   }
 
-  event.respondWith(handleCachedFetch(req, url, isSameOrigin));
+  // Si el usuario navega activamente mientras descarga, cedemos el paso al instante
+  if (isSyncing && !turboMode) {
+    pauseSyncUntil = Date.now() + NAV_YIELD_MS;
+  }
+
+  event.respondWith(handleCachedFetch(req, cleanPath, isSameOrigin));
 });
 
 self.addEventListener('message', (event) => {
-  if (!event.data) return;
-  if (event.data.type === 'TM_CHECK_UPDATES') {
-    event.waitUntil(syncPortalFiles(true, Boolean(event.data.force)));
+  const data = event.data;
+  if (!data) return;
+
+  if (data.type === 'TM_CHECK_UPDATES') {
+    if (typeof data.turbo === 'boolean') {
+      turboMode = data.turbo;
+      if (turboMode) {
+        pauseSyncUntil = 0;
+        wakeWorkers();
+      }
+    }
+    event.waitUntil(syncPortalFiles(true, Boolean(data.force)));
+  } else if (data.type === 'TM_SET_TURBO') {
+    turboMode = Boolean(data.enabled);
+    if (turboMode) {
+      pauseSyncUntil = 0;
+      wakeWorkers();
+      if (data.ensureSync && !isSyncing) {
+        event.waitUntil(syncPortalFiles(true, false));
+      }
+    }
   }
 });
 
 self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'testmaster-bg-sync') {
+    turboMode = true;
     event.waitUntil(syncPortalFiles(true, false));
   }
 });
