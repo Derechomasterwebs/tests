@@ -381,6 +381,12 @@
       const esc = window.SistemSearch.escapeHtml;
       const snippetHtml = window.SistemSearch.formatSnippet(doc.text || doc.title, highlightTerms);
 
+      const rawQ = searchInput.value.trim();
+      const sep = doc.url.includes("?") ? "&" : "?";
+      const targetUrl = isLaw
+        ? `${doc.url}${sep}from=search&q=${encodeURIComponent(rawQ)}${activeScope !== "all" ? `&scope=${encodeURIComponent(activeScope)}` : ""}`
+        : doc.url;
+
       const card = document.createElement("article");
       card.className = isLaw ? "result-card law-card" : "result-card";
 
@@ -400,7 +406,7 @@
         <div class="result-header">
           <span class="result-asig">${esc(doc.groupName)}</span>
           ${badgesExtra}
-          <a href="${doc.url}" class="result-title">${esc(doc.title)}</a>
+          <a href="${targetUrl}" class="result-title">${esc(doc.title)}</a>
           <span class="result-score">${scoreText}</span>
         </div>
         <div class="result-section-crumb">${esc(crumbText)}</div>
@@ -409,7 +415,7 @@
           <button type="button" class="btn-action" onclick="copiarTextoPlano(this)">
             📋 Copiar extracto
           </button>
-          <a href="${doc.url}" class="link-viewer">${isLaw ? "Ver artículo en visor BOE →" : "Abrir tema completo →"}</a>
+          <a href="${targetUrl}" class="link-viewer">${isLaw ? "Ver artículo en visor BOE →" : "Abrir tema completo →"}</a>
         </div>
       `;
       return card;
@@ -511,6 +517,12 @@
         searchInput.focus();
 
         const urlParams = new URLSearchParams(window.location.search);
+        const scopeInicial = urlParams.get("scope");
+        if (scopeInicial && ["all", "notes", "laws"].includes(scopeInicial)) {
+          activeScope = scopeInicial;
+          scopeButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-scope") === activeScope));
+        }
+
         const queryInicial = urlParams.get("q");
         if (queryInicial && queryInicial.trim()) {
           searchInput.value = queryInicial.trim();
