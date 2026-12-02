@@ -69,6 +69,9 @@
 
   const SYNC_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutos entre comprobaciones automáticas
   let deferredInstallPrompt = null;
+  let realOnline = navigator.onLine;
+  let pingInFlight = null;
+  let badgeApi = null;
 
   async function initServiceWorker() {
     if (!('serviceWorker' in navigator)) return null;
@@ -119,6 +122,32 @@
         : 'App · Sin conexión';
   }
 
+  // Ping real contra el servidor (HEAD sin caché; sw.js ignora HEAD y /offline-manifest.js)
+  function checkRealConnectivity() {
+    if (pingInFlight) return pingInFlight;
+
+    pingInFlight = (async () => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
+      try {
+        const res = await fetch(`/offline-manifest.js?ping=${Date.now()}`, {
+          method: 'HEAD',
+          cache: 'no-store',
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        return res.ok;
+      } catch (_) {
+        clearTimeout(timer);
+        return false;
+      } finally {
+        pingInFlight = null;
+      }
+    })();
+
+    return pingInFlight;
+  }
+
   function setSwTurboMode(enabled, ensureSync = false) {
     if (!('serviceWorker' in navigator)) return;
     const target = navigator.serviceWorker.controller;
@@ -130,7 +159,7 @@
   async function triggerUpdateCheck(force = false, bypassCooldown = false) {
     if (!isStandalone || !('serviceWorker' in navigator)) return;
     if (!force && !bypassCooldown && document.hidden) return;
-    if (!navigator.onLine) return;
+    if (!force && !realOnline) return;
 
     const savedPct = localStorage.getItem('tm_last_sync_pct');
     const lastCheck = Number(sessionStorage.getItem('tm_last_check_ts') || '0');
@@ -152,33 +181,81 @@
     } catch (_) {}
   }
 
+  async function verifyAndRecoverNetwork(triggerSyncOnRecover = true) {
+    if (!isStandalone || document.hidden) return realOnline;
+
+    const isUp = await checkRealConnectivity();
+    const wasOffline = !realOnline;
+    realOnline = isUp;
+
+    if (!isUp) {
+      if (!wasOffline && badgeApi) {
+        badgeApi.setState(formatOfflineBadge(), 'offline', false, 4000);
+      }
+      return false;
+    }
+
+    if (wasOffline) {
+      if (badgeApi) {
+        const saved = localStorage.getItem('tm_last_sync_str');
+        const pct = localStorage.getItem('tm_last_sync_pct') || '100';
+        badgeApi.setState(
+          saved ? `App · Conectado (${pct}% · Act. ${saved})` : 'App · Conectado',
+          'normal',
+          false,
+          2800
+        );
+      }
+      if (triggerSyncOnRecover) {
+        triggerUpdateCheck(false, true);
+      }
+    }
+    return true;
+  }
+
   function mountDiscreetStatusBadge() {
     const style = document.createElement('style');
     style.textContent = `
       #tm-pwa-status {
         position: fixed;
-        top: 8px;
+        top: 6px;
         left: 50%;
-        transform: translateX(-50%);
+        transform: translate(-50%, -140%);
+        opacity: 0;
+        pointer-events: none;
         z-index: 9990;
         font-family: system-ui, -apple-system, sans-serif;
         font-size: 11px;
         line-height: 1.2;
         color: #555;
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(6px);
-        padding: 4px 10px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        padding: 4px 11px;
         border-radius: 999px;
-        border: 1px solid rgba(0, 0, 0, 0.09);
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-        opacity: 0.85;
-        transition: opacity 0.2s ease;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        transition: transform 0.22s ease, opacity 0.22s ease;
         user-select: none;
         cursor: pointer;
         white-space: nowrap;
       }
-      #tm-pwa-status:hover {
+      #tm-pwa-status.tm-visible {
+        transform: translate(-50%, 0);
+        opacity: 0.92;
+        pointer-events: auto;
+      }
+      #tm-pwa-status.tm-visible:hover {
         opacity: 1;
+      }
+      #tm-pwa-status.tm-offline {
+        background: rgba(254, 243, 199, 0.95);
+        color: #92400e;
+        border-color: rgba(217, 119, 6, 0.3);
+      }
+      #tm-pwa-status.tm-error {
+        background: rgba(254, 226, 226, 0.95);
+        color: #991b1b;
+        border-color: rgba(220, 38, 38, 0.3);
       }
       @media print {
         #tm-pwa-status { display: none !important; }
@@ -190,30 +267,97 @@
     badge.id = 'tm-pwa-status';
     badge.title = 'Clic para comprobar actualizaciones de apuntes y leyes ahora';
 
+    let pinnedMode = false; // true = descarga en curso o error; false = se oculta tras holdMs
+    let hideTimer = null;
+    let hoverZoneActive = false;
+    let hoveringBadge = false;
+
+    function scheduleHide(delayMs) {
+      if (hideTimer) clearTimeout(hideTimer);
+      if (pinnedMode || hoverZoneActive || hoveringBadge) return;
+      hideTimer = setTimeout(() => {
+        if (!pinnedMode && !hoverZoneActive && !hoveringBadge) {
+          badge.classList.remove('tm-visible');
+        }
+      }, delayMs);
+    }
+
+    function setState(text, mode = 'normal', pin = false, holdMs = 3000, silent = false) {
+      const wasPinned = pinnedMode;
+      pinnedMode = pin;
+      badge.textContent = text;
+      badge.classList.remove('tm-offline', 'tm-error');
+      if (mode === 'offline') badge.classList.add('tm-offline');
+      if (mode === 'error') badge.classList.add('tm-error');
+
+      // Si es una comprobación silenciosa sin cambios y estaba oculto, no molestar
+      if (silent && !wasPinned && !pin && !hoverZoneActive && !hoveringBadge) {
+        return;
+      }
+
+      if (hideTimer) clearTimeout(hideTimer);
+      badge.classList.add('tm-visible');
+      if (!pin) {
+        scheduleHide(holdMs);
+      }
+    }
+
+    badge.addEventListener('mouseenter', () => {
+      hoveringBadge = true;
+      if (hideTimer) clearTimeout(hideTimer);
+      badge.classList.add('tm-visible');
+    });
+
+    badge.addEventListener('mouseleave', () => {
+      hoveringBadge = false;
+      scheduleHide(500);
+    });
+
+    // Reaparece suavemente al acercar el ratón al borde superior sin tapar controles al estudiar
+    document.addEventListener(
+      'mousemove',
+      (e) => {
+        if (e.clientY <= 28) {
+          if (!hoverZoneActive) {
+            hoverZoneActive = true;
+            if (hideTimer) clearTimeout(hideTimer);
+            badge.classList.add('tm-visible');
+          }
+        } else if (hoverZoneActive && e.clientY > 44) {
+          hoverZoneActive = false;
+          scheduleHide(500);
+        }
+      },
+      { passive: true }
+    );
+
     const savedTime = localStorage.getItem('tm_last_sync_str');
     const savedPct = localStorage.getItem('tm_last_sync_pct');
     if (!navigator.onLine) {
-      badge.textContent = formatOfflineBadge();
+      setState(formatOfflineBadge(), 'offline', false, 4000);
     } else if (savedTime && savedPct) {
-      badge.textContent = `App · ${savedPct}% offline · Act. ${savedTime}`;
+      setState(`App · ${savedPct}% offline · Act. ${savedTime}`, 'normal', false, 2200);
     } else {
-      badge.textContent = 'App · Preparando offline...';
+      setState('App · Preparando offline...', 'normal', true);
     }
 
-    badge.addEventListener('click', () => {
+    badge.addEventListener('click', async () => {
       if ('Notification' in window && Notification.permission === 'default') {
         Notification.requestPermission();
       }
-      if (!navigator.onLine) {
-        badge.textContent = formatOfflineBadge();
+      setState('App · Comprobando conexión...', 'normal', true);
+      const ok = await checkRealConnectivity();
+      realOnline = ok;
+      if (!ok) {
+        setState(formatOfflineBadge(), 'offline', false, 4000);
         return;
       }
-      badge.textContent = 'App · Comprobando cambios...';
+      setState('App · Comprobando cambios...', 'normal', true);
       triggerUpdateCheck(true, true);
     });
 
     document.body.appendChild(badge);
-    return badge;
+    return { badge, setState };
   }
 
   function mountInstallButton() {
@@ -277,7 +421,8 @@
   // Montar interfaz ligera sin bloquear la carga inicial
   window.addEventListener('DOMContentLoaded', () => {
     if (isStandalone) {
-      const badge = mountDiscreetStatusBadge();
+      badgeApi = mountDiscreetStatusBadge();
+      const { badge, setState } = badgeApi;
       let reconnectTimer = null;
 
       if ('serviceWorker' in navigator) {
@@ -286,54 +431,84 @@
           if (!data) return;
 
           if (data.type === 'TM_SYNC_PROGRESS') {
-            badge.textContent = `App · Descargando ${data.percent}% (${data.cached}/${data.total})`;
+            setState(
+              `App · Descargando ${data.percent}% (${data.cached}/${data.total})`,
+              'normal',
+              true
+            );
             badge.title = `${data.cached} de ${data.total} archivos guardados en local`;
           } else if (data.type === 'TM_SYNC_DONE') {
+            realOnline = true;
             const formatted = formatSyncDate(data.timestamp);
             const pct = typeof data.percent === 'number' ? data.percent : 100;
             localStorage.setItem('tm_last_sync_str', formatted);
             localStorage.setItem('tm_last_sync_pct', String(pct));
-            const suffix = data.updatedCount > 0 ? ` (+${data.updatedCount})` : '';
-            badge.textContent = `App · ${pct}% offline · Act. ${formatted}${suffix}`;
+            const hasUpdates = data.updatedCount > 0;
+            const suffix = hasUpdates ? ` (+${data.updatedCount})` : '';
+            setState(
+              `App · ${pct}% offline · Act. ${formatted}${suffix}`,
+              'normal',
+              false,
+              3000,
+              !hasUpdates // Si no hubo cambios y estaba oculto, actualiza el texto sin bajar el cartel
+            );
             badge.title = `${data.cached}/${data.total} archivos listos sin conexión. Clic para buscar cambios.`;
           } else if (data.type === 'TM_SYNC_OFFLINE') {
+            realOnline = false;
             if (typeof data.percent === 'number') {
               localStorage.setItem('tm_last_sync_pct', String(data.percent));
             }
-            badge.textContent = formatOfflineBadge();
+            setState(formatOfflineBadge(), 'offline', false, 4000);
           } else if (data.type === 'TM_SYNC_ERROR') {
-            badge.textContent = navigator.onLine
-              ? 'App · Error al sincronizar (clic para reintentar)'
-              : formatOfflineBadge();
+            verifyAndRecoverNetwork(false).then((isUp) => {
+              if (isUp) {
+                setState('App · Error al sincronizar (clic para reintentar)', 'error', true);
+              }
+            });
           }
         });
       }
 
-      // Transiciones de red suaves sin recargar la página (margen de 2.5s anti lie-fi)
+      // Transiciones de red suaves + ping real periódico anti lie-fi
       window.addEventListener('offline', () => {
         if (reconnectTimer) clearTimeout(reconnectTimer);
-        badge.textContent = formatOfflineBadge();
+        realOnline = false;
+        setState(formatOfflineBadge(), 'offline', false, 4000);
       });
 
       window.addEventListener('online', () => {
         if (reconnectTimer) clearTimeout(reconnectTimer);
-        badge.textContent = 'App · Reconectando...';
+        setState('App · Reconectando...', 'normal', true);
         reconnectTimer = setTimeout(() => {
-          if (navigator.onLine) {
-            triggerUpdateCheck(false, true);
-          }
-        }, 2500);
+          verifyAndRecoverNetwork(true);
+        }, 1800);
       });
+
+      // Latido real cada 20 s si está sin conexión (recuperación automática) y cada 60 s si está online
+      setInterval(() => {
+        if (!document.hidden && !realOnline) {
+          verifyAndRecoverNetwork(true);
+        }
+      }, 20000);
+
+      setInterval(() => {
+        if (!document.hidden && realOnline) {
+          verifyAndRecoverNetwork(false);
+        }
+      }, 60000);
 
       // Modo turbo automático al minimizar, cambiar de ventana o cerrar la app
       document.addEventListener('visibilitychange', () => {
         const pending = localStorage.getItem('tm_last_sync_pct') !== '100';
-        setSwTurboMode(document.hidden, document.hidden && pending && navigator.onLine);
+        setSwTurboMode(document.hidden, document.hidden && pending && realOnline);
+        if (!document.hidden) {
+          verifyAndRecoverNetwork(true);
+        }
       });
 
       window.addEventListener('pagehide', () => {
         const pending = localStorage.getItem('tm_last_sync_pct') !== '100';
-        setSwTurboMode(true, pending && navigator.onLine);
+        setSwTurboMode(true, pending && realOnline);
       });
 
       // Pedir permiso de notificaciones solo tras el primer gesto del usuario
@@ -356,8 +531,13 @@
     setTimeout(async () => {
       await initServiceWorker();
       if (isStandalone) {
-        setTimeout(() => triggerUpdateCheck(false, false), 1500);
-        setInterval(() => triggerUpdateCheck(false, false), SYNC_COOLDOWN_MS);
+        const isUp = await verifyAndRecoverNetwork(false);
+        if (isUp) {
+          setTimeout(() => triggerUpdateCheck(false, false), 1500);
+        }
+        setInterval(() => {
+          if (realOnline) triggerUpdateCheck(false, false);
+        }, SYNC_COOLDOWN_MS);
       }
     }, isStandalone ? 200 : 1200);
   });
