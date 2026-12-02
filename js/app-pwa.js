@@ -63,15 +63,24 @@
     document.referrer.includes('android-app://') ||
     typeof window.Windows !== 'undefined';
 
+  const isIndexPage =
+    window.location.pathname === '/' ||
+    window.location.pathname === '/index.html' ||
+    window.location.pathname.endsWith('/index.html');
+
   const isWindows = /Windows NT/i.test(navigator.userAgent);
   const isAndroid = /Android/i.test(navigator.userAgent);
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
   const SYNC_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutos entre comprobaciones automáticas
+  const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
+  const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
   let deferredInstallPrompt = null;
   let realOnline = navigator.onLine;
   let pingInFlight = null;
   let badgeApi = null;
+  let notifCenterApi = null;
 
   async function initServiceWorker() {
     if (!('serviceWorker' in navigator)) return null;
@@ -79,7 +88,6 @@
       const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
 
       if (isStandalone) {
-        // Evita que el sistema limpie la caché offline si escasea espacio en disco
         if (navigator.storage && navigator.storage.persist) {
           navigator.storage.persist().catch(() => {});
         }
@@ -103,6 +111,15 @@
     }
   }
 
+  async function postToSw(payload) {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const target = navigator.serviceWorker.controller || reg.active;
+      if (target) target.postMessage(payload);
+    } catch (_) {}
+  }
+
   function formatSyncDate(isoString) {
     const d = isoString ? new Date(isoString) : new Date();
     const dia = String(d.getDate()).padStart(2, '0');
@@ -110,6 +127,19 @@
     const hora = String(d.getHours()).padStart(2, '0');
     const min = String(d.getMinutes()).padStart(2, '0');
     return `${dia}/${mes} ${hora}:${min}`;
+  }
+
+  function formatRelativeTime(ts) {
+    const diffMs = Date.now() - ts;
+    const min = Math.floor(diffMs / 60000);
+    if (min < 1) return 'ahora';
+    if (min < 60) return `hace ${min} min`;
+    const hrs = Math.floor(min / 60);
+    if (hrs < 24) return `hace ${hrs} h`;
+    const days = Math.floor(hrs / 24);
+    if (days === 1) return 'ayer';
+    if (days < 7) return `hace ${days} días`;
+    return formatSyncDate(new Date(ts).toISOString());
   }
 
   function formatOfflineBadge() {
@@ -165,20 +195,12 @@
     const lastCheck = Number(sessionStorage.getItem('tm_last_check_ts') || '0');
     const now = Date.now();
 
-    // Si ya está al 100%, evitar comprobar en cada cambio de página dentro del margen de 10 min
     if (!force && !bypassCooldown && savedPct === '100' && now - lastCheck < SYNC_COOLDOWN_MS) {
       return;
     }
 
     sessionStorage.setItem('tm_last_check_ts', String(now));
-
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      const target = navigator.serviceWorker.controller || reg.active;
-      if (target) {
-        target.postMessage({ type: 'TM_CHECK_UPDATES', force, turbo: document.hidden });
-      }
-    } catch (_) {}
+    await postToSw({ type: 'TM_CHECK_UPDATES', force, turbo: document.hidden });
   }
 
   async function verifyAndRecoverNetwork(triggerSyncOnRecover = true) {
@@ -211,6 +233,23 @@
       }
     }
     return true;
+  }
+
+  function isPageDark() {
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || '';
+      const m = bg.match(/\d+/g);
+      if (m && m.length >= 3) {
+        const r = Number(m[0]);
+        const g = Number(m[1]);
+        const b = Number(m[2]);
+        const a = m.length >= 4 ? Number(m[3]) : 1;
+        if (a > 0) {
+          return (0.299 * r + 0.587 * g + 0.114 * b) < 128;
+        }
+      }
+    } catch (_) {}
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 
   function mountDiscreetStatusBadge() {
@@ -267,7 +306,7 @@
     badge.id = 'tm-pwa-status';
     badge.title = 'Clic para comprobar actualizaciones de apuntes y leyes ahora';
 
-    let pinnedMode = false; // true = descarga en curso o error; false = se oculta tras holdMs
+    let pinnedMode = false;
     let hideTimer = null;
     let hoverZoneActive = false;
     let hoveringBadge = false;
@@ -290,7 +329,6 @@
       if (mode === 'offline') badge.classList.add('tm-offline');
       if (mode === 'error') badge.classList.add('tm-error');
 
-      // Si es una comprobación silenciosa sin cambios y estaba oculto, no molestar
       if (silent && !wasPinned && !pin && !hoverZoneActive && !hoveringBadge) {
         return;
       }
@@ -313,7 +351,6 @@
       scheduleHide(500);
     });
 
-    // Reaparece suavemente al acercar el ratón al borde superior sin tapar controles al estudiar
     document.addEventListener(
       'mousemove',
       (e) => {
@@ -358,6 +395,417 @@
 
     document.body.appendChild(badge);
     return { badge, setState };
+  }
+
+  // Historial de notificaciones de apuntes y leyes (solo en index.html y modo App)
+  function mountNotificationCenter() {
+    const style = document.createElement('style');
+    style.textContent = `
+      #tm-notif-wrap {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        z-index: 9985;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      #tm-notif-btn {
+        position: relative;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        background: rgba(255, 255, 255, 0.9);
+        color: #1e293b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+        padding: 0;
+      }
+      #tm-notif-btn:hover {
+        transform: scale(1.05);
+      }
+      #tm-notif-wrap.tm-dark #tm-notif-btn {
+        background: rgba(20, 29, 46, 0.85);
+        color: #e2e8f0;
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+      #tm-notif-badge {
+        position: absolute;
+        top: -3px;
+        right: -3px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 17px;
+        text-align: center;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        display: none;
+      }
+      #tm-notif-panel {
+        position: absolute;
+        top: 46px;
+        left: 0;
+        width: min(340px, calc(100vw - 32px));
+        max-height: 70vh;
+        display: none;
+        flex-direction: column;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.97);
+        color: #0f172a;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(12px);
+        overflow: hidden;
+      }
+      #tm-notif-wrap.tm-dark #tm-notif-panel {
+        background: rgba(17, 25, 40, 0.96);
+        color: #e2e8f0;
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      }
+      #tm-notif-panel.tm-open {
+        display: flex;
+      }
+      .tm-notif-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 13px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .tm-notif-head-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .tm-notif-action {
+        background: none;
+        border: none;
+        padding: 2px 4px;
+        font-size: 11px;
+        color: #3b82f6;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      .tm-notif-action:hover {
+        text-decoration: underline;
+      }
+      .tm-notif-body {
+        overflow-y: auto;
+        padding: 6px;
+      }
+      .tm-notif-empty {
+        padding: 18px 12px;
+        text-align: center;
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      .tm-notif-item {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: inherit;
+        transition: background 0.15s ease;
+      }
+      .tm-notif-item:hover {
+        background: rgba(59, 130, 246, 0.12);
+      }
+      .tm-notif-item.tm-unread {
+        background: rgba(59, 130, 246, 0.08);
+      }
+      .tm-notif-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .tm-notif-tag {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .tm-tag-leyes {
+        background: rgba(245, 158, 11, 0.18);
+        color: #d97706;
+      }
+      #tm-notif-wrap.tm-dark .tm-tag-leyes {
+        color: #fbbf24;
+      }
+      .tm-tag-apuntes {
+        background: rgba(59, 130, 246, 0.18);
+        color: #2563eb;
+      }
+      #tm-notif-wrap.tm-dark .tm-tag-apuntes {
+        color: #60a5fa;
+      }
+      .tm-notif-time {
+        font-size: 10px;
+        opacity: 0.65;
+        white-space: nowrap;
+      }
+      .tm-notif-label {
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.3;
+        word-break: break-word;
+      }
+      .tm-notif-older-toggle {
+        width: 100%;
+        margin-top: 4px;
+        padding: 7px 10px;
+        background: rgba(148, 163, 184, 0.12);
+        border: none;
+        border-radius: 8px;
+        color: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+      }
+      .tm-notif-older-toggle:hover {
+        background: rgba(148, 163, 184, 0.22);
+      }
+      .tm-notif-older-list {
+        display: none;
+        margin-top: 4px;
+        padding-top: 4px;
+        border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      }
+      .tm-notif-older-list.tm-show {
+        display: block;
+      }
+      @media print {
+        #tm-notif-wrap { display: none !important; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'tm-notif-wrap';
+
+    const btn = document.createElement('button');
+    btn.id = 'tm-notif-btn';
+    btn.type = 'button';
+    btn.title = 'Novedades en apuntes y leyes del BOE';
+    btn.setAttribute('aria-label', 'Historial de cambios en apuntes y leyes');
+    btn.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>' +
+      '<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>' +
+      '</svg>';
+
+    const unreadBadge = document.createElement('span');
+    unreadBadge.id = 'tm-notif-badge';
+    btn.appendChild(unreadBadge);
+
+    const panel = document.createElement('div');
+    panel.id = 'tm-notif-panel';
+
+    const head = document.createElement('div');
+    head.className = 'tm-notif-head';
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = 'Actualizaciones (30 días)';
+    const actions = document.createElement('div');
+    actions.className = 'tm-notif-head-actions';
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'tm-notif-action';
+    clearBtn.textContent = 'Limpiar';
+    clearBtn.addEventListener('click', () => {
+      postToSw({ type: 'TM_CLEAR_NOTIF_HISTORY' });
+    });
+
+    actions.appendChild(clearBtn);
+    head.appendChild(titleSpan);
+    head.appendChild(actions);
+
+    const body = document.createElement('div');
+    body.className = 'tm-notif-body';
+
+    panel.appendChild(head);
+    panel.appendChild(body);
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    document.body.appendChild(wrap);
+
+    let currentItems = [];
+    let isOpen = false;
+    let lastReadBeforeOpen = Number(localStorage.getItem('tm_notif_last_read') || '0');
+
+    function syncTheme() {
+      wrap.classList.toggle('tm-dark', isPageDark());
+    }
+    syncTheme();
+
+    const themeObserver = new MutationObserver(syncTheme);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme', 'style']
+    });
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme', 'style']
+    });
+
+    function buildEntryElement(item, unreadCutoff) {
+      const a = document.createElement('a');
+      a.className = 'tm-notif-item';
+      if (item.timestamp > unreadCutoff) {
+        a.classList.add('tm-unread');
+      }
+      a.href = typeof item.url === 'string' && item.url.startsWith('/') ? item.url : '/index.html';
+
+      const row = document.createElement('div');
+      row.className = 'tm-notif-row';
+
+      const tag = document.createElement('span');
+      const isLey = item.type === 'leyes';
+      tag.className = `tm-notif-tag ${isLey ? 'tm-tag-leyes' : 'tm-tag-apuntes'}`;
+      tag.textContent = `${isLey ? 'BOE' : 'Apuntes'} · ${item.isNew ? 'Nuevo' : 'Act.'}`;
+
+      const time = document.createElement('span');
+      time.className = 'tm-notif-time';
+      time.textContent = formatRelativeTime(item.timestamp);
+      time.title = formatSyncDate(new Date(item.timestamp).toISOString());
+
+      row.appendChild(tag);
+      row.appendChild(time);
+
+      const label = document.createElement('div');
+      label.className = 'tm-notif-label';
+      label.textContent = item.label || 'Documento actualizado';
+
+      a.appendChild(row);
+      a.appendChild(label);
+      return a;
+    }
+
+    function updateUnreadBadge() {
+      const lastRead = Number(localStorage.getItem('tm_notif_last_read') || '0');
+      const unreadCount = currentItems.filter((it) => it.timestamp > lastRead).length;
+      if (unreadCount > 0 && !isOpen) {
+        unreadBadge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+        unreadBadge.style.display = 'inline-block';
+      } else {
+        unreadBadge.style.display = 'none';
+      }
+    }
+
+    function render(items) {
+      const now = Date.now();
+      currentItems = Array.isArray(items)
+        ? items.filter((it) => it && typeof it.timestamp === 'number' && now - it.timestamp <= THIRTY_DAYS_MS)
+        : [];
+
+      updateUnreadBadge();
+      clearBtn.style.display = currentItems.length > 0 ? 'inline-block' : 'none';
+
+      body.textContent = '';
+      if (currentItems.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'tm-notif-empty';
+        empty.textContent = 'Sin cambios recientes en apuntes ni leyes en los últimos 30 días.';
+        body.appendChild(empty);
+        return;
+      }
+
+      const recent = [];
+      const older = [];
+      for (let i = 0; i < currentItems.length; i++) {
+        const it = currentItems[i];
+        if (now - it.timestamp <= TWO_DAYS_MS) {
+          recent.push(it);
+        } else {
+          older.push(it);
+        }
+      }
+
+      const cutoff = isOpen ? lastReadBeforeOpen : Number(localStorage.getItem('tm_notif_last_read') || '0');
+
+      if (recent.length > 0) {
+        for (let i = 0; i < recent.length; i++) {
+          body.appendChild(buildEntryElement(recent[i], cutoff));
+        }
+      } else {
+        const emptyRecent = document.createElement('div');
+        emptyRecent.className = 'tm-notif-empty';
+        emptyRecent.textContent = 'Sin novedades en las últimas 48 horas.';
+        body.appendChild(emptyRecent);
+      }
+
+      if (older.length > 0) {
+        const olderBtn = document.createElement('button');
+        olderBtn.type = 'button';
+        olderBtn.className = 'tm-notif-older-toggle';
+        olderBtn.textContent = `Ver antiguas (${older.length})`;
+
+        const olderList = document.createElement('div');
+        olderList.className = 'tm-notif-older-list';
+        for (let i = 0; i < older.length; i++) {
+          olderList.appendChild(buildEntryElement(older[i], cutoff));
+        }
+
+        olderBtn.addEventListener('click', () => {
+          const showing = olderList.classList.toggle('tm-show');
+          olderBtn.textContent = showing
+            ? `Ocultar antiguas (${older.length})`
+            : `Ver antiguas (${older.length})`;
+        });
+
+        body.appendChild(olderBtn);
+        body.appendChild(olderList);
+      }
+    }
+
+    function togglePanel(forceState) {
+      isOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+      panel.classList.toggle('tm-open', isOpen);
+      if (isOpen) {
+        syncTheme();
+        lastReadBeforeOpen = Number(localStorage.getItem('tm_notif_last_read') || '0');
+        localStorage.setItem('tm_notif_last_read', String(Date.now()));
+        render(currentItems);
+      } else {
+        updateUnreadBadge();
+      }
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePanel();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isOpen && !wrap.contains(e.target)) {
+        togglePanel(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        togglePanel(false);
+      }
+    });
+
+    render([]);
+    return { setItems: render };
   }
 
   function mountInstallButton() {
@@ -422,6 +870,10 @@
   window.addEventListener('DOMContentLoaded', () => {
     if (isStandalone) {
       badgeApi = mountDiscreetStatusBadge();
+      if (isIndexPage) {
+        notifCenterApi = mountNotificationCenter();
+      }
+
       const { badge, setState } = badgeApi;
       let reconnectTimer = null;
 
@@ -430,7 +882,9 @@
           const data = event.data;
           if (!data) return;
 
-          if (data.type === 'TM_SYNC_PROGRESS') {
+          if (data.type === 'TM_NOTIF_HISTORY') {
+            if (notifCenterApi) notifCenterApi.setItems(data.items);
+          } else if (data.type === 'TM_SYNC_PROGRESS') {
             setState(
               `App · Descargando ${data.percent}% (${data.cached}/${data.total})`,
               'normal',
@@ -450,7 +904,7 @@
               'normal',
               false,
               3000,
-              !hasUpdates // Si no hubo cambios y estaba oculto, actualiza el texto sin bajar el cartel
+              !hasUpdates
             );
             badge.title = `${data.cached}/${data.total} archivos listos sin conexión. Clic para buscar cambios.`;
           } else if (data.type === 'TM_SYNC_OFFLINE') {
@@ -469,7 +923,6 @@
         });
       }
 
-      // Transiciones de red suaves + ping real periódico anti lie-fi
       window.addEventListener('offline', () => {
         if (reconnectTimer) clearTimeout(reconnectTimer);
         realOnline = false;
@@ -484,7 +937,6 @@
         }, 1800);
       });
 
-      // Latido real cada 20 s si está sin conexión (recuperación automática) y cada 60 s si está online
       setInterval(() => {
         if (!document.hidden && !realOnline) {
           verifyAndRecoverNetwork(true);
@@ -497,7 +949,6 @@
         }
       }, 60000);
 
-      // Modo turbo automático al minimizar, cambiar de ventana o cerrar la app
       document.addEventListener('visibilitychange', () => {
         const pending = localStorage.getItem('tm_last_sync_pct') !== '100';
         setSwTurboMode(document.hidden, document.hidden && pending && realOnline);
@@ -511,7 +962,6 @@
         setSwTurboMode(true, pending && realOnline);
       });
 
-      // Pedir permiso de notificaciones solo tras el primer gesto del usuario
       if ('Notification' in window && Notification.permission === 'default') {
         document.addEventListener(
           'click',
@@ -531,6 +981,9 @@
     setTimeout(async () => {
       await initServiceWorker();
       if (isStandalone) {
+        if (isIndexPage) {
+          postToSw({ type: 'TM_GET_NOTIF_HISTORY' });
+        }
         const isUp = await verifyAndRecoverNetwork(false);
         if (isUp) {
           setTimeout(() => triggerUpdateCheck(false, false), 1500);
