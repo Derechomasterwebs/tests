@@ -44,6 +44,14 @@ window.COMUNITY_DATA = {
       "fecha": "2026-12-01T17:03:43.966389Z",
       "contenido": "El artículo 105 que ves no trata de prisión incomunicada, sino de causas legítimas de separación. En la normativa vigente sobre prisión incomunicada, el juez debe demostrar que la medida es excepcional, con un plazo máximo de cinco días y control médico diario. La evidencia suele ser un informe pericial que justifique la necesidad de dicha medida y la imposibilidad de aplicar otras restricciones. ¿Qué opináis sobre la práctica de solicitar estos informes?\n\n— Este mensaje usa IA",
       "parent_id": "tema_6b0e078fhf"
+    },
+    {
+      "id": "tema_6b0ffbd0xb",
+      "autor": "Adriano",
+      "fecha": "2026-12-02T11:06:55.942386Z",
+      "titulo": "Cuotas de participación en comunidades de hecho",
+      "contenido": "Cuando un edificio cumple los requisitos del artículo 396 pero no tiene título constitutivo, ¿cómo se determinan las cuotas de participación? La LPH aplica su régimen a comunidades de hecho, pero la ausencia de escritura pública complica la asignación de cuotas y la distribución de gastos comunes.\n\n— Este mensaje usa IA",
+      "parent_id": null
     }
   ],
   "links": [
