@@ -60,6 +60,10 @@ let lastProgressBroadcast = 0;
 // Sistema de despertar inmediato para escalar de 4 a 20 workers en 0 ms
 let wakeResolvers = [];
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function wakeWorkers() {
   if (wakeResolvers.length === 0) return;
   const list = wakeResolvers;
@@ -387,8 +391,12 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
 
     const remoteManifest = await fetchRemoteManifest();
     if (!remoteManifest || !remoteManifest.files) {
-      broadcastToClients({ type: 'TM_SYNC_ERROR' });
-      return { status: 'error' };
+      // Si tampoco respondió el HEAD o se cayó la red, tratarlo como lie-fi / offline en vez de error duro
+      const isNetworkDown = !self.navigator.onLine || headSig === null;
+      broadcastToClients({
+        type: isNetworkDown ? 'TM_SYNC_OFFLINE' : 'TM_SYNC_ERROR'
+      });
+      return { status: isNetworkDown ? 'offline' : 'error' };
     }
 
     await precacheExternalAssets();
@@ -491,6 +499,10 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     }
 
     const completedNow = allFailed.length === 0 && currentCached >= eligibleTotal;
+    const finalPct = eligibleTotal > 0
+      ? Math.min(100, Math.round((currentCached / eligibleTotal) * 100))
+      : 100;
+
     await saveSyncState({
       enabled: true,
       completed: completedNow,
@@ -500,10 +512,15 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
       files: remoteFiles
     });
 
+    // Si se cayó la red a mitad de descarga, pasar limpiamente a estado offline guardando el avance
+    if (!self.navigator.onLine && !completedNow) {
+      broadcastToClients({ type: 'TM_SYNC_OFFLINE', percent: finalPct });
+      return { status: 'offline' };
+    }
+
     // Notificaciones nativas
     if (notifyChanges && self.Notification && Notification.permission === 'granted') {
       if (!wasCompletedBefore && completedNow) {
-        // Primera descarga completa al 100%
         await self.registration.showNotification('bcloud portal listo sin conexión', {
           body: `Descarga completada al 100% (${eligibleTotal} archivos). Ya puedes estudiar en modo avión.`,
           icon: '/icons/android/launchericon-192x192.png',
@@ -512,7 +529,6 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
           data: { url: '/index.html' }
         });
       } else if (changedStudyItems.length > 0) {
-        // Actualización de apuntes o reformas del BOE
         const hasLeyes = changedStudyItems.some((i) => i.type === 'leyes');
         const hasApuntes = changedStudyItems.some((i) => i.type === 'apuntes');
 
@@ -538,9 +554,6 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
       }
     }
 
-    const finalPct = eligibleTotal > 0
-      ? Math.min(100, Math.round((currentCached / eligibleTotal) * 100))
-      : 100;
     const syncTimestamp = new Date().toISOString();
 
     broadcastToClients({
@@ -555,8 +568,10 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     return { status: 'ok', timestamp: syncTimestamp };
   } catch (err) {
     console.error('[SW] Error en syncPortalFiles:', err);
-    broadcastToClients({ type: 'TM_SYNC_ERROR' });
-    return { status: 'error' };
+    broadcastToClients({
+      type: self.navigator.onLine ? 'TM_SYNC_ERROR' : 'TM_SYNC_OFFLINE'
+    });
+    return { status: self.navigator.onLine ? 'error' : 'offline' };
   } finally {
     isSyncing = false;
   }
@@ -586,7 +601,15 @@ async function handleCachedFetch(req, cleanPath, isSameOrigin) {
   if (cached) return cached;
 
   try {
-    const netRes = await fetch(req);
+    let netRes;
+    try {
+      netRes = await fetch(req);
+    } catch (firstErr) {
+      // Un único reintento silencioso de 600 ms si justo acaba de volver el Wi-Fi / DNS
+      if (!self.navigator.onLine) throw firstErr;
+      await sleep(600);
+      netRes = await fetch(req);
+    }
     if (netRes && (netRes.status === 200 || netRes.type === 'opaque')) {
       targetCache.put(exactKey, netRes.clone()).catch(() => {});
     }
