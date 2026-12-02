@@ -7,6 +7,11 @@ const ORIGIN = self.location.origin;
 const MANIFEST_SCRIPT_URL = '/offline-manifest.js';
 const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a|aac|vtt)(\?.*)?$/i;
 
+// Historial local de notificaciones (solo apuntes y leyes, retención 30 días)
+const NOTIF_HISTORY_KEY = '/notif-history';
+const NOTIF_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+const NOTIF_MAX_ENTRIES = 200;
+
 // Concurrencia adaptativa: suave mientras navegas, máxima al minimizar/cerrar
 const ACTIVE_CONCURRENCY = 4;
 const TURBO_CONCURRENCY = 20;
@@ -148,6 +153,61 @@ async function saveSyncState(stateObj) {
   );
 }
 
+async function getNotifHistory() {
+  try {
+    const meta = metaCacheInst || (await getMetaCache());
+    const res = await meta.match(NOTIF_HISTORY_KEY);
+    if (!res) return [];
+    const list = await res.json();
+    if (!Array.isArray(list)) return [];
+    const cutoff = Date.now() - NOTIF_RETENTION_MS;
+    const pruned = list.filter((it) => it && typeof it.timestamp === 'number' && it.timestamp >= cutoff);
+    if (pruned.length !== list.length) {
+      await saveNotifHistory(pruned);
+    }
+    return pruned;
+  } catch (_) {
+    return [];
+  }
+}
+
+async function saveNotifHistory(items) {
+  const meta = metaCacheInst || (await getMetaCache());
+  await meta.put(
+    NOTIF_HISTORY_KEY,
+    new Response(JSON.stringify(items), {
+      headers: { 'Content-Type': 'application/json' }
+    })
+  );
+}
+
+async function appendNotifHistory(studyItems, nowMs) {
+  if (!studyItems || studyItems.length === 0) return null;
+  const existing = await getNotifHistory();
+  const cutoff = nowMs - NOTIF_RETENTION_MS;
+
+  const newEntries = studyItems
+    .filter((i) => i && i.url && (i.type === 'apuntes' || i.type === 'leyes'))
+    .map((i) => ({
+      path: i.path,
+      type: i.type,
+      label: i.label,
+      url: i.url,
+      isNew: Boolean(i.isNew),
+      timestamp: nowMs
+    }));
+
+  if (newEntries.length === 0) return existing;
+
+  const merged = newEntries
+    .concat(existing)
+    .filter((it) => it && it.timestamp >= cutoff)
+    .slice(0, NOTIF_MAX_ENTRIES);
+
+  await saveNotifHistory(merged);
+  return merged;
+}
+
 async function initOfflineFlag() {
   if (hasOfflineCache !== null) return hasOfflineCache;
   try {
@@ -229,7 +289,9 @@ async function fetchRemoteManifest() {
       .replace(/;\s*$/, '');
     return JSON.parse(jsonText);
   } catch (err) {
-    console.error('[SW] Error leyendo offline-manifest.js:', err);
+    if (self.navigator.onLine) {
+      console.warn('[SW] No se pudo leer offline-manifest.js:', err);
+    }
     return null;
   }
 }
@@ -391,7 +453,6 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
 
     const remoteManifest = await fetchRemoteManifest();
     if (!remoteManifest || !remoteManifest.files) {
-      // Si tampoco respondió el HEAD o se cayó la red, tratarlo como lie-fi / offline en vez de error duro
       const isNetworkDown = !self.navigator.onLine || headSig === null;
       broadcastToClients({
         type: isNetworkDown ? 'TM_SYNC_OFFLINE' : 'TM_SYNC_ERROR'
@@ -405,7 +466,6 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     const localFiles = state.files || {};
     const allPaths = Object.keys(remoteFiles);
 
-    // Inspeccionar CacheStorage solo si la descarga anterior quedó incompleta
     let existingKeys = null;
     if (!state.completed) {
       const [coreKeys, contentKeys] = await Promise.all([
@@ -452,7 +512,8 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
             path,
             type: info.type,
             label: info.label || path.split('/').pop().replace('.md', ''),
-            url: info.url
+            url: info.url,
+            isNew: !localInfo
           });
         }
       }
@@ -512,13 +573,26 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
       files: remoteFiles
     });
 
-    // Si se cayó la red a mitad de descarga, pasar limpiamente a estado offline guardando el avance
     if (!self.navigator.onLine && !completedNow) {
       broadcastToClients({ type: 'TM_SYNC_OFFLINE', percent: finalPct });
       return { status: 'offline' };
     }
 
-    // Notificaciones nativas
+    const nowMs = Date.now();
+    const syncTimestamp = new Date(nowMs).toISOString();
+
+    // Guardar en historial local (30 días) solo cambios de apuntes y leyes descargados con éxito
+    const failedPaths = new Set(allFailed.map((f) => f.path));
+    const deliveredStudyItems = changedStudyItems.filter((item) => !failedPaths.has(item.path));
+
+    if (deliveredStudyItems.length > 0) {
+      const updatedHistory = await appendNotifHistory(deliveredStudyItems, nowMs);
+      if (updatedHistory) {
+        broadcastToClients({ type: 'TM_NOTIF_HISTORY', items: updatedHistory });
+      }
+    }
+
+    // Notificaciones nativas del sistema
     if (notifyChanges && self.Notification && Notification.permission === 'granted') {
       if (!wasCompletedBefore && completedNow) {
         await self.registration.showNotification('bcloud portal listo sin conexión', {
@@ -528,21 +602,21 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
           tag: 'testmaster-offline-ready',
           data: { url: '/index.html' }
         });
-      } else if (changedStudyItems.length > 0) {
-        const hasLeyes = changedStudyItems.some((i) => i.type === 'leyes');
-        const hasApuntes = changedStudyItems.some((i) => i.type === 'apuntes');
+      } else if (deliveredStudyItems.length > 0) {
+        const hasLeyes = deliveredStudyItems.some((i) => i.type === 'leyes');
+        const hasApuntes = deliveredStudyItems.some((i) => i.type === 'apuntes');
 
         let title = 'Actualización en bcloud portal';
         if (hasLeyes && hasApuntes) title = 'Apuntes y Leyes actualizados';
         else if (hasLeyes) title = 'Legislación (BOE) actualizada';
         else if (hasApuntes) title = 'Nuevos cambios en Apuntes';
 
-        const firstItem = changedStudyItems[0];
-        const names = changedStudyItems
+        const firstItem = deliveredStudyItems[0];
+        const names = deliveredStudyItems
           .slice(0, 2)
           .map((i) => i.label)
           .join(' · ');
-        const extra = changedStudyItems.length > 2 ? ` (+${changedStudyItems.length - 2} más)` : '';
+        const extra = deliveredStudyItems.length > 2 ? ` (+${deliveredStudyItems.length - 2} más)` : '';
 
         await self.registration.showNotification(title, {
           body: `${names}${extra}\nPulsa para abrir directamente.`,
@@ -553,8 +627,6 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
         });
       }
     }
-
-    const syncTimestamp = new Date().toISOString();
 
     broadcastToClients({
       type: 'TM_SYNC_DONE',
@@ -596,7 +668,6 @@ async function handleCachedFetch(req, cleanPath, isSameOrigin) {
     targetCache = coreCacheInst || (await getCoreCache());
   }
 
-  // Búsqueda O(1) directa por clave canónica
   const cached = await targetCache.match(exactKey);
   if (cached) return cached;
 
@@ -605,7 +676,6 @@ async function handleCachedFetch(req, cleanPath, isSameOrigin) {
     try {
       netRes = await fetch(req);
     } catch (firstErr) {
-      // Un único reintento silencioso de 600 ms si justo acaba de volver el Wi-Fi / DNS
       if (!self.navigator.onLine) throw firstErr;
       await sleep(600);
       netRes = await fetch(req);
@@ -628,14 +698,12 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Visitante web normal -> bypass síncrono con 0 ms de sobrecarga
   if (hasOfflineCache === false && self.navigator.onLine) return;
 
   const rawUrl = req.url;
   const isSameOrigin = rawUrl.startsWith(ORIGIN) && (rawUrl.length === ORIGIN.length || rawUrl.charCodeAt(ORIGIN.length) === 47);
   const isAllowedCdn = !isSameOrigin && rawUrl.startsWith(CDN_PREFIX);
 
-  // Fast-path: no construir objeto URL para dominios de terceros
   if (!isSameOrigin && !isAllowedCdn) return;
 
   let cleanPath = '';
@@ -651,7 +719,6 @@ self.addEventListener('fetch', (event) => {
     if (shouldBypassPath(cleanPath)) return;
   }
 
-  // Si el usuario navega activamente mientras descarga, cedemos el paso al instante
   if (isSyncing && !turboMode) {
     pauseSyncUntil = Date.now() + NAV_YIELD_MS;
   }
@@ -681,6 +748,22 @@ self.addEventListener('message', (event) => {
         event.waitUntil(syncPortalFiles(true, false));
       }
     }
+  } else if (data.type === 'TM_GET_NOTIF_HISTORY') {
+    event.waitUntil(
+      getNotifHistory().then((items) => {
+        if (event.source) {
+          event.source.postMessage({ type: 'TM_NOTIF_HISTORY', items });
+        } else {
+          broadcastToClients({ type: 'TM_NOTIF_HISTORY', items });
+        }
+      })
+    );
+  } else if (data.type === 'TM_CLEAR_NOTIF_HISTORY') {
+    event.waitUntil(
+      saveNotifHistory([]).then(() => {
+        broadcastToClients({ type: 'TM_NOTIF_HISTORY', items: [] });
+      })
+    );
   }
 });
 
