@@ -71,12 +71,15 @@ def sha256_short(data: bytes) -> str:
 
 
 def parse_js_literal(raw_js: str, open_char: str, close_char: str):
-    """Extrae y parsea un array u objeto literal JS (soporta comentarios y claves sin comillas)."""
-    start = raw_js.find(open_char)
-    end = raw_js.rfind(close_char)
+    """Extrae y parsea un array u objeto literal JS (ignora inicializaciones tipo `|| {};`)."""
+    cleaned_raw = re.sub(r"\|\|\s*\{\s*\}\s*;?", "", raw_js)
+    cleaned_raw = re.sub(r"\|\|\s*\[\s*\]\s*;?", "", cleaned_raw)
+
+    start = cleaned_raw.find(open_char)
+    end = cleaned_raw.rfind(close_char)
     if start == -1 or end == -1 or end <= start:
         raise ValueError(f"No se encontró literal JS delimitado por {open_char}...{close_char}")
-    snippet = raw_js[start : end + 1]
+    snippet = cleaned_raw[start : end + 1]
 
     # 1. Quitar comentarios y normalizar comillas simples a dobles
     def _clean_tokens(m: re.Match) -> str:
