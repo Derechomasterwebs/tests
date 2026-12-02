@@ -1,0 +1,48 @@
+name: Actualizar índice de búsqueda (SistemSearch)
+
+on:
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Forzar regeneración completa de todos los shards (true/false)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar-sistemsearch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generar shards incrementales en sistemsearch/
+        run: |
+          if [ "${{ github.event.inputs.forzar }}" = "true" ]; then
+            python scripts/generar_busqueda.py --force
+          else
+            python scripts/generar_busqueda.py
+          fi
+
+      - name: Commit y push si hubo cambios
+        run: |
+          if [ -n "$(git status --porcelain sistemsearch/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sistemsearch/
+            git commit -m "chore(search): actualizar índices incrementales de apuntes y BOE"
+            git push
+          else
+            echo "Sin cambios en sistemsearch/; no se hace commit."
+          fi

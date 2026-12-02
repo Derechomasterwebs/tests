@@ -6,9 +6,8 @@
   <title>Asistente Jurídico RAG — Portal by MBC</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/x-icon" sizes="96x96" href="/apple-touch-icon.ico">
-  <link rel="apple-touch-icon" sizes="96x96" href="/apple-touch-icon.ico">  
+  <link rel="apple-touch-icon" sizes="96x96" href="/apple-touch-icon.ico">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <!-- Librería BM25 profesional (~8 KB) -->
   <script src="https://cdn.jsdelivr.net/npm/minisearch@7.1.0/dist/umd/index.min.js"></script>
   <script src="darkmode.js"></script>
   <style>
@@ -467,7 +466,7 @@
     <button type="button" id="btn-toggle-history" title="Historial de chats">☰</button>
     <a href="index.html">🔙 Portal</a>
     <span id="provider-badge" class="status-pill beta">⚡ Beta Gratuita (Sin registro)</span>
-    <span id="rag-index-badge" class="status-pill">Indexando con MiniSearch...</span>
+    <span id="rag-index-badge" class="status-pill">Cargando SistemSearch...</span>
 
     <div class="header-actions">
       <button type="button" id="btn-open-settings">🔑 Configurar API</button>
@@ -486,7 +485,7 @@
 
       <div class="input-area">
         <div class="input-box">
-          <textarea id="chat-input" rows="1" placeholder="Plantea un caso práctico, duda procesal o pregunta sobre el temario..."></textarea>
+          <textarea id="chat-input" rows="1" placeholder="Plantea un caso práctico, cita un artículo (ej. 138 cp, 1258 cc) o consulta el temario..."></textarea>
           <button type="button" class="btn-send" id="btn-send">Enviar</button>
         </div>
         <div class="disclaimer-bar">
@@ -535,10 +534,10 @@
       </div>
 
       <div class="form-group">
-        <label for="cfg-rag-mode">Estrategia de búsqueda en apuntes</label>
+        <label for="cfg-rag-mode">Estrategia de búsqueda (Apuntes + Leyes BOE)</label>
         <select id="cfg-rag-mode">
-          <option value="agentic">🧠 Agéntico (El modelo busca varias veces mientras razona — Recomendado con API propia)</option>
-          <option value="direct">⚡ Auto-RAG Directo BM25 (Inyecta los 6 mejores bloques en 1 paso — Ideal para Beta gratuita)</option>
+          <option value="agentic">🧠 Agéntico (El modelo busca varias veces en apuntes y BOE — Recomendado con API propia)</option>
+          <option value="direct">⚡ Auto-RAG Directo BM25 (Inyecta apuntes y artículos del BOE en 1 paso — Ideal para Beta gratuita)</option>
         </select>
       </div>
 
@@ -569,7 +568,7 @@
     </div>
   </div>
 
-  <script src="apuntes_config.js"></script>
+  <script src="sistemsearch/engine.js"></script>
   <script>
     /* ==========================================================================
        1. CONFIGURACIÓN Y PERSISTENCIA
@@ -652,140 +651,72 @@
     }
 
     /* ==========================================================================
-       2. MOTOR DE BÚSQUEDA BM25 PROFESIONAL CON MINISEARCH
+       2. CONEXIÓN CON SISTEMSEARCH (APUNTES + LEYES BOE + LECTURA REAL DE .MD)
        ========================================================================== */
-    const STOPWORDS_ES = new Set([
-      "el", "la", "los", "las", "un", "una", "unos", "unas", "lo", "al", "del",
-      "de", "en", "con", "por", "para", "sin", "sobre", "tras", "entre", "hasta",
-      "que", "cual", "cuales", "quien", "quienes", "como", "cuando", "donde",
-      "es", "son", "era", "fue", "ser", "esta", "estan", "hay", "tiene", "tienen",
-      "se", "su", "sus", "le", "les", "me", "te", "nos", "os", "mi", "tu",
-      "y", "o", "ni", "pero", "sino", "mas", "muy", "ya", "no", "si", "ante", "bajo",
-      "articulo", "art", "arts", "establece", "dice", "regula", "significa", "concepto",
-      "segun", "explica", "dime", "puedo", "codigo", "civil", "penal", "ley", "derecho"
-    ]);
+    const HISTORIAL_INTENT_RX = /\b(reforma|reformas|anterior|anteriores|antes|historial|derogad[oa]s?|evolucion|modificaci[oó]n|modificaciones|redacci[oó]n\s+anterior|transitori[oa]|antigu[oa]|cambi[oó])\b/i;
 
-    function normalizar(str) {
-      return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    }
-
-    let miniSearch = null;
-    let chunksById = new Map();
-
-    function initMiniSearch() {
-      miniSearch = new MiniSearch({
-        fields: ["temaTitulo", "heading", "texto"],
-        storeFields: ["id"],
-        // Normalización sin tildes + filtrado de stopwords
-        processTerm: (term) => {
-          const clean = normalizar(term).replace(/[^a-z0-9]/g, "");
-          if (!clean) return null;
-          if (!/^\d+$/.test(clean) && (clean.length < 3 || STOPWORDS_ES.has(clean))) return null;
-          return clean;
-        },
-        searchOptions: {
-          boost: { heading: 3.0, temaTitulo: 1.8, texto: 1.0 },
-          fuzzy: (term) => (/^\d+$/.test(term) || term.length < 5 ? false : 0.18),
-          prefix: (term) => !/^\d+$/.test(term) && term.length >= 4,
-          combineWith: "OR"
-        }
-      });
-    }
-
-    async function indexarApuntes() {
+    async function inicializarBaseJuridica() {
       const badge = document.getElementById("rag-index-badge");
-      if (typeof APUNTES_CONFIG === "undefined" || !APUNTES_CONFIG.length) {
-        badge.textContent = "Sin temario cargado";
-        return;
-      }
-
-      initMiniSearch();
-      chunksById.clear();
-
-      const tareas = [];
-      const docsToIndex = [];
-      let temasCargados = 0;
-      let nextId = 1;
-
-      APUNTES_CONFIG.forEach(asig => {
-        asig.temas.forEach(tema => {
-          tareas.push(
-            fetch(tema.archivo)
-              .then(r => r.ok ? r.text() : "")
-              .then(raw => {
-                if (!raw || !raw.trim()) return;
-                temasCargados++;
-
-                const lineas = raw.split("\n");
-                let currentH = "Introducción general";
-                let currentSub = "";
-                let block = [];
-
-                const pushChunk = () => {
-                  const text = block.join("\n").trim();
-                  if (!text || text.length < 25) {
-                    block = [];
-                    return;
-                  }
-                  const fullHeading = currentSub ? `${currentH} > ${currentSub}` : currentH;
-                  const docObj = {
-                    id: nextId++,
-                    asigId: asig.id,
-                    asigNombre: asig.asignatura,
-                    temaId: tema.id,
-                    temaTitulo: tema.titulo,
-                    heading: fullHeading,
-                    texto: text
-                  };
-                  chunksById.set(docObj.id, docObj);
-                  docsToIndex.push(docObj);
-                  block = [];
-                };
-
-                lineas.forEach(l => {
-                  const trimmed = l.trim();
-                  if (/^#{1,3}\s+/.test(trimmed)) {
-                    pushChunk();
-                    currentH = trimmed.replace(/^#{1,3}\s+/, "").replace(/\*\*/g, "").trim();
-                    currentSub = "";
-                  } else if (/^\*\*[^*]{4,110}\*\*$/.test(trimmed) && block.join("\n").trim().length > 180) {
-                    pushChunk();
-                    currentSub = trimmed.replace(/^\*\*|\*\*$/g, "").trim();
-                  } else {
-                    block.push(l);
-                  }
-                });
-                pushChunk();
-              })
-              .catch(() => null)
-          );
+      try {
+        const stats = await window.SistemSearch.init({
+          onProgress: (msg) => {
+            badge.textContent = msg;
+          }
         });
-      });
-
-      await Promise.all(tareas);
-      miniSearch.addAll(docsToIndex);
-      badge.textContent = `📚 ${temasCargados} temas (${docsToIndex.length} bloques BM25)`;
+        badge.textContent = `📚 ${stats.notesCount} epígrafes · 📜 ${stats.lawsCount} arts. BOE`;
+      } catch (err) {
+        console.error("[AI.html] Error iniciando SistemSearch:", err);
+        badge.textContent = "⚠️ Error cargando índice";
+      }
     }
 
-    // Expande consultas jurídicas habituales (ej. "plazos" -> añade "prescripcion caducidad anos dias")
-    function expandirConsultaJuridica(q) {
-      const norm = normalizar(q);
-      let extra = "";
-      if (/\bplazos?\b/.test(norm)) {
-        extra += " prescripcion caducidad duracion anos dias habiles";
+    function extraerSeccionRealApunte(rawMd, targetHeading, fallbackText) {
+      if (!rawMd) return fallbackText || "";
+      const lineas = rawMd.split("\n");
+      let currentH = "Introducción general";
+      let currentSub = "";
+      let block = [];
+
+      const normTarget = window.SistemSearch.normalizar(targetHeading || "");
+      let matchedSection = null;
+
+      const checkChunk = () => {
+        const text = block.join("\n").trim();
+        block = [];
+        if (!text || text.length < 25) return;
+        const fullHeading = currentSub ? `${currentH} › ${currentSub}` : currentH;
+        if (window.SistemSearch.normalizar(fullHeading) === normTarget && !matchedSection) {
+          matchedSection = text;
+        }
+      };
+
+      for (let i = 0; i < lineas.length; i++) {
+        const line = lineas[i];
+        const trimmed = line.trim();
+        if (/^#{1,3}\s+/.test(trimmed)) {
+          checkChunk();
+          currentH = trimmed.replace(/^#{1,3}\s+/, "").replace(/\*\*/g, "").trim();
+          currentSub = "";
+        } else if (/^\*\*[^*]{4,110}\*\*$/.test(trimmed) && block.join("\n").trim().length > 180) {
+          checkChunk();
+          currentSub = trimmed.replace(/^\*\*|\*\*$/g, "").trim();
+        } else {
+          block.push(line);
+        }
       }
-      if (/\brequisitos?\b/.test(norm)) {
-        extra += " elementos presupuestos condiciones";
-      }
-      return (q + extra).trim();
+      checkChunk();
+
+      return matchedSection || fallbackText || "";
     }
 
-    function extraerVentana(rawText, queryStr) {
-      if (rawText.length <= 2200) return rawText;
-      const normRaw = normalizar(rawText);
-      const terms = normalizar(queryStr)
+    function extraerVentana(rawText, queryStr, maxChars = 2400) {
+      if (!rawText || rawText.length <= maxChars) return rawText || "";
+      const norm = window.SistemSearch.normalizar;
+      const normRaw = norm(rawText);
+      const terms = norm(queryStr)
         .split(/\s+/)
-        .filter(t => (t.length >= 4 || /^\d+$/.test(t)) && !STOPWORDS_ES.has(t))
+        .map((t) => t.replace(/[^a-z0-9]/g, ""))
+        .filter((t) => t.length >= 4 || /^\d+$/.test(t))
         .sort((a, b) => (/^\d+$/.test(b) ? 1 : 0) - (/^\d+$/.test(a) ? 1 : 0) || b.length - a.length);
 
       for (const t of terms) {
@@ -793,96 +724,135 @@
         const rx = /^\d+$/.test(t) ? new RegExp(`\\b${safe}\\b`) : new RegExp(safe);
         const m = normRaw.match(rx);
         if (m && m.index > 350) {
-          const start = Math.max(0, rawText.lastIndexOf("\n", m.index - 350));
-          return (start > 0 ? "[...] " : "") + rawText.slice(start, start + 2200) + " [...]";
+          const prevNl = rawText.lastIndexOf("\n", m.index - 350);
+          const start = prevNl !== -1 ? prevNl + 1 : Math.max(0, m.index - 350);
+          return (start > 0 ? "[...] " : "") + rawText.slice(start, start + maxChars).trim() + " [...]";
         }
       }
-      return rawText.slice(0, 2200) + " [...]";
+      return rawText.slice(0, maxChars).trim() + " [...]";
     }
 
-    function buscarEnApuntes(rawQuery, maxResults = 6) {
-      if (!miniSearch) return { hits: [], quality: "none" };
-
-      let q = rawQuery || "";
-      let filterAsig = null;
-      const asigMatch = q.match(/\basig:([a-z0-9_-]+)/i);
-      if (asigMatch) {
-        filterAsig = normalizar(asigMatch[1]);
-        q = q.replace(asigMatch[0], " ");
+    function seleccionarCandidatosEquilibrados(results, scope, maxResults) {
+      if (scope !== "all" || results.length <= maxResults) {
+        return results.slice(0, maxResults);
       }
 
-      const expandedQuery = expandirConsultaJuridica(q);
-      const requestedNumbers = (q.match(/\b\d+\b/g) || []);
+      const chosen = results.slice(0, maxResults);
+      const chosenIds = new Set(chosen.map((r) => r.doc.id));
+      const hasNotes = chosen.some((r) => r.doc.kind === "note");
+      const hasLaws = chosen.some((r) => r.doc.kind === "law");
 
-      const rawHits = miniSearch.search(expandedQuery, {
-        filter: (res) => {
-          const doc = chunksById.get(res.id);
-          if (!doc) return false;
-          if (filterAsig && !normalizar(doc.asigId).includes(filterAsig)) return false;
-          return true;
+      // Si hay resultados relevantes de ambos tipos, asegurar representación cruzada (apuntes + BOE)
+      if (!hasLaws) {
+        const extraLaws = results.filter((r) => r.doc.kind === "law" && !chosenIds.has(r.doc.id)).slice(0, 2);
+        if (extraLaws.length > 0) {
+          return chosen.slice(0, maxResults - extraLaws.length).concat(extraLaws);
         }
-      });
-
-      if (!rawHits.length) return { hits: [], quality: "none" };
-
-      // Si hay un número de artículo concreto (ej. 1258), priorizar bloques que lo contengan literalmente
-      let ordered = rawHits;
-      let quality = "exact";
-
-      if (requestedNumbers.length > 0) {
-        const withNum = rawHits.filter(r => {
-          const doc = chunksById.get(r.id);
-          const fullNorm = normalizar(doc.heading + " " + doc.texto);
-          return requestedNumbers.some(n => new RegExp(`\\b${n}\\b`).test(fullNorm));
-        });
-        if (withNum.length > 0) {
-          ordered = withNum;
-        } else {
-          quality = "partial";
+      } else if (!hasNotes) {
+        const extraNotes = results.filter((r) => r.doc.kind === "note" && !chosenIds.has(r.doc.id)).slice(0, 2);
+        if (extraNotes.length > 0) {
+          return chosen.slice(0, maxResults - extraNotes.length).concat(extraNotes);
         }
       }
 
-      const topHits = ordered.slice(0, maxResults).map(r => {
-        const doc = chunksById.get(r.id);
-        return {
-          asignatura: doc.asigNombre,
-          asigId: doc.asigId,
-          tema: doc.temaTitulo,
-          temaId: doc.temaId,
-          enlace: `apuntes.html?asig=${encodeURIComponent(doc.asigId)}&tema=${encodeURIComponent(doc.temaId)}`,
-          seccion: doc.heading,
-          extracto: extraerVentana(doc.texto, expandedQuery),
-          score: Number(r.score.toFixed(2))
-        };
-      });
+      return chosen;
+    }
 
-      return { hits: topHits, quality };
+    async function buscarBaseJuridica(rawQuery, options = {}) {
+      await window.SistemSearch.init();
+
+      const scope = options.scope || "all"; // "all" | "notes" | "laws"
+      const maxResults = typeof options.maxResults === "number" ? options.maxResults : 7;
+      const autoHist = HISTORIAL_INTENT_RX.test(window.SistemSearch.normalizar(rawQuery));
+      const incluirHistorial = typeof options.incluirHistorial === "boolean" ? options.incluirHistorial : autoHist;
+
+      const out = window.SistemSearch.search(rawQuery, { scope, limit: 40 });
+      if (!out.results.length) return { hits: [], incluirHistorial };
+
+      const selected = seleccionarCandidatosEquilibrados(out.results, scope, maxResults);
+
+      // Recuperar los .md reales de los ganadores (instantáneo desde caché offline o red)
+      const enriched = await Promise.all(
+        selected.map(async ({ doc, score, exactCitation }) => {
+          const isLaw = doc.kind === "law";
+          let extracto = "";
+          let historialIncluido = false;
+
+          try {
+            const realMd = await window.SistemSearch.fetchRealMarkdown(doc, { incluirHistorial });
+            if (isLaw) {
+              const cuerpoVigente = realMd.vigente || doc.text || doc.title;
+              extracto = extraerVentana(cuerpoVigente, rawQuery, 2600);
+              if (incluirHistorial && realMd.historial) {
+                extracto += `\n\n--- HISTORIAL DE REFORMAS (BOE) ---\n${realMd.historial.slice(0, 1800)}`;
+                historialIncluido = true;
+              }
+            } else {
+              const seccionReal = extraerSeccionRealApunte(realMd.raw, doc.heading, doc.text);
+              extracto = extraerVentana(seccionReal, rawQuery, 2200);
+            }
+          } catch (_) {
+            extracto = extraerVentana(doc.text, rawQuery, 2200);
+          }
+
+          const tituloCorto = isLaw
+            ? `${doc.groupName} · ${doc.title}`
+            : `${doc.groupName} · ${doc.title.split(":")[0]} — ${doc.heading}`;
+
+          return {
+            kind: doc.kind,
+            grupo: doc.groupName,
+            titulo: doc.title,
+            seccion: doc.heading,
+            enlace: doc.url,
+            citaMarkdown: `[${tituloCorto}](${doc.url})`,
+            derogado: doc.derogado,
+            tieneHistorial: doc.historial,
+            historialIncluido,
+            exactCitation,
+            extracto,
+            score: Number(score.toFixed(2))
+          };
+        })
+      );
+
+      return { hits: enriched, incluirHistorial };
     }
 
     /* ==========================================================================
        3. SYSTEM PROMPT Y MOTOR RAG
        ========================================================================== */
-    const SYSTEM_PROMPT = `Eres un asistente jurídico especializado en Derecho español conectado a un repositorio de apuntes del Máster Universitario en Abogacía.
+    const SYSTEM_PROMPT = `Eres un asistente jurídico especializado en Derecho español conectado al repositorio oficial de apuntes del Máster Universitario en Abogacía y a las leyes consolidadas del BOE del portal.
 
 REGLAS DE FIDELIDAD DOCUMENTAL:
-1. Basa tu respuesta ÚNICAMENTE en la información contenida en los bloques <fragmento> entregados. No inventes artículos, plazos, cuantías ni jurisprudencia que no aparezcan en ellos.
-2. Si los fragmentos contienen datos relacionados con la pregunta (por ejemplo, prescripción, duración o regulación general de la institución preguntada), explícalos con claridad citando la fuente.
-3. Si un extremo concreto preguntado por el estudiante no aparece en ningún fragmento, aclara exactamente qué sí consta en los apuntes recuperados y señala qué dato concreto no figura en ellos.
-4. Cita siempre la fuente usando el enlace Markdown exacto facilitado en cada <fragmento> (ej. [Derecho Civil · T05 — Extinción y prescripción](apuntes.html?asig=civil&tema=005)).
-5. Responde en español, con estructura clara en viñetas y rigor técnico-jurídico.`;
+1. Basa tu respuesta ÚNICAMENTE en la información contenida en los bloques <fragmento> entregados (tanto de tipo="ley" del BOE como de tipo="apunte"). No inventes artículos, plazos, penas, cuantías ni jurisprudencia que no aparezcan en ellos.
+2. Cuando dispongas tanto de un artículo literal del BOE como de apuntes del temario, apóyate primero en la redacción legal vigente y complétala con el desarrollo doctrinal/práctico de los apuntes.
+3. Si un artículo indica estado="DEROGADO", adviértelo expresamente y no lo apliques como Derecho vigente.
+4. Si un extremo concreto preguntado no figura en los fragmentos recuperados, aclara con precisión qué sí consta en las fuentes obtenidas y qué dato no aparece en ellas.
+5. Cita siempre tus fuentes usando el enlace Markdown exacto facilitado en el atributo fuente de cada <fragmento> (ej. [Código Penal · Artículo 138.](leyes.html?ley=codigo-penal&art=art-138) o [Derecho Civil · T05 — Hipoteca](apuntes.html?asig=civil&tema=005)).
+6. Responde en español, con estructura clara y rigor técnico-jurídico.`;
 
     const SEARCH_TOOL_DEF = [
       {
         type: "function",
         function: {
-          name: "buscar_apuntes",
-          description: "Busca en el índice BM25 de los apuntes jurídicos. Admite filtro opcional asig:civil, asig:procesalcivil1, asig:procesalpenal, asig:penal. Puedes llamarla varias veces con distintos términos jurídicos (ej. 'hipoteca prescripcion' y 'hipoteca ejecucion') para reunir todos los datos.",
+          name: "buscar_base_juridica",
+          description: "Busca en el motor BM25 unificado sobre los apuntes del máster y todas las leyes consolidadas del BOE (CP, CC, LECrim, LEC, LOPJ, CE, LJV, LORPM, LOTJ, TRLGDCU, etc.). Admite citas directas (ej. '138 cp', '1258 cc', '42 bis ljv') y filtros opcionales asig:... o ley:.... Puedes llamarla varias veces con distintas consultas.",
           parameters: {
             type: "object",
             properties: {
               query: {
                 type: "string",
-                description: "Términos clave jurídicos, número de artículo y/o filtro asig:..."
+                description: "Términos jurídicos clave, cita de artículo (ej. '138 cp') y/o filtro asig:... o ley:..."
+              },
+              ambito: {
+                type: "string",
+                enum: ["all", "notes", "laws"],
+                description: "Filtra por todo ('all'), solo apuntes ('notes') o solo leyes del BOE ('laws'). Por defecto 'all'."
+              },
+              incluir_historial: {
+                type: "boolean",
+                description: "Ponlo a true solo si el estudiante pregunta por reformas anteriores, derogaciones o evolución histórica de un artículo del BOE."
               }
             },
             required: ["query"]
@@ -926,25 +896,26 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     }
 
     function formatSourcesTrace(searchResult) {
-      const { hits, quality } = searchResult;
+      const { hits } = searchResult;
       if (!hits.length) {
-        return "⚠️ Sin coincidencias en el índice BM25.";
+        return "⚠️ Sin coincidencias en apuntes ni leyes del BOE.";
       }
 
       const uniqueLinks = [];
       const seen = new Set();
-      hits.forEach(h => {
-        const key = `${h.asigId}-${h.temaId}-${h.seccion}`;
+      hits.forEach((h) => {
+        const key = `${h.kind}-${h.enlace}-${h.seccion}`;
         if (!seen.has(key)) {
           seen.add(key);
-          uniqueLinks.push(`<a href="${h.enlace}">${escapeHtml(h.asignatura)} · ${escapeHtml(h.tema.split(":")[0])} (${escapeHtml(h.seccion)})</a>`);
+          const icon = h.kind === "law" ? "📜" : "📚";
+          const label = h.kind === "law"
+            ? `${h.grupo} · ${h.titulo}${h.historialIncluido ? " (+historial)" : ""}`
+            : `${h.grupo} · ${h.titulo.split(":")[0]} (${h.seccion})`;
+          uniqueLinks.push(`${icon} <a href="${h.enlace}">${escapeHtml(label)}</a>`);
         }
       });
 
-      const prefix = quality === "partial"
-        ? "⚠️ Sin número exacto; bloques relacionados: "
-        : "📚 Bloques BM25 entregados al modelo: ";
-      return prefix + uniqueLinks.join(" | ");
+      return "🔎 Fuentes reales cargadas: " + uniqueLinks.join(" | ");
     }
 
     async function runRagPipeline(userPrompt, chatHistory, onTraceUpdate) {
@@ -955,27 +926,29 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
       };
 
       if (appConfig.ragMode === "direct") {
-        const expanded = expandirConsultaJuridica(userPrompt);
-        addTrace(`🔍 Consulta BM25: <code>${escapeHtml(expanded)}</code>`);
-        const searchRes = buscarEnApuntes(userPrompt, 6);
+        addTrace(`🔍 SistemSearch BM25 (Apuntes + BOE): <code>${escapeHtml(userPrompt)}</code>`);
+        const searchRes = await buscarBaseJuridica(userPrompt, { scope: "all", maxResults: 7 });
         addTrace(formatSourcesTrace(searchRes));
 
         if (!searchRes.hits.length) {
           return {
-            reply: "No consta información sobre esta consulta en los apuntes indexados.",
+            reply: "No consta información sobre esta consulta ni en los apuntes ni en las leyes del BOE indexadas.",
             traces: traceLogs
           };
         }
 
-        const formattedFragments = searchRes.hits.map((h, i) =>
-          `<fragmento id="${i + 1}" fuente="[${h.asignatura} · ${h.tema.split(":")[0]} — ${h.seccion}](${h.enlace})">\n${h.extracto}\n</fragmento>`
-        ).join("\n\n");
+        const formattedFragments = searchRes.hits.map((h, i) => {
+          const tipo = h.kind === "law" ? "ley" : "apunte";
+          const estadoAttr = h.kind === "law" ? ` estado="${h.derogado ? "DEROGADO" : "VIGENTE"}"` : "";
+          const histAttr = h.kind === "law" && h.tieneHistorial ? ` tiene_historial="si"` : "";
+          return `<fragmento id="${i + 1}" tipo="${tipo}"${estadoAttr}${histAttr} fuente="${h.citaMarkdown}">\n${h.extracto}\n</fragmento>`;
+        }).join("\n\n");
 
         const messages = [
           { role: "system", content: SYSTEM_PROMPT },
           {
             role: "user",
-            content: `FRAGMENTOS DE LOS APUNTES:\n${formattedFragments}\n\nPREGUNTA DEL ESTUDIANTE:\n${userPrompt}`
+            content: `FUENTES RECUPERADAS (APUNTES Y BOE):\n${formattedFragments}\n\nPREGUNTA DEL ESTUDIANTE:\n${userPrompt}`
           }
         ];
 
@@ -987,13 +960,13 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
       }
 
       // Modo Agéntico (Tool Calling)
-      const recentContext = chatHistory.slice(-2).map(m => ({ role: m.role, content: m.content }));
+      const recentContext = chatHistory.slice(-2).map((m) => ({ role: m.role, content: m.content }));
       const messages = [
         { role: "system", content: SYSTEM_PROMPT },
         ...recentContext,
         {
           role: "user",
-          content: `Consulta del estudiante: "${userPrompt}". Utiliza buscar_apuntes (puedes lanzar varias consultas con distintos términos jurídicos si hace falta) y responde basándote estrictamente en los fragmentos obtenidos.`
+          content: `Consulta del estudiante: "${userPrompt}". Utiliza buscar_base_juridica (puedes consultar tanto leyes del BOE como apuntes en varias llamadas si hace falta) y responde basándote estrictamente en los fragmentos reales obtenidos.`
         }
       ];
 
@@ -1023,9 +996,16 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
             let args = {};
             try { args = JSON.parse(tc.function.arguments || "{}"); } catch (e) {}
             const q = args.query || userPrompt;
-            addTrace(`🧠 Razonando → BM25: <code>${escapeHtml(q)}</code>`);
+            const ambito = args.ambito || "all";
+            const inclHist = typeof args.incluir_historial === "boolean" ? args.incluir_historial : undefined;
 
-            const searchRes = buscarEnApuntes(q, 5);
+            addTrace(`🧠 Razonando → SistemSearch [${escapeHtml(ambito)}]: <code>${escapeHtml(q)}</code>`);
+
+            const searchRes = await buscarBaseJuridica(q, {
+              scope: ambito,
+              maxResults: 6,
+              incluirHistorial: inclHist
+            });
             addTrace(formatSourcesTrace(searchRes));
 
             messages.push({
@@ -1033,7 +1013,10 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
               tool_call_id: tc.id,
               content: JSON.stringify(searchRes.hits.map((h, i) => ({
                 id: i + 1,
-                cita_markdown: `[${h.asignatura} · ${h.tema.split(":")[0]} — ${h.seccion}](${h.enlace})`,
+                tipo: h.kind === "law" ? "ley_boe" : "apunte",
+                estado: h.kind === "law" ? (h.derogado ? "DEROGADO" : "VIGENTE") : "apunte",
+                tiene_historial_reformas: h.tieneHistorial,
+                cita_markdown: h.citaMarkdown,
                 contenido: h.extracto
               })))
             });
@@ -1061,7 +1044,7 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     const btnSend = document.getElementById("btn-send");
 
     function escapeHtml(str) {
-      return (str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      return (str || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
     function createNewChat() {
@@ -1073,7 +1056,7 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     }
 
     function getActiveChat() {
-      let chat = chats.find(c => c.id === activeChatId);
+      let chat = chats.find((c) => c.id === activeChatId);
       if (!chat) {
         createNewChat();
         chat = chats[0];
@@ -1084,7 +1067,7 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     function renderHistoryList() {
       const list = document.getElementById("history-list");
       list.innerHTML = "";
-      chats.forEach(chat => {
+      chats.forEach((chat) => {
         const item = document.createElement("div");
         item.className = `history-item ${chat.id === activeChatId ? "active" : ""}`;
         item.innerHTML = `
@@ -1099,7 +1082,7 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
         });
         item.querySelector(".btn-del-chat").addEventListener("click", (e) => {
           e.stopPropagation();
-          chats = chats.filter(c => c.id !== chat.id);
+          chats = chats.filter((c) => c.id !== chat.id);
           if (activeChatId === chat.id) activeChatId = chats.length ? chats[0].id : null;
           saveChats();
           renderActiveChat();
@@ -1110,22 +1093,22 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
 
     function renderActiveChat() {
       messagesContainer.innerHTML = "";
-      const chat = chats.find(c => c.id === activeChatId);
+      const chat = chats.find((c) => c.id === activeChatId);
 
       if (!chat || chat.messages.length === 0) {
         messagesContainer.innerHTML = `
           <div class="msg-wrapper msg-assistant">
             <div class="msg-bubble">
-              <p><strong>⚖️ Asistente Jurídico RAG (Motor MiniSearch BM25)</strong></p>
-              <p>Indexación BM25 con expansión automática de términos jurídicos y citas directas a tus apuntes.</p>
-              <p style="font-size:13px; color:var(--muted);">Ejemplos: <em>"Plazos de la hipoteca"</em>, <em>"¿Qué regula el artículo 1258?"</em> o <em>"Clasificación técnica de los contratos"</em>.</p>
+              <p><strong>⚖️ Asistente Jurídico RAG (Apuntes + Leyes del BOE)</strong></p>
+              <p>Búsqueda unificada BM25 sobre el temario y la legislación consolidada, con lectura directa de los archivos reales e historial de reformas.</p>
+              <p style="font-size:13px; color:var(--muted);">Ejemplos: <em>"¿Qué regula el 138 cp?"</em>, <em>"Plazos de prescripción de la hipoteca"</em> o <em>"Reformas anteriores del art. 14 LJV"</em>.</p>
             </div>
           </div>
         `;
         return;
       }
 
-      chat.messages.forEach(msg => appendMessageToDOM(msg.role, msg.content, msg.traces));
+      chat.messages.forEach((msg) => appendMessageToDOM(msg.role, msg.content, msg.traces));
       messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
 
@@ -1139,7 +1122,7 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
         bubble.textContent = content;
       } else {
         const traceHtml = (traces && traces.length)
-          ? `<div class="tool-trace">${traces.map(t => `<div>${t}</div>`).join("")}</div>`
+          ? `<div class="tool-trace">${traces.map((t) => `<div>${t}</div>`).join("")}</div>`
           : "";
         const parsedMd = typeof marked !== "undefined" ? marked.parse(content) : escapeHtml(content);
         bubble.innerHTML = traceHtml + parsedMd;
@@ -1177,11 +1160,11 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
       chatInput.style.height = "auto";
       btnSend.disabled = true;
 
-      const loadingBubble = appendMessageToDOM("assistant", "_Buscando con MiniSearch BM25..._", ["⏳ Consultando índice BM25..."]);
+      const loadingBubble = appendMessageToDOM("assistant", "_Consultando apuntes y leyes del BOE..._", ["⏳ Buscando en SistemSearch BM25..."]);
 
       try {
         const result = await runRagPipeline(text, priorMessages, (liveTraces) => {
-          loadingBubble.innerHTML = `<div class="tool-trace">${liveTraces.map(t => `<div>${t}</div>`).join("")}</div><p><em>Redactando respuesta...</em></p>`;
+          loadingBubble.innerHTML = `<div class="tool-trace">${liveTraces.map((t) => `<div>${t}</div>`).join("")}</div><p><em>Redactando respuesta...</em></p>`;
           messagesContainer.scrollTop = messagesContainer.scrollHeight;
         });
 
@@ -1189,7 +1172,7 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
         saveChats();
 
         const traceHtml = result.traces.length
-          ? `<div class="tool-trace">${result.traces.map(t => `<div>${t}</div>`).join("")}</div>`
+          ? `<div class="tool-trace">${result.traces.map((t) => `<div>${t}</div>`).join("")}</div>`
           : "";
         loadingBubble.innerHTML = traceHtml + (typeof marked !== "undefined" ? marked.parse(result.reply) : escapeHtml(result.reply));
       } catch (err) {
@@ -1309,7 +1292,7 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     updateHeaderStatus();
     renderHistoryList();
     renderActiveChat();
-    indexarApuntes();
+    inicializarBaseJuridica();
   </script>
   <script src="mobile.js" defer></script>
   <script src="/js/user-sync.js" defer></script>

@@ -42,7 +42,8 @@ const EXTERNAL_ASSETS = [
   'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
   'https://cdn.jsdelivr.net/npm/marked/marked.min.js',
   'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
-  'https://cdn.jsdelivr.net/npm/marked-katex-extension@5.1.2/lib/index.umd.js'
+  'https://cdn.jsdelivr.net/npm/marked-katex-extension@5.1.2/lib/index.umd.js',
+  'https://cdn.jsdelivr.net/npm/minisearch@7.1.0/dist/umd/index.min.js'
 ];
 
 const CDN_PREFIX = 'https://cdn.jsdelivr.net/';

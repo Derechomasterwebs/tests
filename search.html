@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buscador de Apuntes by MBC</title>
+  <title>Buscador de Apuntes y Leyes by MBC</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/x-icon" sizes="96x96" href="/apple-touch-icon.ico">
   <link rel="apple-touch-icon" sizes="96x96" href="/apple-touch-icon.ico">
@@ -28,7 +28,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 30px 15px 60px 15px; /* 60px abajo para no tapar los últimos resultados */
+      padding: 30px 15px 60px 15px;
     }
 
     .container {
@@ -91,7 +91,7 @@
     .search-tips-left {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
     .search-tips code {
@@ -162,7 +162,7 @@
     .result-header {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .result-asig {
@@ -178,12 +178,30 @@
       background: #e0e7ff;
       color: #1e3a8a;
     }
+    .badge-derogado {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .badge-historial {
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
     .result-title {
       font-size: 17px;
       font-weight: 600;
       color: #111;
       text-decoration: none;
       flex: 1;
+      min-width: 180px;
     }
     .result-title:hover {
       color: var(--accent);
@@ -206,7 +224,6 @@
       font-weight: 500;
     }
 
-    /* Extracto amplio y justificado */
     .result-snippet {
       font-size: 14.5px;
       color: #2b3035;
@@ -228,13 +245,14 @@
       font-weight: 600;
     }
 
-    /* Barra de acciones de cada resultado */
     .result-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-top: 4px;
       font-size: 13px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .btn-action {
       background: #f8f9fa;
@@ -262,6 +280,21 @@
       text-decoration: underline;
     }
 
+    .load-more-btn {
+      align-self: center;
+      padding: 9px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .load-more-btn:hover {
+      background: var(--badge-bg);
+    }
+
     .empty-msg {
       text-align: center;
       padding: 50px 16px;
@@ -271,7 +304,6 @@
       border-radius: 6px;
     }
 
-    /* Pie de página anclado al fondo */
     footer {
       position: fixed;
       bottom: 0;
@@ -298,25 +330,26 @@
     </nav>
 
     <div class="search-card">
-      <h1>Buscador de Apuntes y Casos Prácticos</h1>
+      <h1>Buscador de Apuntes y Leyes</h1>
       <div class="search-input-wrapper">
-        <input type="search" id="search-input" placeholder="Buscar requisitos, plazos, artículos (ej. plazos hipoteca, 1258, prescripción)..." disabled autocomplete="off">
+        <input type="search" id="search-input" placeholder="Buscar conceptos, plazos o artículos (ej. 138 cp, 1258 cc, prescripción hipoteca)..." disabled autocomplete="off">
       </div>
       <div class="search-tips">
         <div class="search-tips-left">
           <span><code>"frase exacta"</code></span>
           <span><code>-excluir</code></span>
           <span><code>asig:civil</code></span>
-          <span>· Ranking BM25 por epígrafes</span>
+          <span><code>ley:cp</code></span>
+          <span><code>138 cp</code></span>
         </div>
         <div class="scope-switch" role="group" aria-label="Ámbito de resultados">
           <button type="button" class="scope-btn active" data-scope="all">Todo</button>
           <button type="button" class="scope-btn" data-scope="notes">Solo Apuntes</button>
-          <button type="button" class="scope-btn" data-scope="laws">Solo ley</button>
+          <button type="button" class="scope-btn" data-scope="laws">Solo Leyes</button>
         </div>
       </div>
       <div class="status-bar">
-        <span id="index-status">Indexando documentos...</span>
+        <span id="index-status">Cargando motor de búsqueda...</span>
         <span id="metrics-status"></span>
       </div>
     </div>
@@ -328,9 +361,7 @@
     © 2026 Manuel Bernal Carvajal. Todos los derechos reservados. Prohibida su reutilización con fines de lucro sin autorización previa.
   </footer>
 
-  <script src="apuntes_config.js"></script>
-  <script src="leyes/leyes_config.js"></script>
-  <script src="leyes/citas_apuntes.js"></script>
+  <script src="sistemsearch/engine.js"></script>
   <script>
     const searchInput = document.getElementById("search-input");
     const indexStatus = document.getElementById("index-status");
@@ -338,562 +369,109 @@
     const resultsContainer = document.getElementById("results");
     const scopeButtons = Array.from(document.querySelectorAll(".scope-btn"));
 
-    const STOPWORDS_ES = new Set([
-      "el", "la", "los", "las", "un", "una", "unos", "unas", "lo", "al", "del",
-      "de", "en", "con", "por", "para", "sin", "sobre", "tras", "entre", "hasta",
-      "que", "cual", "cuales", "quien", "quienes", "como", "cuando", "donde",
-      "es", "son", "era", "fue", "ser", "esta", "estan", "hay", "tiene", "tienen",
-      "se", "su", "sus", "le", "les", "me", "te", "nos", "os", "mi", "tu",
-      "y", "o", "ni", "pero", "sino", "mas", "muy", "ya", "no", "si", "ante", "bajo",
-      "articulo", "art", "arts", "establece", "dice", "regula", "significa", "concepto",
-      "segun", "explica", "dime", "puedo", "codigo", "civil", "penal", "ley", "derecho"
-    ]);
+    const PAGE_SIZE = 35;
+    let activeScope = "all";
+    let debounceTimer = null;
+    let lastSearchOutput = null;
+    let renderedCount = 0;
 
-    let miniSearch = null;
-    let chunksById = new Map();
-    let vocabularyCount = 0;
-    let activeScope = "all"; // "all" | "notes" | "laws"
-    let searchSeq = 0;
+    function buildCard(item, highlightTerms) {
+      const { doc, score, exactCitation } = item;
+      const isLaw = doc.kind === "law";
+      const esc = window.SistemSearch.escapeHtml;
+      const snippetHtml = window.SistemSearch.formatSnippet(doc.text || doc.title, highlightTerms);
 
-    // Traductor: asigId + temaId (ruta falsa/lógica en config) -> ruta real del .md (ej. "civil/004.md")
-    const mdKeyByAsigTema = new Map();
-    if (typeof APUNTES_CONFIG !== "undefined" && Array.isArray(APUNTES_CONFIG)) {
-      APUNTES_CONFIG.forEach((asig) => {
-        (asig.temas || []).forEach((tema) => {
-          if (!tema.archivo) return;
-          const cleanRel = tema.archivo.replace(/^\.?\//, "").replace(/^apuntes\//i, "");
-          mdKeyByAsigTema.set(`${asig.id}::${tema.id}`, cleanRel);
-        });
-      });
+      const card = document.createElement("article");
+      card.className = isLaw ? "result-card law-card" : "result-card";
+
+      const crumbText = isLaw
+        ? `📜 ${doc.heading || doc.groupName}`
+        : `📍 Sección: ${doc.heading}`;
+
+      const badgesExtra = isLaw
+        ? `${doc.derogado ? '<span class="badge-derogado">Derogado</span>' : ""}${doc.historial ? '<span class="badge-historial" title="Este artículo tiene reformas anteriores en el visor BOE">Con historial</span>' : ""}`
+        : "";
+
+      const scoreText = exactCitation
+        ? "Cita directa · BOE"
+        : `${score.toFixed(1)} pts${isLaw ? " · BOE" : ""}`;
+
+      card.innerHTML = `
+        <div class="result-header">
+          <span class="result-asig">${esc(doc.groupName)}</span>
+          ${badgesExtra}
+          <a href="${doc.url}" class="result-title">${esc(doc.title)}</a>
+          <span class="result-score">${scoreText}</span>
+        </div>
+        <div class="result-section-crumb">${esc(crumbText)}</div>
+        <div class="result-snippet">${snippetHtml}</div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="copiarTextoPlano(this)">
+            📋 Copiar extracto
+          </button>
+          <a href="${doc.url}" class="link-viewer">${isLaw ? "Ver artículo en visor BOE →" : "Abrir tema completo →"}</a>
+        </div>
+      `;
+      return card;
     }
 
-    const promesasIndicesLeyes = new Map();
-    const cacheArticulosBOE = new Map();
+    function renderNextPage() {
+      if (!lastSearchOutput) return;
+      const existingBtn = resultsContainer.querySelector(".load-more-btn");
+      if (existingBtn) existingBtn.remove();
 
-    function normalizar(str) {
-      return (str || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
-    }
+      const { results, highlightTerms } = lastSearchOutput;
+      const slice = results.slice(renderedCount, renderedCount + PAGE_SIZE);
+      const frag = document.createDocumentFragment();
+      slice.forEach((item) => frag.appendChild(buildCard(item, highlightTerms)));
+      resultsContainer.appendChild(frag);
+      renderedCount += slice.length;
 
-    function escapeHtml(str) {
-      return (str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[m]));
-    }
-
-    function initMiniSearch() {
-      const vocabSet = new Set();
-      miniSearch = new MiniSearch({
-        fields: ["temaTitulo", "heading", "texto"],
-        storeFields: ["id"],
-        processTerm: (term) => {
-          const clean = normalizar(term).replace(/[^a-z0-9]/g, "");
-          if (!clean) return null;
-          if (!/^\d+$/.test(clean) && (clean.length < 3 || STOPWORDS_ES.has(clean))) return null;
-          vocabSet.add(clean);
-          vocabularyCount = vocabSet.size;
-          return clean;
-        },
-        searchOptions: {
-          boost: { heading: 3.0, temaTitulo: 1.8, texto: 1.0 },
-          fuzzy: (term) => (/^\d+$/.test(term) || term.length < 5 ? false : 0.18),
-          prefix: (term) => !/^\d+$/.test(term) && term.length >= 4,
-          combineWith: "OR"
-        }
-      });
-    }
-
-    async function indexarBaseConocimiento() {
-      const t0 = performance.now();
-      if (typeof APUNTES_CONFIG === "undefined" || !APUNTES_CONFIG.length) {
-        indexStatus.textContent = "No se detectó configuración en apuntes_config.js";
-        return;
-      }
-
-      initMiniSearch();
-      chunksById.clear();
-
-      const descargas = [];
-      const docsToIndex = [];
-      let temasCargados = 0;
-      let nextId = 1;
-
-      APUNTES_CONFIG.forEach(asig => {
-        asig.temas.forEach(tema => {
-          descargas.push(
-            fetch(tema.archivo)
-              .then(res => res.ok ? res.text() : "")
-              .then(rawContent => {
-                if (!rawContent || !rawContent.trim()) return;
-                temasCargados++;
-
-                const lineas = rawContent.split("\n");
-                let currentH = "Introducción general";
-                let currentSub = "";
-                let block = [];
-
-                const pushChunk = () => {
-                  const text = block.join("\n").trim();
-                  if (!text || text.length < 25) {
-                    block = [];
-                    return;
-                  }
-                  const fullHeading = currentSub ? `${currentH} > ${currentSub}` : currentH;
-                  const docObj = {
-                    id: nextId++,
-                    asigId: asig.id,
-                    asigNombre: asig.asignatura,
-                    temaId: tema.id,
-                    temaTitulo: tema.titulo,
-                    heading: fullHeading,
-                    texto: text,
-                    normFull: normalizar(fullHeading + "\n" + text),
-                    normTitle: normalizar(tema.titulo)
-                  };
-                  chunksById.set(docObj.id, docObj);
-                  docsToIndex.push(docObj);
-                  block = [];
-                };
-
-                lineas.forEach(l => {
-                  const trimmed = l.trim();
-                  if (/^#{1,3}\s+/.test(trimmed)) {
-                    pushChunk();
-                    currentH = trimmed.replace(/^#{1,3}\s+/, "").replace(/\*\*/g, "").trim();
-                    currentSub = "";
-                  } else if (/^\*\*[^*]{4,110}\*\*$/.test(trimmed) && block.join("\n").trim().length > 180) {
-                    pushChunk();
-                    currentSub = trimmed.replace(/^\*\*|\*\*$/g, "").trim();
-                  } else {
-                    block.push(l);
-                  }
-                });
-                pushChunk();
-              })
-              .catch(() => null)
-          );
-        });
-      });
-
-      await Promise.all(descargas);
-      miniSearch.addAll(docsToIndex);
-
-      const t1 = performance.now();
-      indexStatus.textContent = `${temasCargados} temas · ${docsToIndex.length} epígrafes (${vocabularyCount} términos)`;
-      metricsStatus.textContent = `Listo en ${(t1 - t0).toFixed(0)} ms`;
-      searchInput.disabled = false;
-      searchInput.focus();
-
-      const urlParams = new URLSearchParams(window.location.search);
-      const queryInicial = urlParams.get("q");
-      if (queryInicial && queryInicial.trim()) {
-        searchInput.value = queryInicial.trim();
-        ejecutarBusqueda();
+      if (renderedCount < results.length) {
+        const remaining = results.length - renderedCount;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "load-more-btn";
+        btn.textContent = `Mostrar más resultados (${Math.min(PAGE_SIZE, remaining)} de ${remaining} restantes)`;
+        btn.addEventListener("click", renderNextPage);
+        resultsContainer.appendChild(btn);
       }
     }
 
-    function parsearQuery(input) {
-      let q = input;
-      let filterAsig = null;
-
-      const asigMatch = q.match(/\basig:([a-z0-9_-]+)/i);
-      if (asigMatch) {
-        filterAsig = normalizar(asigMatch[1]);
-        q = q.replace(asigMatch[0], " ");
-      }
-
-      const exactPhrases = [];
-      const quoteRegex = /"([^"]+)"/g;
-      let m;
-      while ((m = quoteRegex.exec(q)) !== null) {
-        if (m[1].trim()) exactPhrases.push(normalizar(m[1].trim()));
-      }
-      q = q.replace(quoteRegex, " ");
-
-      const negativeTerms = [];
-      const notRegex = /(?:^|\s)-([a-z0-9áéíóúñü]+)/gi;
-      while ((m = notRegex.exec(q)) !== null) {
-        if (m[1].trim()) negativeTerms.push(normalizar(m[1].trim()));
-      }
-      q = q.replace(notRegex, " ");
-
-      const cleanTerms = normalizar(q)
-        .split(/\s+/)
-        .map(t => t.replace(/[^a-z0-9]/g, ""))
-        .filter(t => t.length >= 2 && !STOPWORDS_ES.has(t));
-
-      return { filterAsig, exactPhrases, negativeTerms, cleanTerms, cleanQueryText: q.trim() };
-    }
-
-    function expandirConsultaJuridica(q) {
-      const norm = normalizar(q);
-      let extra = "";
-      if (/\bplazos?\b/.test(norm)) {
-        extra += " prescripcion caducidad duracion anos dias habiles";
-      }
-      if (/\brequisitos?\b/.test(norm)) {
-        extra += " elementos presupuestos condiciones";
-      }
-      return (q + extra).trim();
-    }
-
-    function formatearExtracto(rawText, highlightTerms) {
-      let textoLimpio = rawText.trim();
-
-      if (textoLimpio.length > 900) {
-        const normTxt = normalizar(textoLimpio);
-        let bestIdx = -1;
-
-        for (const t of highlightTerms) {
-          const safe = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          const rx = /^\d+$/.test(t) ? new RegExp(`\\b${safe}\\b`) : new RegExp(safe);
-          const m = normTxt.match(rx);
-          if (m) {
-            bestIdx = m.index;
-            break;
-          }
-        }
-
-        let start = 0;
-        if (bestIdx > 180) {
-          const prevBreak = textoLimpio.lastIndexOf("\n", bestIdx - 60);
-          start = prevBreak !== -1 ? prevBreak + 1 : Math.max(0, bestIdx - 140);
-        }
-        let end = Math.min(textoLimpio.length, start + 880);
-        const nextBreak = textoLimpio.indexOf("\n", end - 40);
-        if (nextBreak !== -1 && nextBreak < end + 90) end = nextBreak;
-
-        textoLimpio = (start > 0 ? "[...] " : "") + textoLimpio.substring(start, end).trim() + (end < rawText.trim().length ? " [...]" : "");
-      }
-
-      let safeHtml = escapeHtml(textoLimpio);
-
-      const uniqueSorted = [...new Set(highlightTerms)]
-        .filter(t => t && t.length >= 2)
-        .sort((a, b) => b.length - a.length);
-
-      uniqueSorted.forEach(term => {
-        const accentMap = {
-          a: "[aáàä]", e: "[eéèë]", i: "[iíìï]", o: "[oóòö]", u: "[uúùü]", n: "[nñ]"
-        };
-        const pattern = term
-          .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-          .replace(/[aeioun]/gi, ch => accentMap[ch.toLowerCase()] || ch);
-
-        const rx = /^\d+$/.test(term)
-          ? new RegExp(`(?<![<\\w])(${pattern})(?![>\\w])`, "gi")
-          : new RegExp(`(?![^<]*>)(${pattern})`, "gi");
-
-        safeHtml = safeHtml.replace(rx, "<mark>$1</mark>");
-      });
-
-      return safeHtml;
-    }
-
-    function traducirClaveMdApunte(asigId, temaId) {
-      return mdKeyByAsigTema.get(`${asigId}::${temaId}`) || `${asigId}/${temaId}.md`;
-    }
-
-    function obtenerArticulosCitadosPorApuntes(noteDocs) {
-      if (!window.CITAS_APUNTES_BOE || !Array.isArray(window.LEYES_CONFIG)) return [];
-
-      const clavesMd = new Set(noteDocs.map((d) => traducirClaveMdApunte(d.asigId, d.temaId)));
-      const refs = [];
-      const vistas = new Set();
-
-      for (const [claveLeyArt, apuntesList] of Object.entries(window.CITAS_APUNTES_BOE)) {
-        if (!Array.isArray(apuntesList)) continue;
-        const coincide = apuntesList.some((rutaMd) => clavesMd.has(rutaMd));
-        if (!coincide) continue;
-
-        const [leyId, artId] = claveLeyArt.split("/");
-        if (!leyId || !artId) continue;
-
-        const key = `${leyId}/${artId}`;
-        if (!vistas.has(key)) {
-          vistas.add(key);
-          refs.push({ leyId, artId });
-        }
-      }
-
-      return refs.slice(0, 30);
-    }
-
-    function cargarIndiceLeyBajoDemanda(leyMeta) {
-      window.INDICES_LEYES = window.INDICES_LEYES || {};
-      if (window.INDICES_LEYES[leyMeta.id]) {
-        return Promise.resolve(window.INDICES_LEYES[leyMeta.id]);
-      }
-      if (!leyMeta.indiceScript) {
-        return Promise.resolve(null);
-      }
-      if (promesasIndicesLeyes.has(leyMeta.id)) {
-        return promesasIndicesLeyes.get(leyMeta.id);
-      }
-
-      const promesa = new Promise((resolve) => {
-        const s = document.createElement("script");
-        s.src = leyMeta.indiceScript;
-        s.async = true;
-        s.onload = () => resolve(window.INDICES_LEYES[leyMeta.id] || null);
-        s.onerror = () => resolve(null);
-        document.body.appendChild(s);
-      });
-
-      promesasIndicesLeyes.set(leyMeta.id, promesa);
-      return promesa;
-    }
-
-    async function obtenerTextoArticuloBOE(rutaArchivo) {
-      if (!rutaArchivo) return "";
-      if (cacheArticulosBOE.has(rutaArchivo)) return cacheArticulosBOE.get(rutaArchivo);
-      try {
-        const res = await fetch(rutaArchivo);
-        if (!res.ok) return "";
-        const txt = await res.text();
-        const vigente = txt.split("<!-- HISTORIAL_BOE -->")[0]
-          .replace(/^#+\s+.*$/gm, "")
-          .replace(/\s+/g, " ")
-          .trim();
-        cacheArticulosBOE.set(rutaArchivo, vigente);
-        return vigente;
-      } catch {
-        return "";
-      }
-    }
-
-    function puntuarArticuloBOE(artMeta, leyNombre, textoArt, parsed, highlightList) {
-      const normTitle = normalizar(artMeta.titulo || "");
-      const normCrumb = normalizar([artMeta.libro, artMeta.tituloNorma, artMeta.capitulo, leyNombre].filter(Boolean).join(" "));
-      const normBody = normalizar(textoArt || "");
-      const normAll = `${normTitle}\n${normCrumb}\n${normBody}`;
-
-      // Si hay términos excluidos o frases exactas que no están en el artículo, penalizar fuerte
-      if (parsed.negativeTerms.some((neg) => normAll.includes(neg))) {
-        return -1;
-      }
-      if (parsed.exactPhrases.length > 0 && !parsed.exactPhrases.every((p) => normAll.includes(p))) {
-        return 0.2;
-      }
-
-      let score = 0.5; // Base mínima por estar citado por un apunte relevante
-      const terms = [...new Set(highlightList)].filter((t) => t && t.length >= 2);
-
-      for (const term of terms) {
-        const safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const isNum = /^\d+$/.test(term);
-        const rx = isNum ? new RegExp(`\\b${safe}\\b`, "i") : new RegExp(safe, "i");
-
-        if (rx.test(normTitle)) score += isNum ? 4.5 : 3.0;
-        if (rx.test(normCrumb)) score += isNum ? 2.5 : 1.8;
-
-        if (rx.test(normBody)) {
-          const globalRx = isNum ? new RegExp(`\\b${safe}\\b`, "gi") : new RegExp(safe, "gi");
-          const matches = normBody.match(globalRx);
-          const count = matches ? Math.min(matches.length, 6) : 1;
-          score += (isNum ? 2.0 : 1.1) + (count - 1) * 0.35;
-        }
-      }
-
-      return Number(score.toFixed(1));
-    }
-
-    async function construirTarjetasLeyesCitadas(noteDocs, parsed, highlightList, seqId) {
-      if (activeScope === "notes") return [];
-      const refs = obtenerArticulosCitadosPorApuntes(noteDocs);
-      if (refs.length === 0) return [];
-
-      const leyMetaMap = new Map((window.LEYES_CONFIG || []).map((l) => [l.id, l]));
-      const leyesNecesarias = Array.from(new Set(refs.map((r) => r.leyId)))
-        .map((id) => leyMetaMap.get(id))
-        .filter(Boolean);
-
-      if (leyesNecesarias.length === 0) return [];
-
-      await Promise.all(leyesNecesarias.map((meta) => cargarIndiceLeyBajoDemanda(meta)));
-      if (seqId !== searchSeq) return [];
-
-      const candidatos = [];
-      for (const { leyId, artId } of refs) {
-        const leyMeta = leyMetaMap.get(leyId);
-        const indiceData = window.INDICES_LEYES?.[leyId];
-        const artMeta = indiceData?.articulos?.find((a) => a.id === artId);
-        if (!leyMeta || !artMeta) continue;
-
-        const textoArt = await obtenerTextoArticuloBOE(artMeta.archivo);
-        if (seqId !== searchSeq) return [];
-
-        const score = puntuarArticuloBOE(artMeta, leyMeta.nombre, textoArt, parsed, highlightList);
-        if (score < 0) continue;
-
-        candidatos.push({ leyMeta, artMeta, textoArt, score });
-      }
-
-      // Ordenar de mayor a menor puntuación dentro de los artículos recuperados
-      candidatos.sort((a, b) => b.score - a.score);
-
-      return candidatos.map(({ leyMeta, artMeta, textoArt, score }) => {
-        const href = `leyes.html?ley=${encodeURIComponent(leyMeta.id)}&art=${encodeURIComponent(artMeta.id)}`;
-        const crumb = [artMeta.libro, artMeta.tituloNorma, artMeta.capitulo].filter(Boolean).join(" › ") || leyMeta.nombre;
-        const snippetHtml = formatearExtracto(textoArt || artMeta.titulo, highlightList);
-
-        const card = document.createElement("article");
-        card.className = "result-card law-card";
-        card.innerHTML = `
-          <div class="result-header">
-            <span class="result-asig">${escapeHtml(leyMeta.nombre)}</span>
-            <a href="${href}" class="result-title">${escapeHtml(artMeta.titulo)}</a>
-            <span class="result-score">${score.toFixed(1)} pts · BOE</span>
-          </div>
-          <div class="result-section-crumb">📜 ${escapeHtml(crumb)}</div>
-          <div class="result-snippet">${snippetHtml}</div>
-          <div class="result-actions">
-            <button type="button" class="btn-action" onclick="copiarTextoPlano(this)">
-              📋 Copiar extracto
-            </button>
-            <a href="${href}" class="link-viewer">Ver artículo en visor BOE →</a>
-          </div>
-        `;
-        return card;
-      });
-    }
-
-    async function ejecutarBusqueda() {
-      const currentSeq = ++searchSeq;
+    function ejecutarBusqueda() {
       const rawInput = searchInput.value.trim();
       if (rawInput.length < 2) {
         resultsContainer.innerHTML = "";
         metricsStatus.textContent = "";
+        lastSearchOutput = null;
         return;
       }
 
-      const t0 = performance.now();
-      const parsed = parsearQuery(rawInput);
-
-      const queryBase = [parsed.cleanQueryText, ...parsed.exactPhrases].join(" ").trim();
-      if (!queryBase) {
-        resultsContainer.innerHTML = "";
-        return;
-      }
-
-      const expandedQuery = expandirConsultaJuridica(queryBase);
-      const requestedNumbers = parsed.cleanTerms.filter(t => /^\d+$/.test(t));
-
-      // 1. Buscar primero en apuntes (BM25)
-      const rawResults = miniSearch.search(expandedQuery, {
-        filter: (res) => {
-          const doc = chunksById.get(res.id);
-          if (!doc) return false;
-          if (parsed.filterAsig && !normalizar(doc.asigId).includes(parsed.filterAsig)) return false;
-          if (parsed.negativeTerms.some(neg => doc.normFull.includes(neg) || doc.normTitle.includes(neg))) return false;
-          if (!parsed.exactPhrases.every(p => doc.normFull.includes(p) || doc.normTitle.includes(p))) return false;
-          return true;
-        }
+      const out = window.SistemSearch.search(rawInput, {
+        scope: activeScope,
+        limit: 140
       });
 
-      let orderedResults = rawResults;
-      if (requestedNumbers.length > 0) {
-        const withNum = rawResults.filter(r => {
-          const doc = chunksById.get(r.id);
-          return requestedNumbers.some(n => new RegExp(`\\b${n}\\b`).test(doc.normFull));
-        });
-        if (withNum.length > 0) orderedResults = withNum;
-      }
-
-      const topNoteDocs = orderedResults.slice(0, 35).map((r) => ({
-        score: r.score,
-        doc: chunksById.get(r.id)
-      })).filter((x) => x.doc);
-
-      const t1 = performance.now();
-      metricsStatus.textContent = `${orderedResults.length} epígrafe(s) en ${(t1 - t0).toFixed(1)} ms`;
-
-      if (topNoteDocs.length === 0) {
-        resultsContainer.innerHTML = `<div class="empty-msg">No se encontraron fundamentos para "<strong>${escapeHtml(rawInput)}</strong>".</div>`;
-        return;
-      }
-
-      const anchorTerms = [
-        ...requestedNumbers,
-        ...parsed.exactPhrases,
-        ...parsed.cleanTerms.filter(t => !/^\d+$/.test(t)).sort((a, b) => b.length - a.length)
-      ];
-      const highlightList = [
-        ...anchorTerms,
-        ...(expandedQuery !== queryBase ? ["prescripcion", "caducidad", "anos", "dias"] : [])
-      ];
-
+      lastSearchOutput = out;
+      renderedCount = 0;
       resultsContainer.innerHTML = "";
 
-      if (activeScope !== "laws") {
-        topNoteDocs.forEach(({ score, doc }, index) => {
-          const card = document.createElement("article");
-          card.className = "result-card";
+      const noteHits = out.results.filter((r) => r.doc.kind === "note").length;
+      const lawHits = out.results.filter((r) => r.doc.kind === "law").length;
+      metricsStatus.textContent = `${out.total} resultado(s) (${noteHits} apuntes · ${lawHits} leyes) en ${out.elapsedMs.toFixed(1)} ms`;
 
-          const cleanLink = `apuntes.html?asig=${encodeURIComponent(doc.asigId)}&tema=${encodeURIComponent(doc.temaId)}`;
-          const snippetHtml = formatearExtracto(doc.texto, highlightList);
-
-          card.innerHTML = `
-            <div class="result-header">
-              <span class="result-asig">${escapeHtml(doc.asigNombre)}</span>
-              <a href="${cleanLink}" class="result-title">${escapeHtml(doc.temaTitulo)}</a>
-              <span class="result-score">${score.toFixed(1)} pts</span>
-            </div>
-            <div class="result-section-crumb">📍 Sección: ${escapeHtml(doc.heading)}</div>
-            <div class="result-snippet" id="snippet-${index}">${snippetHtml}</div>
-            <div class="result-actions">
-              <button type="button" class="btn-action" onclick="copiarAlPortapapeles(${index}, this)">
-                📋 Copiar extracto
-              </button>
-              <a href="${cleanLink}" class="link-viewer">Abrir tema completo →</a>
-            </div>
-          `;
-          resultsContainer.appendChild(card);
-        });
+      if (out.results.length === 0) {
+        const esc = window.SistemSearch.escapeHtml;
+        resultsContainer.innerHTML = `<div class="empty-msg">No se encontraron resultados para "<strong>${esc(rawInput)}</strong>".</div>`;
+        return;
       }
 
-      // 2. Buscar, puntuar y ordenar los artículos citados por esos apuntes
-      if (activeScope !== "notes") {
-        const lawCards = await construirTarjetasLeyesCitadas(
-          topNoteDocs.map((x) => x.doc),
-          parsed,
-          highlightList,
-          currentSeq
-        );
-        if (currentSeq !== searchSeq) return;
-
-        if (activeScope === "laws" && lawCards.length === 0) {
-          resultsContainer.innerHTML = `<div class="empty-msg">Los apuntes coincidentes no tienen artículos enlazados en el índice de leyes.</div>`;
-          return;
-        }
-
-        lawCards.forEach((card) => resultsContainer.appendChild(card));
-      }
+      renderNextPage();
     }
 
-    window.copiarAlPortapapeles = function(index, btn) {
-      const doc = document.getElementById(`snippet-${index}`);
-      if (!doc) return;
-      const textToCopy = doc.innerText || doc.textContent;
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        if (!btn) return;
-        const originalText = btn.innerHTML;
-        btn.innerHTML = "✅ ¡Copiado!";
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-        }, 1500);
-      });
-    };
-
-    window.copiarTextoPlano = function(btn) {
+    window.copiarTextoPlano = function (btn) {
       const card = btn.closest(".result-card");
-      const snip = card?.querySelector(".result-snippet");
+      const snip = card && card.querySelector(".result-snippet");
       if (!snip) return;
       navigator.clipboard.writeText(snip.innerText || snip.textContent).then(() => {
         const originalText = btn.innerHTML;
@@ -912,8 +490,37 @@
       });
     });
 
-    searchInput.addEventListener("input", ejecutarBusqueda);
-    indexarBaseConocimiento();
+    searchInput.addEventListener("input", () => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(ejecutarBusqueda, 130);
+    });
+
+    (async function boot() {
+      try {
+        const stats = await window.SistemSearch.init({
+          onProgress: (msg) => {
+            indexStatus.textContent = msg;
+          }
+        });
+        indexStatus.textContent =
+          `${stats.asignaturasCount} asignaturas (${stats.notesCount} epígrafes) · ` +
+          `${stats.leyesCount} leyes (${stats.lawsCount} artículos) · ` +
+          `${stats.vocabularyCount} términos`;
+        metricsStatus.textContent = `Listo en ${stats.elapsedMs.toFixed(0)} ms`;
+        searchInput.disabled = false;
+        searchInput.focus();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryInicial = urlParams.get("q");
+        if (queryInicial && queryInicial.trim()) {
+          searchInput.value = queryInicial.trim();
+          ejecutarBusqueda();
+        }
+      } catch (err) {
+        console.error("[search.html]", err);
+        indexStatus.textContent = "Error cargando el índice de búsqueda. Ejecuta scripts/generar_busqueda.py.";
+      }
+    })();
   </script>
   <script src="mobile.js" defer></script>
   <script src="/js/user-sync.js" defer></script>
