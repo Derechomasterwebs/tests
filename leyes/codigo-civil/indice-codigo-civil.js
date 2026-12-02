@@ -5,7 +5,7 @@ window.INDICES_LEYES["codigo-civil"] = {
   "idBoe": "BOE-A-1889-4763",
   "nombre": "Código Civil",
   "urlBoe": "https://www.boe.es/eli/es/rd/1889/07/24/(1)/con",
-  "actualizado": "2026-12-01",
+  "actualizado": "2026-12-02",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",
