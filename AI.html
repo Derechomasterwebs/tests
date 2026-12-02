@@ -359,17 +359,59 @@
       background: var(--surface);
       color: var(--text);
     }
-    .key-input-row {
+    .key-input-row, .model-input-row {
       display: flex;
       gap: 8px;
     }
-    .key-input-row button {
+    .key-input-row button, .model-input-row button {
       padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: #f1f5f9;
+      color: #1e293b;
       cursor: pointer;
       font-size: 13px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .key-input-row button:hover, .model-input-row button:hover {
+      background: #e2e8f0;
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    .field-hint.ok { color: #15803d; font-weight: 500; }
+    .field-hint.err { color: #b91c1c; font-weight: 500; }
+
+    .custom-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .custom-presets-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-chip:hover {
+      border-color: var(--accent);
+      background: var(--badge-bg);
+      color: var(--badge-text);
     }
 
     .modal-actions {
@@ -442,6 +484,17 @@
       color: #fca5a5 !important;
     }
     html[data-mbc-theme="dark"] .history-item:hover { background: #334155 !important; }
+    html[data-mbc-theme="dark"] .key-input-row button,
+    html[data-mbc-theme="dark"] .model-input-row button,
+    html[data-mbc-theme="dark"] .preset-chip {
+      background: #1e293b !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+    html[data-mbc-theme="dark"] .preset-chip:hover {
+      border-color: #60a5fa !important;
+      color: #93c5fd !important;
+    }
 
     @media (max-width: 768px) {
       aside.history-sidebar {
@@ -509,26 +562,44 @@
         <select id="cfg-provider">
           <option value="pollinations">⚡ Modo Beta Sin Registro (Pollinations AI — Gratis / Sin API Key)</option>
           <option value="gemini">✨ Google Gemini (API Key propia — Capa gratuita disponible)</option>
+          <option value="groq">🚀 Groq (API Key propia — Ultrarrápido y con capa gratuita sin tarjeta)</option>
           <option value="openrouter">🌐 OpenRouter (API Key propia — Múltiples modelos)</option>
           <option value="openai">🤖 OpenAI (API Key propia — GPT-4o / o3-mini)</option>
           <option value="ollama">🏠 Ollama Local (http://localhost:11434/v1 — 100% Privado)</option>
+          <option value="custom">🔌 Otros / Universal (DeepSeek, Mistral, Cerebras, LM Studio, cualquier API OpenAI)</option>
         </select>
       </div>
 
       <div class="form-group" id="group-baseurl" style="display:none;">
-        <label for="cfg-baseurl">Endpoint URL (Compatible con OpenAI)</label>
-        <input type="text" id="cfg-baseurl" placeholder="http://localhost:11434/v1">
+        <label for="cfg-baseurl">URL del Endpoint (Compatible con OpenAI)</label>
+        <input type="text" id="cfg-baseurl" placeholder="https://api.tu-proveedor.com/v1">
+        <div class="field-hint" id="baseurl-hint">
+          Pega la Base URL (ej. <code>.../v1</code>) o el enlace completo acabado en <code>/chat/completions</code>; lo ajusto automáticamente.
+        </div>
+        <div class="custom-presets" id="custom-presets" style="display:none;">
+          <span class="custom-presets-label">Rellenar rápido:</span>
+          <button type="button" class="preset-chip" data-custom-preset="deepseek">DeepSeek</button>
+          <button type="button" class="preset-chip" data-custom-preset="mistral">Mistral</button>
+          <button type="button" class="preset-chip" data-custom-preset="cerebras">Cerebras (Gratis)</button>
+          <button type="button" class="preset-chip" data-custom-preset="perplexity">Perplexity</button>
+          <button type="button" class="preset-chip" data-custom-preset="lmstudio">LM Studio (Local)</button>
+        </div>
       </div>
 
       <div class="form-group">
         <label for="cfg-model">Modelo</label>
-        <input type="text" id="cfg-model" placeholder="Nombre del modelo">
+        <div class="model-input-row">
+          <input type="text" id="cfg-model" list="model-suggestions" placeholder="Escribe o elige un modelo">
+          <button type="button" id="btn-fetch-models" title="Consultar modelos disponibles directamente en este proveedor">🔎 Listar modelos</button>
+        </div>
+        <datalist id="model-suggestions"></datalist>
+        <div class="field-hint" id="model-hint"></div>
       </div>
 
       <div class="form-group" id="group-apikey">
-        <label for="cfg-apikey">Tu API Key (Se guarda únicamente en localStorage de este navegador)</label>
+        <label for="cfg-apikey" id="label-apikey">Tu API Key (Se guarda únicamente en localStorage de este navegador)</label>
         <div class="key-input-row">
-          <input type="password" id="cfg-apikey" placeholder="Pega aquí tu clave (ej. AIzaSy... o sk-...)" autocomplete="off">
+          <input type="password" id="cfg-apikey" placeholder="Pega aquí tu clave (ej. AIzaSy..., gsk_... o sk-...)" autocomplete="off">
           <button type="button" id="btn-toggle-key">👁️</button>
         </div>
       </div>
@@ -549,11 +620,13 @@
       <details class="api-guide" open>
         <summary>📘 Guía rápida: ¿Qué es una API Key, cómo conseguirla gratis y qué NO debes hacer?</summary>
         <h4>1. ¿Qué es una API Key en cristiano?</h4>
-        <p>Es una contraseña larga (parecida a <code>AIzaSyD9x...</code>) que te identifica ante un proveedor de inteligencia artificial cuando usas una aplicación externa como esta. <strong>Tu clave nunca pasa por el servidor de esta web</strong>; se guarda exclusivamente en la memoria local (<code>localStorage</code>) de tu navegador.</p>
+        <p>Es una contraseña larga (parecida a <code>AIzaSyD9x...</code> o <code>gsk_...</code>) que te identifica ante un proveedor de inteligencia artificial cuando usas una aplicación externa como esta. <strong>Tu clave nunca pasa por el servidor de esta web</strong>; se guarda exclusivamente en la memoria local (<code>localStorage</code>) de tu navegador.</p>
         <h4>2. ¿Cómo conseguir una gratis en 2 minutos?</h4>
         <ul>
           <li><strong>Google Gemini (Recomendada y gratuita):</strong> Entra en <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>, pulsa <em>"Create API Key"</em>, copia el código y pégalo arriba seleccionando <strong>Google Gemini</strong> (modelo <code>gemini-2.5-flash</code>).</li>
+          <li><strong>Groq (Gratis y ultrarrápida sin tarjeta):</strong> Entra en <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq Console</a>, crea una clave (<code>gsk_...</code>), selecciona <strong>Groq</strong> arriba y elige <code>openai/gpt-oss-120b</code> o <code>qwen/qwen3.8-27b</code>.</li>
           <li><strong>OpenRouter:</strong> Regístrate en <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> y usa modelos etiquetados como <code>:free</code> sin meter tarjeta.</li>
+          <li><strong>Otros / Universal:</strong> Si tienes clave de <strong>DeepSeek, Mistral, Cerebras, Perplexity</strong> o un modelo en tu PC con <strong>LM Studio</strong>, elige <strong>Otros</strong>, pulsa el botón rápido del proveedor, pega tu clave y dale a <em>"🔎 Listar modelos"</em> si quieres elegir modelo sin teclearlo.</li>
         </ul>
         <h4>3. Reglas básicas de supervivencia digital</h4>
         <ul>
@@ -581,36 +654,116 @@
         name: "Pollinations Beta (Sin registro)",
         baseUrl: "https://text.pollinations.ai/openai",
         model: "openai",
+        suggestedModels: ["openai"],
         needsKey: false,
-        defaultRag: "direct"
+        showBaseUrl: false,
+        showKey: false,
+        defaultRag: "direct",
+        keyPlaceholder: ""
       },
       gemini: {
         name: "Google Gemini",
         baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai/",
         model: "gemini-2.5-flash",
+        suggestedModels: ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.5-flash-lite"],
         needsKey: true,
-        defaultRag: "agentic"
+        showBaseUrl: false,
+        showKey: true,
+        defaultRag: "agentic",
+        keyPlaceholder: "Pega tu clave de Google AI Studio (AIzaSy...)"
+      },
+      groq: {
+        name: "Groq",
+        baseUrl: "https://api.groq.com/openai/v1",
+        model: "openai/gpt-oss-120b",
+        suggestedModels: ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"],
+        needsKey: true,
+        showBaseUrl: false,
+        showKey: true,
+        defaultRag: "agentic",
+        keyPlaceholder: "Pega tu clave de Groq (gsk_...)"
       },
       openrouter: {
         name: "OpenRouter",
         baseUrl: "https://openrouter.ai/api/v1",
         model: "google/gemini-2.0-flash-exp:free",
+        suggestedModels: ["google/gemini-2.0-flash-exp:free", "deepseek/deepseek-chat-v3-0324:free"],
         needsKey: true,
-        defaultRag: "agentic"
+        showBaseUrl: true,
+        showKey: true,
+        defaultRag: "agentic",
+        keyPlaceholder: "Pega tu clave de OpenRouter (sk-or-v1-...)"
       },
       openai: {
         name: "OpenAI",
         baseUrl: "https://api.openai.com/v1",
         model: "gpt-4o-mini",
+        suggestedModels: ["gpt-4o-mini", "gpt-4o", "o3-mini"],
         needsKey: true,
-        defaultRag: "agentic"
+        showBaseUrl: false,
+        showKey: true,
+        defaultRag: "agentic",
+        keyPlaceholder: "Pega tu clave de OpenAI (sk-...)"
       },
       ollama: {
         name: "Ollama Local",
         baseUrl: "http://localhost:11434/v1",
         model: "qwen2.5:7b",
+        suggestedModels: ["qwen2.5:7b", "qwen3:8b", "gemma3:4b"],
         needsKey: false,
-        defaultRag: "agentic"
+        showBaseUrl: true,
+        showKey: false,
+        defaultRag: "agentic",
+        keyPlaceholder: ""
+      },
+      custom: {
+        name: "Otros (Universal)",
+        baseUrl: "",
+        model: "",
+        suggestedModels: [],
+        needsKey: false,
+        showBaseUrl: true,
+        showKey: true,
+        defaultRag: "agentic",
+        keyPlaceholder: "Opcional si es servidor local; obligatoria en la nube (sk-...)"
+      }
+    };
+
+    const CUSTOM_QUICK_PRESETS = {
+      deepseek: {
+        label: "DeepSeek",
+        baseUrl: "https://api.deepseek.com/v1",
+        model: "deepseek-chat",
+        suggestedModels: ["deepseek-chat", "deepseek-reasoner"],
+        ragMode: "agentic"
+      },
+      mistral: {
+        label: "Mistral",
+        baseUrl: "https://api.mistral.ai/v1",
+        model: "mistral-small-latest",
+        suggestedModels: ["mistral-small-latest", "mistral-large-latest"],
+        ragMode: "agentic"
+      },
+      cerebras: {
+        label: "Cerebras",
+        baseUrl: "https://api.cerebras.ai/v1",
+        model: "qwen-3-32b",
+        suggestedModels: ["qwen-3-32b", "llama-3.3-70b"],
+        ragMode: "agentic"
+      },
+      perplexity: {
+        label: "Perplexity",
+        baseUrl: "https://api.perplexity.ai",
+        model: "sonar",
+        suggestedModels: ["sonar", "sonar-pro"],
+        ragMode: "direct"
+      },
+      lmstudio: {
+        label: "LM Studio (Local)",
+        baseUrl: "http://localhost:1234/v1",
+        model: "local-model",
+        suggestedModels: ["local-model"],
+        ragMode: "agentic"
       }
     };
 
@@ -648,6 +801,35 @@
     function saveChats() {
       localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
       renderHistoryList();
+    }
+
+    // Normaliza cualquier URL estilo OpenAI sin duplicar /chat/completions ni /models
+    function resolveChatEndpoint(rawUrl) {
+      const clean = String(rawUrl || "").trim().replace(/\/+$/, "");
+      if (!clean) return "";
+      if (/\/chat\/completions$/i.test(clean)) return clean;
+      return `${clean}/chat/completions`;
+    }
+
+    function resolveModelsEndpoint(rawUrl) {
+      let clean = String(rawUrl || "").trim().replace(/\/+$/, "");
+      if (!clean) return "";
+      clean = clean.replace(/\/chat\/completions$/i, "");
+      if (/\/models$/i.test(clean)) return clean;
+      return `${clean}/models`;
+    }
+
+    function getProviderDisplayName() {
+      if (appConfig.provider === "custom") {
+        try {
+          const host = new URL(resolveChatEndpoint(appConfig.baseUrl)).hostname.replace(/^api\./i, "");
+          return host ? `Otros · ${host}` : "Otros (Universal)";
+        } catch (_) {
+          return "Otros (Universal)";
+        }
+      }
+      const preset = PROVIDER_PRESETS[appConfig.provider];
+      return preset ? preset.name : appConfig.provider;
     }
 
     /* ==========================================================================
@@ -742,7 +924,6 @@
       const hasNotes = chosen.some((r) => r.doc.kind === "note");
       const hasLaws = chosen.some((r) => r.doc.kind === "law");
 
-      // Si hay resultados relevantes de ambos tipos, asegurar representación cruzada (apuntes + BOE)
       if (!hasLaws) {
         const extraLaws = results.filter((r) => r.doc.kind === "law" && !chosenIds.has(r.doc.id)).slice(0, 2);
         if (extraLaws.length > 0) {
@@ -761,7 +942,7 @@
     async function buscarBaseJuridica(rawQuery, options = {}) {
       await window.SistemSearch.init();
 
-      const scope = options.scope || "all"; // "all" | "notes" | "laws"
+      const scope = options.scope || "all";
       const maxResults = typeof options.maxResults === "number" ? options.maxResults : 7;
       const autoHist = HISTORIAL_INTENT_RX.test(window.SistemSearch.normalizar(rawQuery));
       const incluirHistorial = typeof options.incluirHistorial === "boolean" ? options.incluirHistorial : autoHist;
@@ -771,7 +952,6 @@
 
       const selected = seleccionarCandidatosEquilibrados(out.results, scope, maxResults);
 
-      // Recuperar los .md reales de los ganadores (instantáneo desde caché offline o red)
       const enriched = await Promise.all(
         selected.map(async ({ doc, score, exactCitation }) => {
           const isLaw = doc.kind === "law";
@@ -862,8 +1042,10 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     ];
 
     async function callChatCompletion(messages, useTools) {
-      const base = appConfig.baseUrl.replace(/\/+$/, "");
-      const url = `${base}/chat/completions`;
+      const url = resolveChatEndpoint(appConfig.baseUrl);
+      if (!url) {
+        throw new Error("Falta la URL del endpoint en '🔑 Configurar API'.");
+      }
 
       const headers = { "Content-Type": "application/json" };
       if (appConfig.apiKey && appConfig.apiKey.trim()) {
@@ -881,15 +1063,20 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
         body.tool_choice = "auto";
       }
 
-      const res = await fetch(url, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(body)
-      });
+      let res;
+      try {
+        res = await fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(body)
+        });
+      } catch (netErr) {
+        throw new Error(`No se pudo conectar con ${url} (revisa la URL, internet o si el proveedor bloquea CORS en navegador).`);
+      }
 
       if (!res.ok) {
         const errText = await res.text().catch(() => "");
-        throw new Error(`Error HTTP ${res.status}: ${errText.slice(0, 200) || res.statusText}`);
+        throw new Error(`Error HTTP ${res.status}: ${errText.slice(0, 220) || res.statusText}`);
       }
 
       return await res.json();
@@ -918,14 +1105,14 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
       return "🔎 Fuentes reales cargadas: " + uniqueLinks.join(" | ");
     }
 
-    async function runRagPipeline(userPrompt, chatHistory, onTraceUpdate) {
+    async function runRagPipeline(userPrompt, chatHistory, onTraceUpdate, forceDirect = false) {
       const traceLogs = [];
       const addTrace = (line) => {
         traceLogs.push(line);
         onTraceUpdate([...traceLogs]);
       };
 
-      if (appConfig.ragMode === "direct") {
+      if (forceDirect || appConfig.ragMode === "direct") {
         addTrace(`🔍 SistemSearch BM25 (Apuntes + BOE): <code>${escapeHtml(userPrompt)}</code>`);
         const searchRes = await buscarBaseJuridica(userPrompt, { scope: "all", maxResults: 7 });
         addTrace(formatSourcesTrace(searchRes));
@@ -977,12 +1164,10 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
           data = await callChatCompletion(messages, true);
         } catch (err) {
           if (step === 0) {
-            addTrace(`⚠️ El proveedor no soporta Tool Calling; usando Auto-RAG directo BM25...`);
-            const prevMode = appConfig.ragMode;
-            appConfig.ragMode = "direct";
-            const fallbackResult = await runRagPipeline(userPrompt, chatHistory, onTraceUpdate);
-            appConfig.ragMode = prevMode;
-            return fallbackResult;
+            addTrace(`⚠️ Este modelo/proveedor no admitió Tool Calling; cambiando automáticamente a Auto-RAG directo BM25...`);
+            return await runRagPipeline(userPrompt, chatHistory, (subTraces) => {
+              onTraceUpdate([...traceLogs, ...subTraces]);
+            }, true);
           }
           throw err;
         }
@@ -1144,6 +1329,11 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
         openSettingsModal();
         return;
       }
+      if (!appConfig.baseUrl || !appConfig.model) {
+        alert("Configura la URL del endpoint y el nombre del modelo en '🔑 Configurar API'.");
+        openSettingsModal();
+        return;
+      }
 
       const chat = getActiveChat();
       if (chat.messages.length === 0) {
@@ -1184,7 +1374,7 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     }
 
     /* ==========================================================================
-       5. MODAL Y EVENTOS
+       5. MODAL, PRESETS UNIVERSALES Y EVENTOS
        ========================================================================== */
     const settingsModal = document.getElementById("settings-modal");
     const cfgProvider = document.getElementById("cfg-provider");
@@ -1192,28 +1382,46 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     const cfgModel = document.getElementById("cfg-model");
     const cfgApiKey = document.getElementById("cfg-apikey");
     const cfgRagMode = document.getElementById("cfg-rag-mode");
+    const modelDatalist = document.getElementById("model-suggestions");
+    const modelHint = document.getElementById("model-hint");
+    const btnFetchModels = document.getElementById("btn-fetch-models");
+    const customPresetsBox = document.getElementById("custom-presets");
+    const labelApiKey = document.getElementById("label-apikey");
+
+    function setModelSuggestions(models) {
+      modelDatalist.innerHTML = "";
+      (models || []).forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        modelDatalist.appendChild(opt);
+      });
+    }
+
+    function setModelHint(msg, type = "") {
+      modelHint.textContent = msg;
+      modelHint.className = "field-hint" + (type ? ` ${type}` : "");
+    }
 
     function updateHeaderStatus() {
       const badge = document.getElementById("provider-badge");
       const label = document.getElementById("active-model-label");
-      const preset = PROVIDER_PRESETS[appConfig.provider] || { name: appConfig.provider };
 
       if (appConfig.provider === "pollinations") {
         badge.textContent = "⚡ Beta Gratuita (Sin registro)";
         badge.className = "status-pill beta";
       } else {
-        badge.textContent = `🔑 ${preset.name}`;
+        badge.textContent = `🔑 ${getProviderDisplayName()}`;
         badge.className = "status-pill";
       }
 
       const modeText = appConfig.ragMode === "agentic" ? "Agéntico (Tool Calling)" : "Auto-RAG BM25";
-      label.textContent = `Motor: ${appConfig.model} · ${modeText}`;
+      label.textContent = `Motor: ${appConfig.model || "sin definir"} · ${modeText}`;
     }
 
     function openSettingsModal() {
-      cfgProvider.value = appConfig.provider;
-      cfgBaseUrl.value = appConfig.baseUrl;
-      cfgModel.value = appConfig.model;
+      cfgProvider.value = PROVIDER_PRESETS[appConfig.provider] ? appConfig.provider : "custom";
+      cfgBaseUrl.value = appConfig.baseUrl || "";
+      cfgModel.value = appConfig.model || "";
       cfgApiKey.value = appConfig.apiKey || "";
       cfgRagMode.value = appConfig.ragMode || "direct";
       syncProviderFields();
@@ -1222,8 +1430,26 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
 
     function syncProviderFields() {
       const p = cfgProvider.value;
-      document.getElementById("group-baseurl").style.display = (p === "ollama" || p === "openrouter") ? "block" : "none";
-      document.getElementById("group-apikey").style.display = (p === "pollinations" || p === "ollama") ? "none" : "block";
+      const preset = PROVIDER_PRESETS[p] || PROVIDER_PRESETS.custom;
+
+      document.getElementById("group-baseurl").style.display = preset.showBaseUrl ? "block" : "none";
+      document.getElementById("group-apikey").style.display = preset.showKey ? "block" : "none";
+      customPresetsBox.style.display = p === "custom" ? "flex" : "none";
+      btnFetchModels.style.display = p === "pollinations" ? "none" : "inline-block";
+
+      cfgApiKey.placeholder = preset.keyPlaceholder || "Pega aquí tu API Key";
+      labelApiKey.textContent = p === "custom"
+        ? "API Key (Opcional si usas servidor local como LM Studio; obligatoria en la nube)"
+        : "Tu API Key (Se guarda únicamente en localStorage de este navegador)";
+
+      setModelSuggestions(preset.suggestedModels || []);
+      if (p === "groq") {
+        setModelHint("Sugeridos en Groq: openai/gpt-oss-120b (razonamiento), qwen/qwen3.8-27b (español) o pulsa «Listar modelos».");
+      } else if (p === "custom") {
+        setModelHint("Pulsa un proveedor arriba o pega tu URL + API Key y usa «🔎 Listar modelos» para elegir sin fallos.");
+      } else {
+        setModelHint("");
+      }
     }
 
     cfgProvider.addEventListener("change", () => {
@@ -1236,6 +1462,72 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
       syncProviderFields();
     });
 
+    // Botones rápidos dentro de "Otros (Universal)"
+    customPresetsBox.querySelectorAll("[data-custom-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-custom-preset");
+        const cp = CUSTOM_QUICK_PRESETS[key];
+        if (!cp) return;
+        cfgBaseUrl.value = cp.baseUrl;
+        cfgModel.value = cp.model;
+        cfgRagMode.value = cp.ragMode;
+        setModelSuggestions(cp.suggestedModels);
+        setModelHint(`Plantilla ${cp.label} aplicada. Solo pega tu API Key (si aplica) y guarda.`, "ok");
+      });
+    });
+
+    // Autodescubrimiento universal de modelos (/models)
+    btnFetchModels.addEventListener("click", async () => {
+      const p = cfgProvider.value;
+      const preset = PROVIDER_PRESETS[p];
+      const baseRaw = cfgBaseUrl.value.trim() || (preset ? preset.baseUrl : "");
+      const modelsUrl = resolveModelsEndpoint(baseRaw);
+
+      if (!modelsUrl) {
+        setModelHint("Primero escribe la URL del endpoint arriba (o pulsa una plantilla rápida).", "err");
+        return;
+      }
+
+      const prevText = btnFetchModels.textContent;
+      btnFetchModels.disabled = true;
+      btnFetchModels.textContent = "⏳ Cargando...";
+      setModelHint(`Consultando modelos en ${modelsUrl}...`);
+
+      try {
+        const headers = {};
+        if (cfgApiKey.value.trim()) {
+          headers["Authorization"] = `Bearer ${cfgApiKey.value.trim()}`;
+        }
+        const res = await fetch(modelsUrl, { headers });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+
+        const rawList = Array.isArray(payload.data)
+          ? payload.data
+          : Array.isArray(payload.models)
+          ? payload.models
+          : [];
+        const ids = rawList
+          .map((item) => (typeof item === "string" ? item : item.id || item.name || ""))
+          .filter(Boolean)
+          .sort();
+
+        if (!ids.length) {
+          setModelHint("El proveedor respondió, pero no devolvió ningún listado de modelos. Escríbelo a mano.", "err");
+        } else {
+          setModelSuggestions(ids);
+          if (!cfgModel.value.trim()) cfgModel.value = ids[0];
+          setModelHint(`✅ ${ids.length} modelos cargados. Haz clic en el cuadro «Modelo» para desplegar y elegir.`, "ok");
+          cfgModel.focus();
+        }
+      } catch (err) {
+        setModelHint(`No se pudo listar automáticamente (${err.message}). Revisa API Key/URL o escribe el nombre del modelo a mano.`, "err");
+      } finally {
+        btnFetchModels.disabled = false;
+        btnFetchModels.textContent = prevText;
+      }
+    });
+
     document.getElementById("btn-open-settings").addEventListener("click", openSettingsModal);
     document.getElementById("btn-close-modal").addEventListener("click", () => settingsModal.classList.remove("open"));
     document.getElementById("btn-toggle-key").addEventListener("click", () => {
@@ -1243,10 +1535,20 @@ REGLAS DE FIDELIDAD DOCUMENTAL:
     });
 
     document.getElementById("btn-save-settings").addEventListener("click", () => {
+      const p = cfgProvider.value;
+      const preset = PROVIDER_PRESETS[p] || PROVIDER_PRESETS.custom;
+      const finalBaseUrl = (cfgBaseUrl.value.trim() || preset.baseUrl).trim();
+      const finalModel = (cfgModel.value.trim() || preset.model).trim();
+
+      if (p === "custom" && (!finalBaseUrl || !finalModel)) {
+        alert("En 'Otros (Universal)' necesitas indicar al menos la URL del endpoint y el nombre del modelo.");
+        return;
+      }
+
       appConfig = {
-        provider: cfgProvider.value,
-        baseUrl: cfgBaseUrl.value.trim() || PROVIDER_PRESETS[cfgProvider.value].baseUrl,
-        model: cfgModel.value.trim() || PROVIDER_PRESETS[cfgProvider.value].model,
+        provider: p,
+        baseUrl: finalBaseUrl,
+        model: finalModel,
         apiKey: cfgApiKey.value.trim(),
         ragMode: cfgRagMode.value
       };
