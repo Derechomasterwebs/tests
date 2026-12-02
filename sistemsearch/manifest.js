@@ -46,7 +46,7 @@ window.SISTEMSEARCH_MANIFEST = {
         "derecho penal",
         "penal"
       ],
-      "count": 127
+      "count": 134
     }
   ],
   "leyes": [
@@ -229,6 +229,6 @@ window.SISTEMSEARCH_MANIFEST = {
       "count": 36
     }
   ],
-  "totalNotes": 872,
+  "totalNotes": 879,
   "totalLaws": 6196
 };
