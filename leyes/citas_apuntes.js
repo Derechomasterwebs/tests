@@ -331,6 +331,9 @@ window.CITAS_APUNTES_BOE = {
   "codigo-civil/art-60": [
     "civil/006.md"
   ],
+  "codigo-civil/art-61": [
+    "penal/004.md"
+  ],
   "codigo-civil/art-623": [
     "civil/001.md"
   ],
@@ -529,6 +532,7 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-142": [
     "civil/011.md",
     "penal/002.md",
+    "penal/004.md",
     "penal/104.md"
   ],
   "codigo-penal/art-142-bis": [
@@ -605,13 +609,21 @@ window.CITAS_APUNTES_BOE = {
     "procesalcivil1/002.md"
   ],
   "codigo-penal/art-178": [
-    "penal/003.md"
+    "penal/003.md",
+    "penal/004.md"
   ],
   "codigo-penal/art-179": [
+    "penal/004.md",
     "procesalpenal/010.md"
   ],
   "codigo-penal/art-18": [
     "procesalpenal/002.md"
+  ],
+  "codigo-penal/art-180": [
+    "penal/004.md"
+  ],
+  "codigo-penal/art-181": [
+    "penal/004.md"
   ],
   "codigo-penal/art-19": [
     "procesalpenal/005.md"
@@ -649,13 +661,25 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-217": [
     "procesalpenal/009.md"
   ],
+  "codigo-penal/art-219": [
+    "penal/004.md"
+  ],
   "codigo-penal/art-22": [
     "penal/002.md",
     "penal/104.md",
     "procesalpenal/004.md"
   ],
+  "codigo-penal/art-220": [
+    "penal/004.md"
+  ],
+  "codigo-penal/art-221": [
+    "penal/004.md"
+  ],
   "codigo-penal/art-222": [
     "procesalpenal/009.md"
+  ],
+  "codigo-penal/art-224": [
+    "penal/004.md"
   ],
   "codigo-penal/art-225-bis": [
     "penal/004.md"
@@ -667,6 +691,9 @@ window.CITAS_APUNTES_BOE = {
     "penal/004.md"
   ],
   "codigo-penal/art-229": [
+    "penal/004.md"
+  ],
+  "codigo-penal/art-230": [
     "penal/004.md"
   ],
   "codigo-penal/art-232": [
@@ -741,6 +768,9 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-274": [
     "penal/002.md",
     "procesalpenal/005.md"
+  ],
+  "codigo-penal/art-28": [
+    "penal/004.md"
   ],
   "codigo-penal/art-299": [
     "procesalpenal/005.md"
@@ -823,6 +853,9 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-458": [
     "penal/002.md"
   ],
+  "codigo-penal/art-46": [
+    "penal/004.md"
+  ],
   "codigo-penal/art-465": [
     "penal/002.md"
   ],
@@ -885,6 +918,9 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-607-bis": [
     "penal/002.md"
   ],
+  "codigo-penal/art-61": [
+    "penal/004.md"
+  ],
   "codigo-penal/art-617": [
     "penal/002.md"
   ],
@@ -916,6 +952,7 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-80": [
     "penal/001.md",
     "penal/002.md",
+    "penal/004.md",
     "penal/104.md",
     "procesalpenal/001.md",
     "procesalpenal/005.md",
@@ -930,6 +967,9 @@ window.CITAS_APUNTES_BOE = {
   ],
   "codigo-penal/art-89": [
     "penal/001.md"
+  ],
+  "codigo-penal/art-9": [
+    "penal/004.md"
   ],
   "codigo-penal/art-90": [
     "procesalpenal/002.md"
@@ -1019,6 +1059,9 @@ window.CITAS_APUNTES_BOE = {
     "penal/001.md",
     "procesalpenal/001.md",
     "procesalpenal/002.md"
+  ],
+  "constitucion-espanola/art-28": [
+    "penal/004.md"
   ],
   "constitucion-espanola/art-3": [
     "penal/003.md",
@@ -3038,7 +3081,6 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/007.md"
   ],
   "ley-de-enjuiciamiento-penal/art-962": [
-    "penal/004.md",
     "procesalpenal/001.md",
     "procesalpenal/005.md",
     "procesalpenal/006.md"
