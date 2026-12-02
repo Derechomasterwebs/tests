@@ -75,15 +75,22 @@
     try {
       const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
 
-      if (isStandalone && 'periodicSync' in registration) {
-        try {
-          const status = await navigator.permissions.query({ name: 'periodic-background-sync' });
-          if (status.state === 'granted') {
-            await registration.periodicSync.register('testmaster-bg-sync', {
-              minInterval: 2 * 60 * 60 * 1000
-            });
-          }
-        } catch (_) {}
+      if (isStandalone) {
+        // Evita que el sistema limpie la caché offline si escasea espacio en disco
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
+
+        if ('periodicSync' in registration) {
+          try {
+            const status = await navigator.permissions.query({ name: 'periodic-background-sync' });
+            if (status.state === 'granted') {
+              await registration.periodicSync.register('testmaster-bg-sync', {
+                minInterval: 2 * 60 * 60 * 1000
+              });
+            }
+          } catch (_) {}
+        }
       }
 
       return registration;
@@ -102,16 +109,35 @@
     return `${dia}/${mes} ${hora}:${min}`;
   }
 
-  async function triggerUpdateCheck(force = false) {
+  function formatOfflineBadge() {
+    const saved = localStorage.getItem('tm_last_sync_str');
+    const pct = localStorage.getItem('tm_last_sync_pct') || '0';
+    return saved
+      ? `App · Modo avión (${pct}% · Act. ${saved})`
+      : pct !== '0'
+        ? `App · Sin conexión (${pct}%)`
+        : 'App · Sin conexión';
+  }
+
+  function setSwTurboMode(enabled, ensureSync = false) {
+    if (!('serviceWorker' in navigator)) return;
+    const target = navigator.serviceWorker.controller;
+    if (target) {
+      target.postMessage({ type: 'TM_SET_TURBO', enabled, ensureSync });
+    }
+  }
+
+  async function triggerUpdateCheck(force = false, bypassCooldown = false) {
     if (!isStandalone || !('serviceWorker' in navigator)) return;
-    if (!force && document.hidden) return;
+    if (!force && !bypassCooldown && document.hidden) return;
+    if (!navigator.onLine) return;
 
     const savedPct = localStorage.getItem('tm_last_sync_pct');
     const lastCheck = Number(sessionStorage.getItem('tm_last_check_ts') || '0');
     const now = Date.now();
 
     // Si ya está al 100%, evitar comprobar en cada cambio de página dentro del margen de 10 min
-    if (!force && savedPct === '100' && now - lastCheck < SYNC_COOLDOWN_MS) {
+    if (!force && !bypassCooldown && savedPct === '100' && now - lastCheck < SYNC_COOLDOWN_MS) {
       return;
     }
 
@@ -121,7 +147,7 @@
       const reg = await navigator.serviceWorker.ready;
       const target = navigator.serviceWorker.controller || reg.active;
       if (target) {
-        target.postMessage({ type: 'TM_CHECK_UPDATES', force });
+        target.postMessage({ type: 'TM_CHECK_UPDATES', force, turbo: document.hidden });
       }
     } catch (_) {}
   }
@@ -166,7 +192,9 @@
 
     const savedTime = localStorage.getItem('tm_last_sync_str');
     const savedPct = localStorage.getItem('tm_last_sync_pct');
-    if (savedTime && savedPct) {
+    if (!navigator.onLine) {
+      badge.textContent = formatOfflineBadge();
+    } else if (savedTime && savedPct) {
       badge.textContent = `App · ${savedPct}% offline · Act. ${savedTime}`;
     } else {
       badge.textContent = 'App · Preparando offline...';
@@ -176,8 +204,12 @@
       if ('Notification' in window && Notification.permission === 'default') {
         Notification.requestPermission();
       }
+      if (!navigator.onLine) {
+        badge.textContent = formatOfflineBadge();
+        return;
+      }
       badge.textContent = 'App · Comprobando cambios...';
-      triggerUpdateCheck(true);
+      triggerUpdateCheck(true, true);
     });
 
     document.body.appendChild(badge);
@@ -246,6 +278,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     if (isStandalone) {
       const badge = mountDiscreetStatusBadge();
+      let reconnectTimer = null;
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.addEventListener('message', (event) => {
@@ -264,18 +297,46 @@
             badge.textContent = `App · ${pct}% offline · Act. ${formatted}${suffix}`;
             badge.title = `${data.cached}/${data.total} archivos listos sin conexión. Clic para buscar cambios.`;
           } else if (data.type === 'TM_SYNC_OFFLINE') {
-            const saved = localStorage.getItem('tm_last_sync_str');
-            const pct = localStorage.getItem('tm_last_sync_pct') || '0';
-            badge.textContent = saved
-              ? `App · Modo avión (${pct}% · Act. ${saved})`
-              : 'App · Sin conexión';
+            if (typeof data.percent === 'number') {
+              localStorage.setItem('tm_last_sync_pct', String(data.percent));
+            }
+            badge.textContent = formatOfflineBadge();
           } else if (data.type === 'TM_SYNC_ERROR') {
-            badge.textContent = 'App · Error al sincronizar (clic para reintentar)';
+            badge.textContent = navigator.onLine
+              ? 'App · Error al sincronizar (clic para reintentar)'
+              : formatOfflineBadge();
           }
         });
       }
 
-      // Pedir permiso de notificaciones solo tras el primer gesto del usuario (evita bloqueos del navegador)
+      // Transiciones de red suaves sin recargar la página (margen de 2.5s anti lie-fi)
+      window.addEventListener('offline', () => {
+        if (reconnectTimer) clearTimeout(reconnectTimer);
+        badge.textContent = formatOfflineBadge();
+      });
+
+      window.addEventListener('online', () => {
+        if (reconnectTimer) clearTimeout(reconnectTimer);
+        badge.textContent = 'App · Reconectando...';
+        reconnectTimer = setTimeout(() => {
+          if (navigator.onLine) {
+            triggerUpdateCheck(false, true);
+          }
+        }, 2500);
+      });
+
+      // Modo turbo automático al minimizar, cambiar de ventana o cerrar la app
+      document.addEventListener('visibilitychange', () => {
+        const pending = localStorage.getItem('tm_last_sync_pct') !== '100';
+        setSwTurboMode(document.hidden, document.hidden && pending && navigator.onLine);
+      });
+
+      window.addEventListener('pagehide', () => {
+        const pending = localStorage.getItem('tm_last_sync_pct') !== '100';
+        setSwTurboMode(true, pending && navigator.onLine);
+      });
+
+      // Pedir permiso de notificaciones solo tras el primer gesto del usuario
       if ('Notification' in window && Notification.permission === 'default') {
         document.addEventListener(
           'click',
@@ -295,8 +356,8 @@
     setTimeout(async () => {
       await initServiceWorker();
       if (isStandalone) {
-        setTimeout(() => triggerUpdateCheck(false), 1500);
-        setInterval(() => triggerUpdateCheck(false), SYNC_COOLDOWN_MS);
+        setTimeout(() => triggerUpdateCheck(false, false), 1500);
+        setInterval(() => triggerUpdateCheck(false, false), SYNC_COOLDOWN_MS);
       }
     }, isStandalone ? 200 : 1200);
   });
