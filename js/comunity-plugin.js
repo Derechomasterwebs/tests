@@ -1,753 +1,997 @@
-/**
-- Plugin de Foro (estilo chat) + Acortador de Enlaces con pantalla intermedia
-- Conectado nativamente a window.TestMasterUser (js/user-sync.js)
- */
 (function () {
-  'use strict';
-
-  const NPOINT_URL = "https://api.npoint.io/f975a659b3c80828a75d";
-  const STATIC_DATA_SRC = "comunity/foro.js";
-
-  // 1. Conexión nativa con TestMasterUser (user-sync.js)
-  function getCurrentUser() {
-    const profile = window.TestMasterUser?.getProfile?.();
-    if (!profile) return null;
-    if (typeof profile === "string") return profile.replace(/^@/, "").trim();
-    const raw =
-      profile.username ||
-      profile.user ||
-      profile.alias ||
-      profile.nombre ||
-      profile.name ||
-      profile.id;
-    return raw ? String(raw).replace(/^@/, "").trim() : null;
-  }
-
-  function escapeHTML(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function linkify(text) {
-    const safe = escapeHTML(text);
-    const urlRegex = /(https?:\/\/[^\s<]+)/g;
-    return safe.replace(urlRegex, (url) => {
-      return `<a href="${url}" target="_blank" rel="ugc nofollow noopener noreferrer" style="color:inherit;text-decoration:underline;word-break:break-all;">${url}</a>`;
-    });
-  }
-
-  function formatTime(iso) {
-    if (!iso) return "";
-    const d = new Date(iso);
-    return (
-      d.toLocaleDateString("es-ES", { day: "2-digit", month: "short" }) +
-      " " +
-      d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })
-    );
-  }
-
-  function genId(len = 6) {
-    return Math.random().toString(36).substring(2, 2 + len);
-  }
-
-  // 2. Carga combinada: comunity/foro.js (archivado) + npoint (tiempo real)
-  async function loadCommunityData() {
-    let staticForo = [];
-    let staticLinks = [];
-
-    if (!window.COMUNITY_DATA) {
-      await new Promise((resolve) => {
-        const s = document.createElement("script");
-        s.src = STATIC_DATA_SRC + "?v=" + Math.floor(Date.now() / 600000);
-        s.onload = () => { s.remove(); resolve(); };
-        s.onerror = () => { s.remove(); resolve(); };
-        document.head.appendChild(s);
-      });
-    }
-    if (window.COMUNITY_DATA) {
-      staticForo = Array.isArray(window.COMUNITY_DATA.foro) ? window.COMUNITY_DATA.foro : [];
-      staticLinks = Array.isArray(window.COMUNITY_DATA.links) ? window.COMUNITY_DATA.links : [];
-    }
-
-    let liveForo = [];
-    let liveLinks = [];
-    try {
-      const res = await fetch(NPOINT_URL, { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        liveForo = Array.isArray(data.foro) ? data.foro : [];
-        liveLinks = Array.isArray(data.links) ? data.links : [];
-      }
-    } catch (e) {
-      console.warn("No se pudo conectar al bin en vivo:", e);
-    }
-
-    const foroMap = new Map();
-    [...staticForo, ...liveForo].forEach((m) => {
-      if (m && m.id) foroMap.set(m.id, m);
-    });
-
-    const linksMap = new Map();
-    [...staticLinks, ...liveLinks].forEach((l) => {
-      if (l && l.code) linksMap.set(l.code, l);
-    });
-
-    return {
-      allForo: Array.from(foroMap.values()).sort((a, b) => new Date(a.fecha) - new Date(b.fecha)),
-      allLinks: Array.from(linksMap.values()),
-      liveRaw: { foro: liveForo, links: liveLinks }
+  function injectDynamicManifest() {
+    const origin = window.location.origin;
+    const manifestData = {
+      name: 'bcloud portal',
+      short_name: 'bcloud portal',
+      description: 'Apuntes jurídicos, leyes consolidadas del BOE y simulador de tests offline.',
+      start_url: origin + '/index.html',
+      scope: origin + '/',
+      display: 'standalone',
+      background_color: '#ffffff',
+      theme_color: '#111111',
+      orientation: 'any',
+      icons: [
+        {
+          src: origin + '/icons/android/launchericon-192x192.png',
+          sizes: '192x192',
+          type: 'image/png',
+          purpose: 'any maskable'
+        },
+        {
+          src: origin + '/icons/android/launchericon-512x512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'any maskable'
+        },
+        {
+          src: origin + '/icons/windows/Square150x150Logo.scale-100.png',
+          sizes: '150x150',
+          type: 'image/png'
+        },
+        {
+          src: origin + '/icons/windows/Square44x44Logo.targetsize-256.png',
+          sizes: '256x256',
+          type: 'image/png'
+        },
+        {
+          src: origin + '/icons/ios/1024.png',
+          sizes: '1024x1024',
+          type: 'image/png'
+        }
+      ]
     };
+
+    const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+    const manifestUrl = URL.createObjectURL(blob);
+
+    let link = document.querySelector('link[rel="manifest"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'manifest';
+      document.head.appendChild(link);
+    }
+    link.href = manifestUrl;
   }
 
-  async function pushToBin(type, newItem) {
-    const res = await fetch(NPOINT_URL, { cache: "no-store" });
-    const current = res.ok ? await res.json() : { foro: [], links: [] };
-    if (!Array.isArray(current.foro)) current.foro = [];
-    if (!Array.isArray(current.links)) current.links = [];
+  injectDynamicManifest();
 
-    current[type].push(newItem);
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+    window.navigator.standalone === true ||
+    document.referrer.includes('android-app://') ||
+    typeof window.Windows !== 'undefined';
 
-    const putRes = await fetch(NPOINT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(current)
-    });
-    if (!putRes.ok) throw new Error("Error guardando en npoint");
-    return current;
+  const isIndexPage =
+    window.location.pathname === '/' ||
+    window.location.pathname === '/index.html' ||
+    window.location.pathname.endsWith('/index.html');
+
+  const isWindows = /Windows NT/i.test(navigator.userAgent);
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+  const SYNC_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutos entre comprobaciones automáticas
+  const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
+  const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+  let deferredInstallPrompt = null;
+  let realOnline = navigator.onLine;
+  let pingInFlight = null;
+  let badgeApi = null;
+  let notifCenterApi = null;
+
+  async function initServiceWorker() {
+    if (!('serviceWorker' in navigator)) return null;
+    try {
+      const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+
+      if (isStandalone) {
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
+
+        if ('periodicSync' in registration) {
+          try {
+            const status = await navigator.permissions.query({ name: 'periodic-background-sync' });
+            if (status.state === 'granted') {
+              await registration.periodicSync.register('testmaster-bg-sync', {
+                minInterval: 2 * 60 * 60 * 1000
+              });
+            }
+          } catch (_) {}
+        }
+      }
+
+      return registration;
+    } catch (err) {
+      console.warn('[TestMaster PWA] Error registrando SW:', err);
+      return null;
+    }
   }
 
-  // 3. Estilos integrados con las variables de index.html y darkmode.js
-  function injectStyles() {
-    if (document.getElementById("comunity-plugin-styles")) return;
-    const style = document.createElement("style");
-    style.id = "comunity-plugin-styles";
+  async function postToSw(payload) {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const target = navigator.serviceWorker.controller || reg.active;
+      if (target) target.postMessage(payload);
+    } catch (_) {}
+  }
+
+  function formatSyncDate(isoString) {
+    const d = isoString ? new Date(isoString) : new Date();
+    const dia = String(d.getDate()).padStart(2, '0');
+    const mes = String(d.getMonth() + 1).padStart(2, '0');
+    const hora = String(d.getHours()).padStart(2, '0');
+    const min = String(d.getMinutes()).padStart(2, '0');
+    return `${dia}/${mes} ${hora}:${min}`;
+  }
+
+  function formatRelativeTime(ts) {
+    const diffMs = Date.now() - ts;
+    const min = Math.floor(diffMs / 60000);
+    if (min < 1) return 'ahora';
+    if (min < 60) return `hace ${min} min`;
+    const hrs = Math.floor(min / 60);
+    if (hrs < 24) return `hace ${hrs} h`;
+    const days = Math.floor(hrs / 24);
+    if (days === 1) return 'ayer';
+    if (days < 7) return `hace ${days} días`;
+    return formatSyncDate(new Date(ts).toISOString());
+  }
+
+  function formatOfflineBadge() {
+    const saved = localStorage.getItem('tm_last_sync_str');
+    const pct = localStorage.getItem('tm_last_sync_pct') || '0';
+    return saved
+      ? `App · Modo avión (${pct}% · Act. ${saved})`
+      : pct !== '0'
+        ? `App · Sin conexión (${pct}%)`
+        : 'App · Sin conexión';
+  }
+
+  // Ping real contra el servidor (HEAD sin caché; sw.js ignora HEAD y /offline-manifest.js)
+  function checkRealConnectivity() {
+    if (pingInFlight) return pingInFlight;
+
+    pingInFlight = (async () => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
+      try {
+        const res = await fetch(`/offline-manifest.js?ping=${Date.now()}`, {
+          method: 'HEAD',
+          cache: 'no-store',
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        return res.ok;
+      } catch (_) {
+        clearTimeout(timer);
+        return false;
+      } finally {
+        pingInFlight = null;
+      }
+    })();
+
+    return pingInFlight;
+  }
+
+  function setSwTurboMode(enabled, ensureSync = false) {
+    if (!('serviceWorker' in navigator)) return;
+    const target = navigator.serviceWorker.controller;
+    if (target) {
+      target.postMessage({ type: 'TM_SET_TURBO', enabled, ensureSync });
+    }
+  }
+
+  async function triggerUpdateCheck(force = false, bypassCooldown = false) {
+    if (!isStandalone || !('serviceWorker' in navigator)) return;
+    if (!force && !bypassCooldown && document.hidden) return;
+    if (!force && !realOnline) return;
+
+    const savedPct = localStorage.getItem('tm_last_sync_pct');
+    const lastCheck = Number(sessionStorage.getItem('tm_last_check_ts') || '0');
+    const now = Date.now();
+
+    if (!force && !bypassCooldown && savedPct === '100' && now - lastCheck < SYNC_COOLDOWN_MS) {
+      return;
+    }
+
+    sessionStorage.setItem('tm_last_check_ts', String(now));
+    await postToSw({ type: 'TM_CHECK_UPDATES', force, turbo: document.hidden });
+  }
+
+  async function verifyAndRecoverNetwork(triggerSyncOnRecover = true) {
+    if (!isStandalone || document.hidden) return realOnline;
+
+    const isUp = await checkRealConnectivity();
+    const wasOffline = !realOnline;
+    realOnline = isUp;
+
+    if (!isUp) {
+      if (!wasOffline && badgeApi) {
+        badgeApi.setState(formatOfflineBadge(), 'offline', false, 4000);
+      }
+      return false;
+    }
+
+    if (wasOffline) {
+      if (badgeApi) {
+        const saved = localStorage.getItem('tm_last_sync_str');
+        const pct = localStorage.getItem('tm_last_sync_pct') || '100';
+        badgeApi.setState(
+          saved ? `App · Conectado (${pct}% · Act. ${saved})` : 'App · Conectado',
+          'normal',
+          false,
+          2800
+        );
+      }
+      if (triggerSyncOnRecover) {
+        triggerUpdateCheck(false, true);
+      }
+    }
+    return true;
+  }
+
+  function isPageDark() {
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || '';
+      const m = bg.match(/\d+/g);
+      if (m && m.length >= 3) {
+        const r = Number(m[0]);
+        const g = Number(m[1]);
+        const b = Number(m[2]);
+        const a = m.length >= 4 ? Number(m[3]) : 1;
+        if (a > 0) {
+          return (0.299 * r + 0.587 * g + 0.114 * b) < 128;
+        }
+      }
+    } catch (_) {}
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function mountDiscreetStatusBadge() {
+    const style = document.createElement('style');
     style.textContent = `
-      #cp-right-pill {
+      #tm-pwa-status {
         position: fixed;
-        bottom: 16px;
-        right: 16px;
-        z-index: 9999;
-        background: #18181b;
-        color: #ffffff;
-        padding: 8px 14px;
+        top: 6px;
+        left: 50%;
+        transform: translate(-50%, -140%);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 9990;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 11px;
+        line-height: 1.2;
+        color: #555;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        padding: 4px 11px;
         border-radius: 999px;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.22);
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        border: 1px solid rgba(255,255,255,0.12);
-      }
-      #cp-right-pill a {
-        color: #ffffff;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        opacity: 0.92;
-        transition: opacity 0.15s, transform 0.15s;
-      }
-      #cp-right-pill a:hover {
-        opacity: 1;
-        transform: translateY(-1px);
-      }
-      #cp-right-pill .cp-sep {
-        width: 1px;
-        height: 14px;
-        background: rgba(255,255,255,0.25);
-      }
-
-      /* Recuadro independiente en la portada */
-      #cp-home-topics {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        background: var(--surface, #ffffff);
-        color: var(--text, #212529);
-        border: 1px solid var(--border, #dee2e6);
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        padding: 16px 20px;
-        margin-top: 20px;
-        clear: both;
-      }
-      #cp-home-topics .cp-home-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding: 9px 0;
-        text-decoration: none;
-        color: inherit;
-        border-bottom: 1px solid var(--border, rgba(148,163,184,0.2));
-      }
-      #cp-home-topics .cp-home-row:last-child {
-        border-bottom: none;
-        padding-bottom: 2px;
-      }
-      #cp-home-topics .cp-home-row:hover strong {
-        color: var(--accent, #0d6efd);
-      }
-
-      .cp-container {
-        width: 100%;
-        max-width: 860px;
-        margin: 0 auto 40px;
-        box-sizing: border-box;
-      }
-      .cp-card {
-        background: var(--surface, #ffffff);
-        color: var(--text, #212529);
-        border: 1px solid var(--border, #dee2e6);
-        border-radius: 10px;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-        overflow: hidden;
-      }
-      .cp-header {
-        padding: 16px 20px;
-        border-bottom: 1px solid var(--border, #dee2e6);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .cp-btn {
-        background: var(--accent, #0d6efd);
-        color: #fff !important;
-        border: none;
-        padding: 8px 14px;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        font-weight: 500;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        transition: transform 0.22s ease, opacity 0.22s ease;
+        user-select: none;
         cursor: pointer;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
+        white-space: nowrap;
       }
-      .cp-btn:hover { opacity: 0.92; }
-      .cp-btn-sec {
-        background: transparent;
-        color: inherit !important;
-        border: 1px solid var(--border, #dee2e6);
+      #tm-pwa-status.tm-visible {
+        transform: translate(-50%, 0);
+        opacity: 0.92;
+        pointer-events: auto;
       }
-      .cp-btn-sec:hover { background: rgba(148,163,184,0.12); }
-
-      /* Lista de temas */
-      .cp-topic-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 14px 20px;
-        border-bottom: 1px solid var(--border, #dee2e6);
-        text-decoration: none;
-        color: inherit;
-        transition: background .15s;
+      #tm-pwa-status.tm-visible:hover {
+        opacity: 1;
       }
-      .cp-topic-row:last-child { border-bottom: none; }
-      .cp-topic-row:hover { background: rgba(13,110,253,0.04); }
-      .cp-topic-title { font-weight: 600; font-size: 1rem; margin-bottom: 3px; }
-      .cp-topic-meta { font-size: 0.8rem; color: var(--muted, #6c757d); }
-
-      /* Vista Chat (Hilo) */
-      .cp-chat-box {
-        padding: 20px;
-        max-height: 60vh;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        background: rgba(148,163,184,0.06);
+      #tm-pwa-status.tm-offline {
+        background: rgba(254, 243, 199, 0.95);
+        color: #92400e;
+        border-color: rgba(217, 119, 6, 0.3);
       }
-      .cp-msg {
-        max-width: 78%;
-        padding: 10px 14px;
-        border-radius: 14px;
-        font-size: 0.94rem;
-        line-height: 1.45;
-        position: relative;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-        background: var(--surface, #fff);
-        border: 1px solid var(--border, #dee2e6);
-        align-self: flex-start;
-        border-bottom-left-radius: 4px;
+      #tm-pwa-status.tm-error {
+        background: rgba(254, 226, 226, 0.95);
+        color: #991b1b;
+        border-color: rgba(220, 38, 38, 0.3);
       }
-      .cp-msg.mine {
-        align-self: flex-end;
-        background: var(--accent, #0d6efd);
-        color: #fff;
-        border-color: var(--accent, #0d6efd);
-        border-bottom-left-radius: 14px;
-        border-bottom-right-radius: 4px;
-      }
-      .cp-msg-author {
-        font-size: 0.75rem;
-        font-weight: 700;
-        margin-bottom: 4px;
-        opacity: 0.85;
-      }
-      .cp-msg-time {
-        font-size: 0.7rem;
-        opacity: 0.7;
-        text-align: right;
-        margin-top: 4px;
-      }
-      .cp-chat-input {
-        display: flex;
-        gap: 10px;
-        padding: 14px 20px;
-        border-top: 1px solid var(--border, #dee2e6);
-      }
-      .cp-input {
-        flex: 1;
-        padding: 10px 14px;
-        border-radius: 8px;
-        border: 1px solid var(--border, #dee2e6);
-        background: transparent;
-        color: inherit;
-        font-family: inherit;
-        font-size: 0.95rem;
-      }
-      .cp-readonly-banner {
-        padding: 12px 20px;
-        text-align: center;
-        font-size: 0.88rem;
-        color: var(--muted, #6c757d);
-        border-top: 1px solid var(--border, #dee2e6);
+      @media print {
+        #tm-pwa-status { display: none !important; }
       }
     `;
     document.head.appendChild(style);
-  }
 
-  // 4. Píldora negra flotante en la esquina inferior derecha
-  function createRightPill() {
-    if (document.getElementById("cp-right-pill") || !document.body) return;
-    const pill = document.createElement("div");
-    pill.id = "cp-right-pill";
-    pill.innerHTML = `
-      <a href="?foro=" title="Foro de la clase">💬 Foro</a>
-      <span class="cp-sep"></span>
-      <a href="?acortador" title="Acortar enlace">🔗 Link</a>
-    `;
-    document.body.appendChild(pill);
-  }
+    const badge = document.createElement('div');
+    badge.id = 'tm-pwa-status';
+    badge.title = 'Clic para comprobar actualizaciones de apuntes y leyes ahora';
 
-  // 5. Montar la vista ocultando solo .container y respetando <footer> y píldoras fixed
-  function mountViewContainer(container) {
-    const existing = document.getElementById("cp-main-view");
-    if (existing) existing.remove();
-    container.id = "cp-main-view";
+    let pinnedMode = false;
+    let hideTimer = null;
+    let hoverZoneActive = false;
+    let hoveringBadge = false;
 
-    const isFooter = (el) =>
-      el.tagName === "FOOTER" ||
-      /footer/i.test(el.className || "") ||
-      /derechos reservados/i.test(el.textContent || "");
-
-    const homeContainer = document.querySelector(".container");
-    if (homeContainer) {
-      homeContainer.style.display = "none";
-      homeContainer.insertAdjacentElement("afterend", container);
-      return;
+    function scheduleHide(delayMs) {
+      if (hideTimer) clearTimeout(hideTimer);
+      if (pinnedMode || hoverZoneActive || hoveringBadge) return;
+      hideTimer = setTimeout(() => {
+        if (!pinnedMode && !hoverZoneActive && !hoveringBadge) {
+          badge.classList.remove('tm-visible');
+        }
+      }, delayMs);
     }
 
-    const footer = Array.from(document.body.children).find(isFooter);
-    Array.from(document.body.children).forEach((child) => {
-      if (
-        isFooter(child) ||
-        child.tagName === "SCRIPT" ||
-        child.tagName === "STYLE" ||
-        child.id === "cp-right-pill" ||
-        child.id === "cp-main-view"
-      ) {
+    function setState(text, mode = 'normal', pin = false, holdMs = 3000, silent = false) {
+      const wasPinned = pinnedMode;
+      pinnedMode = pin;
+      badge.textContent = text;
+      badge.classList.remove('tm-offline', 'tm-error');
+      if (mode === 'offline') badge.classList.add('tm-offline');
+      if (mode === 'error') badge.classList.add('tm-error');
+
+      if (silent && !wasPinned && !pin && !hoverZoneActive && !hoveringBadge) {
         return;
       }
-      if (window.getComputedStyle(child).position === "fixed") return;
-      child.style.display = "none";
+
+      if (hideTimer) clearTimeout(hideTimer);
+      badge.classList.add('tm-visible');
+      if (!pin) {
+        scheduleHide(holdMs);
+      }
+    }
+
+    badge.addEventListener('mouseenter', () => {
+      hoveringBadge = true;
+      if (hideTimer) clearTimeout(hideTimer);
+      badge.classList.add('tm-visible');
     });
 
-    if (footer) {
-      document.body.insertBefore(container, footer);
-    } else {
-      document.body.appendChild(container);
-    }
-  }
+    badge.addEventListener('mouseleave', () => {
+      hoveringBadge = false;
+      scheduleHide(500);
+    });
 
-  // 6. Renderizar bloque independiente "Últimos temas del foro" debajo de los bloques de portada
-  function renderHomeLatestTopics(allForo, attempt = 0) {
-    const topics = allForo.filter((m) => !m.parent_id).slice(-5).reverse();
-    if (!topics.length || document.getElementById("cp-home-topics")) return;
-
-    const homeContainer = document.querySelector(".container");
-    const headings = Array.from(document.querySelectorAll("*")).filter(
-      (el) => el.children.length === 0 && /últimas modificaciones/i.test(el.textContent)
+    document.addEventListener(
+      'mousemove',
+      (e) => {
+        if (e.clientY <= 28) {
+          if (!hoverZoneActive) {
+            hoverZoneActive = true;
+            if (hideTimer) clearTimeout(hideTimer);
+            badge.classList.add('tm-visible');
+          }
+        } else if (hoverZoneActive && e.clientY > 44) {
+          hoverZoneActive = false;
+          scheduleHide(500);
+        }
+      },
+      { passive: true }
     );
 
-    if (!headings.length && !homeContainer && attempt < 5) {
-      setTimeout(() => renderHomeLatestTopics(allForo, attempt + 1), 250);
-      return;
-    }
-
-    const block = document.createElement("section");
-    block.id = "cp-home-topics";
-
-    const rowsHTML = topics
-      .map((t) => {
-        const repliesCount = allForo.filter((m) => m.parent_id === t.id).length;
-        return `
-        <a class="cp-home-row" href="?foro=${encodeURIComponent(t.id)}">
-          <span>💬 <strong>${escapeHTML(t.titulo)}</strong> <small style="opacity:.68;">(@${escapeHTML(t.autor)} · ${repliesCount} resp.)</small></span>
-          <span style="font-size:.8rem;opacity:.68;white-space:nowrap;">${formatTime(t.fecha)}</span>
-        </a>
-      `;
-      })
-      .join("");
-
-    block.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span style="font-size:0.78rem;font-weight:700;letter-spacing:.05em;opacity:.72;text-transform:uppercase;">💬 Últimos temas del foro</span>
-        <a href="?foro=" style="font-size:0.82rem;color:var(--accent,#0d6efd);text-decoration:none;font-weight:500;">Ver todos →</a>
-      </div>
-      <div>${rowsHTML}</div>
-    `;
-
-    // Buscar el hijo directo de .container (o de body) que contiene "Últimas modificaciones"
-    // para insertar el nuevo recuadro como hermano independiente justo debajo, nunca dentro.
-    let anchor = null;
-    if (headings[0]) {
-      let node = headings[0];
-      const stopParent = homeContainer || document.body;
-      while (node && node.parentElement && node.parentElement !== stopParent) {
-        node = node.parentElement;
-      }
-      if (node && node.parentElement === stopParent) {
-        anchor = node;
-      }
-    }
-
-    if (anchor) {
-      anchor.insertAdjacentElement("afterend", block);
-    } else if (homeContainer) {
-      homeContainer.appendChild(block);
+    const savedTime = localStorage.getItem('tm_last_sync_str');
+    const savedPct = localStorage.getItem('tm_last_sync_pct');
+    if (!navigator.onLine) {
+      setState(formatOfflineBadge(), 'offline', false, 4000);
+    } else if (savedTime && savedPct) {
+      setState(`App · ${savedPct}% offline · Act. ${savedTime}`, 'normal', false, 2200);
     } else {
-      const footer = document.querySelector("footer");
-      if (footer) {
-        document.body.insertBefore(block, footer);
-      } else {
-        document.body.appendChild(block);
-      }
+      setState('App · Preparando offline...', 'normal', true);
     }
+
+    badge.addEventListener('click', async () => {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+      }
+      setState('App · Comprobando conexión...', 'normal', true);
+      const ok = await checkRealConnectivity();
+      realOnline = ok;
+      if (!ok) {
+        setState(formatOfflineBadge(), 'offline', false, 4000);
+        return;
+      }
+      setState('App · Comprobando cambios...', 'normal', true);
+      triggerUpdateCheck(true, true);
+    });
+
+    document.body.appendChild(badge);
+    return { badge, setState };
   }
 
-  let cachedData = null;
+  // Historial de notificaciones de apuntes y leyes (solo en index.html y modo App)
+  function mountNotificationCenter() {
+    const style = document.createElement('style');
+    style.textContent = `
+      #tm-notif-wrap {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        z-index: 9985;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      #tm-notif-btn {
+        position: relative;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        background: rgba(255, 255, 255, 0.9);
+        color: #1e293b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+        padding: 0;
+      }
+      #tm-notif-btn:hover {
+        transform: scale(1.05);
+      }
+      #tm-notif-wrap.tm-dark #tm-notif-btn {
+        background: rgba(20, 29, 46, 0.85);
+        color: #e2e8f0;
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+      #tm-notif-badge {
+        position: absolute;
+        top: -3px;
+        right: -3px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 17px;
+        text-align: center;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        display: none;
+      }
+      #tm-notif-panel {
+        position: absolute;
+        top: 46px;
+        left: 0;
+        width: min(340px, calc(100vw - 32px));
+        max-height: 70vh;
+        display: none;
+        flex-direction: column;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.97);
+        color: #0f172a;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(12px);
+        overflow: hidden;
+      }
+      #tm-notif-wrap.tm-dark #tm-notif-panel {
+        background: rgba(17, 25, 40, 0.96);
+        color: #e2e8f0;
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      }
+      #tm-notif-panel.tm-open {
+        display: flex;
+      }
+      .tm-notif-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 13px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .tm-notif-head-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .tm-notif-action {
+        background: none;
+        border: none;
+        padding: 2px 4px;
+        font-size: 11px;
+        color: #3b82f6;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      .tm-notif-action:hover {
+        text-decoration: underline;
+      }
+      .tm-notif-body {
+        overflow-y: auto;
+        padding: 6px;
+      }
+      .tm-notif-empty {
+        padding: 18px 12px;
+        text-align: center;
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      .tm-notif-item {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: inherit;
+        transition: background 0.15s ease;
+      }
+      .tm-notif-item:hover {
+        background: rgba(59, 130, 246, 0.12);
+      }
+      .tm-notif-item.tm-unread {
+        background: rgba(59, 130, 246, 0.08);
+      }
+      .tm-notif-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .tm-notif-tag {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .tm-tag-leyes {
+        background: rgba(245, 158, 11, 0.18);
+        color: #d97706;
+      }
+      #tm-notif-wrap.tm-dark .tm-tag-leyes {
+        color: #fbbf24;
+      }
+      .tm-tag-apuntes {
+        background: rgba(59, 130, 246, 0.18);
+        color: #2563eb;
+      }
+      #tm-notif-wrap.tm-dark .tm-tag-apuntes {
+        color: #60a5fa;
+      }
+      .tm-notif-time {
+        font-size: 10px;
+        opacity: 0.65;
+        white-space: nowrap;
+      }
+      .tm-notif-label {
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.3;
+        word-break: break-word;
+      }
+      .tm-notif-older-toggle {
+        width: 100%;
+        margin-top: 4px;
+        padding: 7px 10px;
+        background: rgba(148, 163, 184, 0.12);
+        border: none;
+        border-radius: 8px;
+        color: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+      }
+      .tm-notif-older-toggle:hover {
+        background: rgba(148, 163, 184, 0.22);
+      }
+      .tm-notif-older-list {
+        display: none;
+        margin-top: 4px;
+        padding-top: 4px;
+        border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      }
+      .tm-notif-older-list.tm-show {
+        display: block;
+      }
+      @media print {
+        #tm-notif-wrap { display: none !important; }
+      }
+    `;
+    document.head.appendChild(style);
 
-  // 7. Vistas dinámicas en index.html (?foro=, ?foro=ID, ?acortador, ?l=CODE)
-  async function renderRoutes(forceReloadData = false) {
-    const params = new URLSearchParams(window.location.search);
-    const hasForo = params.has("foro");
-    const foroId = params.get("foro");
-    const hasAcortador = params.has("acortador");
-    const shortCode = params.get("l") || params.get("s");
+    const wrap = document.createElement('div');
+    wrap.id = 'tm-notif-wrap';
 
-    if (!cachedData || forceReloadData) {
-      cachedData = await loadCommunityData();
+    const btn = document.createElement('button');
+    btn.id = 'tm-notif-btn';
+    btn.type = 'button';
+    btn.title = 'Novedades en apuntes y leyes del BOE';
+    btn.setAttribute('aria-label', 'Historial de cambios en apuntes y leyes');
+    btn.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>' +
+      '<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>' +
+      '</svg>';
+
+    const unreadBadge = document.createElement('span');
+    unreadBadge.id = 'tm-notif-badge';
+    btn.appendChild(unreadBadge);
+
+    const panel = document.createElement('div');
+    panel.id = 'tm-notif-panel';
+
+    const head = document.createElement('div');
+    head.className = 'tm-notif-head';
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = 'Actualizaciones (30 días)';
+    const actions = document.createElement('div');
+    actions.className = 'tm-notif-head-actions';
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'tm-notif-action';
+    clearBtn.textContent = 'Limpiar';
+    clearBtn.addEventListener('click', () => {
+      postToSw({ type: 'TM_CLEAR_NOTIF_HISTORY' });
+    });
+
+    actions.appendChild(clearBtn);
+    head.appendChild(titleSpan);
+    head.appendChild(actions);
+
+    const body = document.createElement('div');
+    body.className = 'tm-notif-body';
+
+    panel.appendChild(head);
+    panel.appendChild(body);
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    document.body.appendChild(wrap);
+
+    let currentItems = [];
+    let isOpen = false;
+    let lastReadBeforeOpen = Number(localStorage.getItem('tm_notif_last_read') || '0');
+
+    function syncTheme() {
+      wrap.classList.toggle('tm-dark', isPageDark());
     }
-    const data = cachedData;
+    syncTheme();
 
-    if (!hasForo && !hasAcortador && !shortCode) {
-      renderHomeLatestTopics(data.allForo);
-      return;
+    const themeObserver = new MutationObserver(syncTheme);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme', 'style']
+    });
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme', 'style']
+    });
+
+    function buildEntryElement(item, unreadCutoff) {
+      const a = document.createElement('a');
+      a.className = 'tm-notif-item';
+      if (item.timestamp > unreadCutoff) {
+        a.classList.add('tm-unread');
+      }
+      a.href = typeof item.url === 'string' && item.url.startsWith('/') ? item.url : '/index.html';
+
+      const row = document.createElement('div');
+      row.className = 'tm-notif-row';
+
+      const tag = document.createElement('span');
+      const isLey = item.type === 'leyes';
+      tag.className = `tm-notif-tag ${isLey ? 'tm-tag-leyes' : 'tm-tag-apuntes'}`;
+      tag.textContent = `${isLey ? 'BOE' : 'Apuntes'} · ${item.isNew ? 'Nuevo' : 'Act.'}`;
+
+      const time = document.createElement('span');
+      time.className = 'tm-notif-time';
+      time.textContent = formatRelativeTime(item.timestamp);
+      time.title = formatSyncDate(new Date(item.timestamp).toISOString());
+
+      row.appendChild(tag);
+      row.appendChild(time);
+
+      const label = document.createElement('div');
+      label.className = 'tm-notif-label';
+      label.textContent = item.label || 'Documento actualizado';
+
+      a.appendChild(row);
+      a.appendChild(label);
+      return a;
     }
 
-    const container = document.createElement("div");
-    container.className = "cp-container";
-
-    // A) RUTA DE REDIRECCIÓN EXTERNA (?l=CODIGO)
-    if (shortCode) {
-      const entry = data.allLinks.find((l) => l.code === shortCode);
-      if (!entry) {
-        container.innerHTML = `
-          <div class="cp-card" style="padding:32px;text-align:center;">
-            <h2>Enlace no encontrado</h2>
-            <p style="opacity:.75;margin:12px 0 20px;">El enlace abreviado <code>?l=${escapeHTML(shortCode)}</code> no existe o ha caducado.</p>
-            <a href="./" class="cp-btn">Volver al portal</a>
-          </div>`;
+    function updateUnreadBadge() {
+      const lastRead = Number(localStorage.getItem('tm_notif_last_read') || '0');
+      const unreadCount = currentItems.filter((it) => it.timestamp > lastRead).length;
+      if (unreadCount > 0 && !isOpen) {
+        unreadBadge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+        unreadBadge.style.display = 'inline-block';
       } else {
-        container.innerHTML = `
-          <div class="cp-card" style="padding:32px;text-align:center;">
-            <div style="font-size:2.2rem;margin-bottom:8px;">⚠️</div>
-            <h2>Vas a salir hacia un sitio externo</h2>
-            <p style="opacity:.8;margin:10px 0;">¿Estás seguro de que quieres continuar hacia la siguiente dirección?</p>
-            <div style="padding:12px;background:rgba(148,163,184,0.12);border-radius:8px;word-break:break-all;font-family:monospace;margin:16px 0;">
-              ${escapeHTML(entry.url)}
-            </div>
-            <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
-              <a href="./" class="cp-btn cp-btn-sec">← Volver a index</a>
-              <a href="${escapeHTML(entry.url)}" rel="noopener noreferrer" class="cp-btn">Seguir al enlace →</a>
-            </div>
-          </div>`;
+        unreadBadge.style.display = 'none';
       }
-      mountViewContainer(container);
-      return;
     }
 
-    // B) RUTA DE ACORTADOR DE ENLACES (?acortador)
-    if (hasAcortador) {
-      const user = getCurrentUser();
-      container.innerHTML = `
-        <div class="cp-card">
-          <div class="cp-header">
-            <h2 style="margin:0;font-size:1.2rem;">🔗 Acortador de enlaces del portal</h2>
-            <a href="./" class="cp-btn cp-btn-sec">← Volver</a>
-          </div>
-          <div style="padding:24px;">
-            ${
-              !user
-                ? `<p style="opacity:.8;">Debes iniciar sesión abajo a la izquierda para crear enlaces abreviados.</p>`
-                : `
-              <form id="cp-short-form" style="display:flex;gap:10px;flex-wrap:wrap;">
-                <input type="url" id="cp-short-url" class="cp-input" placeholder="https://ejemplo.com/documento-largo..." required>
-                <button type="submit" class="cp-btn">Acortar enlace</button>
-              </form>
-              <div id="cp-short-result" style="margin-top:16px;"></div>
-            `
-            }
-          </div>
-        </div>`;
-      mountViewContainer(container);
+    function render(items) {
+      const now = Date.now();
+      currentItems = Array.isArray(items)
+        ? items.filter((it) => it && typeof it.timestamp === 'number' && now - it.timestamp <= THIRTY_DAYS_MS)
+        : [];
 
-      const form = document.getElementById("cp-short-form");
-      if (form) {
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const urlVal = document.getElementById("cp-short-url").value.trim();
-          const code = genId(5);
-          const btn = form.querySelector("button");
-          btn.disabled = true;
-          btn.textContent = "Guardando...";
-          try {
-            await pushToBin("links", {
-              code,
-              url: urlVal,
-              autor: user,
-              fecha: new Date().toISOString()
-            });
-            const shortUrl = `${window.location.origin}/?l=${code}`;
-            document.getElementById("cp-short-result").innerHTML = `
-              <div style="padding:14px;border-radius:8px;background:rgba(13,110,253,0.08);border:1px solid rgba(13,110,253,0.25);">
-                <strong>Enlace listo:</strong><br>
-                <a href="${shortUrl}" style="color:var(--accent,#0d6efd);font-weight:600;word-break:break-all;">${shortUrl}</a>
-              </div>`;
-            form.reset();
-          } catch {
-            alert("No se pudo guardar el enlace en este momento.");
-          } finally {
-            btn.disabled = false;
-            btn.textContent = "Acortar enlace";
-          }
-        });
-      }
-      return;
-    }
+      updateUnreadBadge();
+      clearBtn.style.display = currentItems.length > 0 ? 'inline-block' : 'none';
 
-    // C) RUTA DE HILO CONCRETO (?foro=ID_TEMA) -> Estilo Chat
-    if (foroId) {
-      const topic = data.allForo.find((m) => m.id === foroId && !m.parent_id);
-      if (!topic) {
-        container.innerHTML = `
-          <div class="cp-card" style="padding:32px;text-align:center;">
-            <h2>Tema no encontrado</h2>
-            <a href="?foro=" class="cp-btn" style="margin-top:12px;">Volver al foro</a>
-          </div>`;
-        mountViewContainer(container);
+      body.textContent = '';
+      if (currentItems.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'tm-notif-empty';
+        empty.textContent = 'Sin cambios recientes en apuntes ni leyes en los últimos 30 días.';
+        body.appendChild(empty);
         return;
       }
 
-      document.title = `${topic.titulo} · Foro`;
-      const messages = [topic, ...data.allForo.filter((m) => m.parent_id === foroId)];
-      const user = getCurrentUser();
-
-      const renderMessages = (list) =>
-        list
-          .map((m) => {
-            const isMine = user && m.autor.toLowerCase() === user.toLowerCase();
-            return `
-          <div class="cp-msg ${isMine ? "mine" : ""}">
-            <div class="cp-msg-author">@${escapeHTML(m.autor)}</div>
-            <div>${linkify(m.contenido)}</div>
-            <div class="cp-msg-time">${formatTime(m.fecha)}</div>
-          </div>`;
-          })
-          .join("");
-
-      container.innerHTML = `
-        <div class="cp-card">
-          <div class="cp-header">
-            <div>
-              <div style="font-size:.78rem;opacity:.7;">Hilo de conversación</div>
-              <h2 style="margin:2px 0 0;font-size:1.15rem;">${escapeHTML(topic.titulo)}</h2>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button id="cp-copy-link" class="cp-btn cp-btn-sec" title="Copiar enlace directo">🔗 Copiar enlace</button>
-              <a href="?foro=" class="cp-btn cp-btn-sec">← Temas</a>
-            </div>
-          </div>
-          <div class="cp-chat-box" id="cp-chat-box">${renderMessages(messages)}</div>
-          ${
-            user
-              ? `
-            <form class="cp-chat-input" id="cp-reply-form">
-              <input type="text" id="cp-reply-text" class="cp-input" placeholder="Escribe un mensaje en el hilo como @${escapeHTML(user)}..." required autocomplete="off">
-              <button type="submit" class="cp-btn">Enviar</button>
-            </form>
-          `
-              : `
-            <div class="cp-readonly-banner">🔒 Modo lectura: inicia sesión desde el botón inferior izquierdo para participar en el chat.</div>
-          `
-          }
-        </div>`;
-
-      mountViewContainer(container);
-
-      const chatBox = document.getElementById("cp-chat-box");
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      document.getElementById("cp-copy-link")?.addEventListener("click", (e) => {
-        navigator.clipboard.writeText(window.location.href);
-        e.target.textContent = "✅ Copiado";
-        setTimeout(() => (e.target.textContent = "🔗 Copiar enlace"), 1800);
-      });
-
-      document.getElementById("cp-reply-form")?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const input = document.getElementById("cp-reply-text");
-        const text = input.value.trim();
-        if (!text) return;
-
-        const newMsg = {
-          id: "msg_" + Date.now() + "_" + genId(3),
-          parent_id: foroId,
-          autor: user,
-          fecha: new Date().toISOString(),
-          contenido: text
-        };
-
-        input.disabled = true;
-        try {
-          await pushToBin("foro", newMsg);
-          cachedData.allForo.push(newMsg);
-          chatBox.insertAdjacentHTML("beforeend", renderMessages([newMsg]));
-          chatBox.scrollTop = chatBox.scrollHeight;
-          input.value = "";
-        } catch {
-          alert("Error al enviar el mensaje.");
-        } finally {
-          input.disabled = false;
-          input.focus();
+      const recent = [];
+      const older = [];
+      for (let i = 0; i < currentItems.length; i++) {
+        const it = currentItems[i];
+        if (now - it.timestamp <= TWO_DAYS_MS) {
+          recent.push(it);
+        } else {
+          older.push(it);
         }
-      });
-      return;
+      }
+
+      const cutoff = isOpen ? lastReadBeforeOpen : Number(localStorage.getItem('tm_notif_last_read') || '0');
+
+      if (recent.length > 0) {
+        for (let i = 0; i < recent.length; i++) {
+          body.appendChild(buildEntryElement(recent[i], cutoff));
+        }
+      } else {
+        const emptyRecent = document.createElement('div');
+        emptyRecent.className = 'tm-notif-empty';
+        emptyRecent.textContent = 'Sin novedades en las últimas 48 horas.';
+        body.appendChild(emptyRecent);
+      }
+
+      if (older.length > 0) {
+        const olderBtn = document.createElement('button');
+        olderBtn.type = 'button';
+        olderBtn.className = 'tm-notif-older-toggle';
+        olderBtn.textContent = `Ver antiguas (${older.length})`;
+
+        const olderList = document.createElement('div');
+        olderList.className = 'tm-notif-older-list';
+        for (let i = 0; i < older.length; i++) {
+          olderList.appendChild(buildEntryElement(older[i], cutoff));
+        }
+
+        olderBtn.addEventListener('click', () => {
+          const showing = olderList.classList.toggle('tm-show');
+          olderBtn.textContent = showing
+            ? `Ocultar antiguas (${older.length})`
+            : `Ver antiguas (${older.length})`;
+        });
+
+        body.appendChild(olderBtn);
+        body.appendChild(olderList);
+      }
     }
 
-    // D) RUTA PRINCIPAL DEL FORO (?foro=) -> Listado + Crear tema
-    document.title = "Foro de la Comunidad";
-    const user = getCurrentUser();
-    const topics = data.allForo.filter((m) => !m.parent_id).reverse();
+    function togglePanel(forceState) {
+      isOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+      panel.classList.toggle('tm-open', isOpen);
+      if (isOpen) {
+        syncTheme();
+        lastReadBeforeOpen = Number(localStorage.getItem('tm_notif_last_read') || '0');
+        localStorage.setItem('tm_notif_last_read', String(Date.now()));
+        render(currentItems);
+      } else {
+        updateUnreadBadge();
+      }
+    }
 
-    const topicsHTML = topics.length
-      ? topics
-          .map((t) => {
-            const count = data.allForo.filter((m) => m.parent_id === t.id).length;
-            return `
-            <a class="cp-topic-row" href="?foro=${encodeURIComponent(t.id)}">
-              <div>
-                <div class="cp-topic-title">${escapeHTML(t.titulo)}</div>
-                <div class="cp-topic-meta">Iniciado por @${escapeHTML(t.autor)} · ${formatTime(t.fecha)}</div>
-              </div>
-              <span style="font-size:.85rem;opacity:.8;white-space:nowrap;">💬 ${count}</span>
-            </a>`;
-          })
-          .join("")
-      : `<div style="padding:32px;text-align:center;opacity:.7;">Aún no hay temas abiertos. ¡Sé el primero en abrir uno!</div>`;
-
-    container.innerHTML = `
-      <div class="cp-card">
-        <div class="cp-header">
-          <h2 style="margin:0;font-size:1.2rem;">💬 Foro de la Comunidad</h2>
-          <div style="display:flex;gap:8px;">
-            ${user ? `<button id="cp-toggle-new" class="cp-btn">+ Crear tema</button>` : ""}
-            <a href="./" class="cp-btn cp-btn-sec">← Portal</a>
-          </div>
-        </div>
-        ${
-          user
-            ? `
-          <form id="cp-new-topic-form" style="display:none;padding:20px;border-bottom:1px solid var(--border,#dee2e6);background:rgba(13,110,253,0.03);">
-            <input type="text" id="cp-topic-title" class="cp-input" style="width:100%;margin-bottom:10px;box-sizing:border-box;" placeholder="Título del tema..." required>
-            <textarea id="cp-topic-body" class="cp-input" style="width:100%;min-height:80px;margin-bottom:10px;box-sizing:border-box;" placeholder="Escribe el primer mensaje como @${escapeHTML(user)} (puedes pegar enlaces)..." required></textarea>
-            <button type="submit" class="cp-btn">Publicar tema</button>
-          </form>
-        `
-            : `
-          <div class="cp-readonly-banner">👀 Estás navegando como invitado. Inicia sesión abajo a la izquierda para crear temas o responder.</div>
-        `
-        }
-        <div>${topicsHTML}</div>
-      </div>`;
-
-    mountViewContainer(container);
-
-    document.getElementById("cp-toggle-new")?.addEventListener("click", () => {
-      const f = document.getElementById("cp-new-topic-form");
-      f.style.display = f.style.display === "none" ? "block" : "none";
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePanel();
     });
 
-    document.getElementById("cp-new-topic-form")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const titulo = document.getElementById("cp-topic-title").value.trim();
-      const contenido = document.getElementById("cp-topic-body").value.trim();
-      if (!titulo || !contenido) return;
-
-      const id = "tema_" + Date.now().toString(36);
-      const btn = e.target.querySelector("button");
-      btn.disabled = true;
-      btn.textContent = "Publicando...";
-      try {
-        await pushToBin("foro", {
-          id,
-          parent_id: null,
-          titulo,
-          autor: user,
-          fecha: new Date().toISOString(),
-          contenido
-        });
-        window.location.search = `?foro=${id}`;
-      } catch {
-        alert("No se pudo publicar el tema.");
-        btn.disabled = false;
-        btn.textContent = "Publicar tema";
+    document.addEventListener('click', (e) => {
+      if (isOpen && !wrap.contains(e.target)) {
+        togglePanel(false);
       }
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        togglePanel(false);
+      }
+    });
+
+    render([]);
+    return { setItems: render };
   }
 
-  // 8. Arranque sincronizado con los eventos oficiales de TestMasterUser
-  function boot() {
-    injectStyles();
-    createRightPill();
-    renderRoutes(true);
+  function mountInstallButton() {
+    if (isStandalone) return;
+    if (!isWindows && !isAndroid && !isIOS) return;
 
-    const onUserChange = () => renderRoutes(false);
-    window.addEventListener("tm:user-ready", onUserChange);
-    window.addEventListener("tm:user-updated", onUserChange);
+    const btn = document.createElement('button');
+    btn.id = 'tm-install-app-btn';
+    btn.type = 'button';
+    btn.textContent = isWindows ? '⬇ Instalar App Windows' : '⬇ Instalar App';
+
+    Object.assign(btn.style, {
+      position: 'fixed',
+      bottom: '54px',
+      left: '14px',
+      zIndex: '9995',
+      background: '#111111',
+      color: '#ffffff',
+      border: '1px solid rgba(255,255,255,0.18)',
+      borderRadius: '20px',
+      padding: '7px 14px',
+      fontSize: '12px',
+      fontWeight: '600',
+      fontFamily: 'system-ui, -apple-system, sans-serif',
+      cursor: 'pointer',
+      boxShadow: '0 3px 10px rgba(0,0,0,0.2)',
+      display: isWindows || isIOS ? 'inline-flex' : 'none',
+      alignItems: 'center',
+      gap: '6px'
+    });
+
+    btn.addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          btn.remove();
+        }
+        deferredInstallPrompt = null;
+      } else if (isIOS) {
+        alert('En Safari (iPhone/iPad): pulsa el botón Compartir (cuadrado con flecha) y selecciona "Añadir a pantalla de inicio".');
+      } else if (isWindows) {
+        window.open('ms-windows-store://pdp/?ProductId=9N15PBTH7GD5', '_blank');
+      }
+    });
+
+    document.body.appendChild(btn);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      btn.style.display = 'inline-flex';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      btn.remove();
+      deferredInstallPrompt = null;
+    });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  // Montar interfaz ligera sin bloquear la carga inicial
+  window.addEventListener('DOMContentLoaded', () => {
+    if (isStandalone) {
+      badgeApi = mountDiscreetStatusBadge();
+      if (isIndexPage) {
+        notifCenterApi = mountNotificationCenter();
+      }
+
+      const { badge, setState } = badgeApi;
+      let reconnectTimer = null;
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          const data = event.data;
+          if (!data) return;
+
+          if (data.type === 'TM_NOTIF_HISTORY') {
+            if (notifCenterApi) notifCenterApi.setItems(data.items);
+          } else if (data.type === 'TM_SYNC_PROGRESS') {
+            setState(
+              `App · Descargando ${data.percent}% (${data.cached}/${data.total})`,
+              'normal',
+              true
+            );
+            badge.title = `${data.cached} de ${data.total} archivos guardados en local`;
+          } else if (data.type === 'TM_SYNC_DONE') {
+            realOnline = true;
+            const formatted = formatSyncDate(data.timestamp);
+            const pct = typeof data.percent === 'number' ? data.percent : 100;
+            localStorage.setItem('tm_last_sync_str', formatted);
+            localStorage.setItem('tm_last_sync_pct', String(pct));
+            const hasUpdates = data.updatedCount > 0;
+            const suffix = hasUpdates ? ` (+${data.updatedCount})` : '';
+            setState(
+              `App · ${pct}% offline · Act. ${formatted}${suffix}`,
+              'normal',
+              false,
+              3000,
+              !hasUpdates
+            );
+            badge.title = `${data.cached}/${data.total} archivos listos sin conexión. Clic para buscar cambios.`;
+          } else if (data.type === 'TM_SYNC_OFFLINE') {
+            realOnline = false;
+            if (typeof data.percent === 'number') {
+              localStorage.setItem('tm_last_sync_pct', String(data.percent));
+            }
+            setState(formatOfflineBadge(), 'offline', false, 4000);
+          } else if (data.type === 'TM_SYNC_ERROR') {
+            verifyAndRecoverNetwork(false).then((isUp) => {
+              if (isUp) {
+                setState('App · Error al sincronizar (clic para reintentar)', 'error', true);
+              }
+            });
+          }
+        });
+      }
+
+      window.addEventListener('offline', () => {
+        if (reconnectTimer) clearTimeout(reconnectTimer);
+        realOnline = false;
+        setState(formatOfflineBadge(), 'offline', false, 4000);
+      });
+
+      window.addEventListener('online', () => {
+        if (reconnectTimer) clearTimeout(reconnectTimer);
+        setState('App · Reconectando...', 'normal', true);
+        reconnectTimer = setTimeout(() => {
+          verifyAndRecoverNetwork(true);
+        }, 1800);
+      });
+
+      setInterval(() => {
+        if (!document.hidden && !realOnline) {
+          verifyAndRecoverNetwork(true);
+        }
+      }, 20000);
+
+      setInterval(() => {
+        if (!document.hidden && realOnline) {
+          verifyAndRecoverNetwork(false);
+        }
+      }, 60000);
+
+      document.addEventListener('visibilitychange', () => {
+        const pending = localStorage.getItem('tm_last_sync_pct') !== '100';
+        setSwTurboMode(document.hidden, document.hidden && pending && realOnline);
+        if (!document.hidden) {
+          verifyAndRecoverNetwork(true);
+        }
+      });
+
+      window.addEventListener('pagehide', () => {
+        const pending = localStorage.getItem('tm_last_sync_pct') !== '100';
+        setSwTurboMode(true, pending && realOnline);
+      });
+
+      if ('Notification' in window && Notification.permission === 'default') {
+        document.addEventListener(
+          'click',
+          () => {
+            if (Notification.permission === 'default') Notification.requestPermission();
+          },
+          { once: true }
+        );
+      }
+    } else {
+      mountInstallButton();
+    }
+  });
+
+  // Registrar el SW únicamente después de que la página haya terminado de cargar por completo
+  window.addEventListener('load', () => {
+    setTimeout(async () => {
+      await initServiceWorker();
+      if (isStandalone) {
+        if (isIndexPage) {
+          postToSw({ type: 'TM_GET_NOTIF_HISTORY' });
+        }
+        const isUp = await verifyAndRecoverNetwork(false);
+        if (isUp) {
+          setTimeout(() => triggerUpdateCheck(false, false), 1500);
+        }
+        setInterval(() => {
+          if (realOnline) triggerUpdateCheck(false, false);
+        }, SYNC_COOLDOWN_MS);
+      }
+    }, isStandalone ? 200 : 1200);
+  });
 })();
