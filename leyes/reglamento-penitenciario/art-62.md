@@ -1,0 +1,9 @@
+# Artículo 62. Entidades colaboradoras.
+
+1. Las instituciones y asociaciones públicas y privadas dedicadas a la asistencia de los reclusos deberán presentar, para su aprobación por el Centro Directivo, la correspondiente solicitud de colaboración junto con el programa concreto de intervención penitenciaria que deseen desarrollar, en el que deberán constar expresamente los objetivos a alcanzar, su duración temporal, el colectivo de reclusos objeto de la intervención, la relación nominativa del voluntariado que vaya a participar en la ejecución del programa, así como los medios materiales y, en su caso, personales a utilizar y los indicadores y parámetros de evaluación del impacto y de los resultados del programa.
+
+2. Aprobada la solicitud y el programa de colaboración por el Centro Directivo, previo informe de la Junta de Tratamiento del Centro penitenciario correspondiente, la institución o asociación colaboradora deberá inscribirse, para poder actuar, en el Registro Especial de Entidades Colaboradoras gestionado por el Centro Directivo, sin perjuicio, en su caso, de su previa constitución e inscripción en el Registro Público de Asociaciones correspondiente. La inscripción en el Registro Especial tendrá carácter meramente declarativo.
+
+3. Finalizada la ejecución del programa de colaboración, la institución o asociación colaboradora elaborará un estudio de evaluación del impacto y resultados del programa que, junto con el informe de la Junta de Tratamiento del Establecimiento, se remitirán por el Director al Centro Directivo.
+
+4. La Administración Penitenciaria fomentará, especialmente, la colaboración de las instituciones y asociaciones dedicadas a la resocialización y ayuda de los reclusos extranjeros, facilitando la cooperación de las entidades sociales del país de origen del recluso, a través de las Autoridades consulares correspondientes.

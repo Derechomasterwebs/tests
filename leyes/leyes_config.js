@@ -146,5 +146,29 @@ window.LEYES_CONFIG = [
     "vigenciaAgotada": false,
     "fuente": "api",
     "proximaVigenciaBoe": "20270125"
+  },
+  {
+    "id": "reglamento-penitenciario",
+    "idBoe": "BOE-A-1996-3307",
+    "nombre": "Reglamento Penitenciario",
+    "urlBoe": "https://www.boe.es/eli/es/rd/1996/02/09/190/con",
+    "indiceScript": "leyes/reglamento-penitenciario/indice-reglamento-penitenciario.js",
+    "totalArticulos": 326,
+    "actualizado": "2026-12-03",
+    "fechaActualizacionBoe": "",
+    "vigenciaAgotada": false,
+    "fuente": "api"
+  },
+  {
+    "id": "ley-organica-general-penitenciaria",
+    "idBoe": "BOE-A-1979-23708",
+    "nombre": "Ley Orgánica General Penitenciaria",
+    "urlBoe": "https://www.boe.es/eli/es/lo/1979/09/26/1/con",
+    "indiceScript": "leyes/ley-organica-general-penitenciaria/indice-ley-organica-general-penitenciaria.js",
+    "totalArticulos": 82,
+    "actualizado": "2026-12-03",
+    "fechaActualizacionBoe": "",
+    "vigenciaAgotada": false,
+    "fuente": "api"
   }
 ];

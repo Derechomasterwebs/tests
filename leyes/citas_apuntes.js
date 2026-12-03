@@ -3210,5 +3210,735 @@ window.CITAS_APUNTES_BOE = {
   "ley-organica-del-poder-judicial/art-89": [
     "procesalcivil1/003.md",
     "procesalcivil1/004.md"
+  ],
+  "reglamento-penitenciario/art-1": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/002.md",
+    "procesalpenal/005.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-10": [
+    "penal/003.md",
+    "procesalpenal/006.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-100": [
+    "penal/001.md",
+    "procesalpenal/001.md",
+    "procesalpenal/003.md"
+  ],
+  "reglamento-penitenciario/art-102": [
+    "procesalpenal/003.md"
+  ],
+  "reglamento-penitenciario/art-103": [
+    "penal/001.md"
+  ],
+  "reglamento-penitenciario/art-104": [
+    "procesalpenal/003.md"
+  ],
+  "reglamento-penitenciario/art-105": [
+    "penal/001.md",
+    "penal/002.md",
+    "procesalpenal/003.md"
+  ],
+  "reglamento-penitenciario/art-106": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-108": [
+    "procesalpenal/003.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-109": [
+    "procesalpenal/001.md",
+    "procesalpenal/005.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-11": [
+    "procesalpenal/001.md",
+    "procesalpenal/004.md",
+    "procesalpenal/005.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-110": [
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-111": [
+    "procesalpenal/003.md"
+  ],
+  "reglamento-penitenciario/art-116": [
+    "procesalpenal/003.md",
+    "procesalpenal/004.md"
+  ],
+  "reglamento-penitenciario/art-117": [
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-118": [
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/003.md",
+    "procesalpenal/004.md",
+    "procesalpenal/008.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-119": [
+    "procesalpenal/004.md"
+  ],
+  "reglamento-penitenciario/art-120": [
+    "procesalpenal/002.md",
+    "procesalpenal/003.md",
+    "procesalpenal/004.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-122": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-123": [
+    "procesalpenal/002.md",
+    "procesalpenal/004.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-124": [
+    "procesalpenal/002.md",
+    "procesalpenal/003.md",
+    "procesalpenal/004.md"
+  ],
+  "reglamento-penitenciario/art-127": [
+    "procesalpenal/004.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-13": [
+    "penal/002.md",
+    "penal/004.md",
+    "penal/104.md",
+    "procesalpenal/001.md",
+    "procesalpenal/006.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-130": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-131": [
+    "penal/002.md",
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-132": [
+    "penal/002.md",
+    "procesalpenal/004.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-133": [
+    "penal/002.md",
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-136": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-138": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-139": [
+    "penal/002.md",
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-14": [
+    "penal/000p.md",
+    "penal/001.md",
+    "penal/002.md",
+    "penal/004.md",
+    "penal/104.md",
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/004.md",
+    "procesalpenal/005.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-140": [
+    "penal/002.md",
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-141": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-142": [
+    "penal/002.md",
+    "penal/004.md",
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-147": [
+    "penal/002.md",
+    "penal/003.md",
+    "penal/104.md",
+    "procesalpenal/004.md",
+    "procesalpenal/005.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-148": [
+    "penal/002.md",
+    "procesalpenal/005.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-149": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-15": [
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-150": [
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-152": [
+    "penal/002.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-153": [
+    "penal/003.md",
+    "penal/104.md",
+    "procesalpenal/005.md",
+    "procesalpenal/006.md",
+    "procesalpenal/010.md"
+  ],
+  "reglamento-penitenciario/art-154": [
+    "penal/001.md"
+  ],
+  "reglamento-penitenciario/art-156": [
+    "penal/001.md"
+  ],
+  "reglamento-penitenciario/art-160": [
+    "procesalpenal/003.md"
+  ],
+  "reglamento-penitenciario/art-163": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-167": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-17": [
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/003.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-171": [
+    "penal/002.md",
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-172": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-173": [
+    "penal/002.md",
+    "penal/003.md",
+    "penal/004.md",
+    "penal/104.md",
+    "procesalpenal/004.md",
+    "procesalpenal/005.md",
+    "procesalpenal/008.md",
+    "procesalpenal/009.md",
+    "procesalpenal/010.md"
+  ],
+  "reglamento-penitenciario/art-178": [
+    "penal/003.md",
+    "penal/004.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-179": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-18": [
+    "procesalpenal/002.md",
+    "procesalpenal/004.md"
+  ],
+  "reglamento-penitenciario/art-180": [
+    "penal/004.md",
+    "procesalpenal/010.md"
+  ],
+  "reglamento-penitenciario/art-181": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-19": [
+    "procesalpenal/002.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-195": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-2": [
+    "penal/001.md",
+    "penal/004.md",
+    "procesalpenal/002.md",
+    "procesalpenal/004.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-20": [
+    "penal/002.md",
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/003.md",
+    "procesalpenal/007.md",
+    "procesalpenal/008.md",
+    "procesalpenal/010.md"
+  ],
+  "reglamento-penitenciario/art-201": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-202": [
+    "procesalpenal/002.md",
+    "procesalpenal/005.md"
+  ],
+  "reglamento-penitenciario/art-203": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-205": [
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-208": [
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-21": [
+    "penal/002.md",
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/004.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-211": [
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-215": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-217": [
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-218": [
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-219": [
+    "penal/004.md",
+    "procesalpenal/002.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-22": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/004.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-220": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-221": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-224": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-226": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-227": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-229": [
+    "penal/004.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-23": [
+    "procesalpenal/002.md",
+    "procesalpenal/003.md",
+    "procesalpenal/007.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-230": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-232": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-233": [
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-234": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-235": [
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-236": [
+    "penal/002.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-237": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-238": [
+    "procesalpenal/001.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-239": [
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-24": [
+    "penal/001.md",
+    "penal/002.md",
+    "penal/003.md",
+    "penal/104.md",
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/003.md",
+    "procesalpenal/004.md",
+    "procesalpenal/007.md",
+    "procesalpenal/008.md",
+    "procesalpenal/009.md",
+    "procesalpenal/010.md"
+  ],
+  "reglamento-penitenciario/art-241": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-242": [
+    "procesalpenal/001.md",
+    "procesalpenal/004.md"
+  ],
+  "reglamento-penitenciario/art-244": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-245": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-25": [
+    "penal/001.md",
+    "procesalpenal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-250": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-252": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-253": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-254": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-255": [
+    "penal/002.md",
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-256": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-259": [
+    "procesalpenal/001.md",
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-261": [
+    "procesalpenal/010.md"
+  ],
+  "reglamento-penitenciario/art-262": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-263": [
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-265": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-27": [
+    "procesalpenal/006.md",
+    "procesalpenal/007.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-270": [
+    "penal/002.md",
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-274": [
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-279": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-28": [
+    "penal/004.md",
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-280": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-282": [
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-284": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-293": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-294": [
+    "procesalpenal/007.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-295": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-296": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-299": [
+    "procesalpenal/001.md",
+    "procesalpenal/004.md",
+    "procesalpenal/005.md"
+  ],
+  "reglamento-penitenciario/art-3": [
+    "penal/001.md",
+    "penal/004.md",
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-306": [
+    "procesalpenal/005.md"
+  ],
+  "reglamento-penitenciario/art-31": [
+    "penal/001.md"
+  ],
+  "reglamento-penitenciario/art-311": [
+    "procesalpenal/004.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-312": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-32": [
+    "procesalpenal/001.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-324": [
+    "procesalpenal/004.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-325": [
+    "penal/000p.md"
+  ],
+  "reglamento-penitenciario/art-33": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/002.md",
+    "procesalpenal/004.md",
+    "procesalpenal/005.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-35": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-36": [
+    "penal/104.md"
+  ],
+  "reglamento-penitenciario/art-37": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-38": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-39": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-4": [
+    "penal/001.md",
+    "procesalpenal/004.md",
+    "procesalpenal/006.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-40": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-44": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-45": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-46": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-47": [
+    "penal/001.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-48": [
+    "penal/003.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-49": [
+    "procesalpenal/006.md",
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-5": [
+    "penal/002.md",
+    "penal/004.md",
+    "procesalpenal/004.md",
+    "procesalpenal/006.md",
+    "procesalpenal/007.md",
+    "procesalpenal/009.md",
+    "procesalpenal/010.md"
+  ],
+  "reglamento-penitenciario/art-50": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-51": [
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-52": [
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-53": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/002.md",
+    "procesalpenal/007.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-54": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-55": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-57": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-58": [
+    "penal/001.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-6": [
+    "procesalpenal/007.md",
+    "procesalpenal/008.md",
+    "procesalpenal/010.md"
+  ],
+  "reglamento-penitenciario/art-60": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-61": [
+    "penal/004.md"
+  ],
+  "reglamento-penitenciario/art-65": [
+    "procesalpenal/002.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-66": [
+    "penal/002.md",
+    "penal/104.md",
+    "procesalpenal/001.md",
+    "procesalpenal/006.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-7": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-70": [
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-72": [
+    "penal/001.md"
+  ],
+  "reglamento-penitenciario/art-73": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-74": [
+    "procesalpenal/001.md"
+  ],
+  "reglamento-penitenciario/art-76": [
+    "penal/001.md",
+    "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-78": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-79": [
+    "penal/001.md"
+  ],
+  "reglamento-penitenciario/art-8": [
+    "procesalpenal/007.md"
+  ],
+  "reglamento-penitenciario/art-80": [
+    "penal/001.md",
+    "penal/002.md",
+    "penal/004.md",
+    "penal/104.md",
+    "procesalpenal/004.md",
+    "procesalpenal/005.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-82": [
+    "procesalpenal/002.md"
+  ],
+  "reglamento-penitenciario/art-83": [
+    "procesalpenal/005.md",
+    "procesalpenal/006.md"
+  ],
+  "reglamento-penitenciario/art-84": [
+    "penal/004.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-86": [
+    "penal/001.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-89": [
+    "penal/001.md"
+  ],
+  "reglamento-penitenciario/art-9": [
+    "penal/004.md",
+    "procesalpenal/002.md",
+    "procesalpenal/007.md",
+    "procesalpenal/009.md"
+  ],
+  "reglamento-penitenciario/art-90": [
+    "procesalpenal/002.md",
+    "procesalpenal/006.md",
+    "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-95": [
+    "penal/001.md",
+    "procesalpenal/002.md",
+    "procesalpenal/003.md"
+  ],
+  "reglamento-penitenciario/art-96": [
+    "penal/001.md"
+  ],
+  "reglamento-penitenciario/art-99": [
+    "procesalpenal/004.md"
   ]
 };

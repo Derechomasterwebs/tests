@@ -1,0 +1,11 @@
+# Artículo 52. Información.
+
+1. Los internos recibirán a su ingreso información escrita sobre sus derechos y deberes, el régimen del Establecimiento, las normas disciplinarias y los medios para formular peticiones, quejas y recursos. Con este fin, se les entregará un ejemplar de la cartilla o folleto informativo general y de las normas de régimen interior del Centro penitenciario de que se trate, que el Centro Directivo de la Administración Penitenciaria correspondiente editará necesariamente en castellano y en la lengua cooficial de la Comunidad Autónoma donde radique el Centro penitenciario.
+
+2. A los internos extranjeros se les informará, además, de la posibilidad de solicitar la aplicación de tratados o convenios internacionales suscritos por España para el traslado a otros países de personas condenadas, así como de la sustitución de las penas impuestas o a imponer por la medida de expulsión del territorio nacional, en los casos y con las condiciones previstas por las leyes. Igualmente, se les facilitará la dirección y el número de teléfono de la representación diplomática acreditada en España del país correspondiente.
+
+3. A estos efectos, el mencionado Centro Directivo procurará editar folletos de referencia en aquellos idiomas de grupos significativos de internos extranjeros en los Establecimientos españoles. A los extranjeros que desconozcan los idiomas en que se encuentre editado el folleto se les hará una traducción oral de su contenido por los funcionarios o internos que conozcan la lengua del interesado y, si fuese necesario, se recabará la colaboración de los servicios consulares del Estado a que aquél pertenezca.
+
+4. En todo caso, a aquellos internos españoles o extranjeros que no puedan entender la información proporcionada por escrito, les será facilitada la misma por otro medio adecuado.
+
+5. En el departamento de ingresos y en la Biblioteca de cada Establecimiento habrá, a disposición de los internos, varios ejemplares de la Ley Orgánica General Penitenciaria, del Reglamento Penitenciario y de las normas de régimen interior del Centro. La Administración procurará proporcionar a los internos extranjeros textos de la Ley Orgánica General Penitenciaria y de su Reglamento de desarrollo en la lengua propia de su país de origen, a cuyo fin recabará la colaboración de las autoridades diplomáticas correspondientes.
