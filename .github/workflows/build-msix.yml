@@ -12,15 +12,19 @@ jobs:
 
       - name: Laboratorio 1 — Comprobar que el portal responde online
         shell: pwsh
+        env:
+          CF_LAB_BYPASS: ${{ secrets.CF_LAB_BYPASS }}
         run: |
-          $resp = Invoke-WebRequest -Uri "https://testmaster.bcloud.es.eu.org/index.html" -UseBasicParsing -SkipHttpErrorCheck -TimeoutSec 20
+          $headers = @{}
+          if ($env:CF_LAB_BYPASS) {
+            $headers["Cookie"] = "cf_lab_bypass=$($env:CF_LAB_BYPASS)"
+          }
+          $resp = Invoke-WebRequest -Uri "https://testmaster.bcloud.es.eu.org/index.html" -Headers $headers -SkipHttpErrorCheck -TimeoutSec 20
           if ($resp.Content -match '(?is)Just a moment|Enable JavaScript and cookies to continue|/cdn-cgi/challenge-platform/') {
-            Write-Warning "Cloudflare presentó un desafío anti-bot al runner; se omite únicamente la comprobación online y continúa la prueba del MSIX."
-          }
-          elseif ($resp.StatusCode -eq 200 -and $resp.Content.Length -ge 200) {
+            Write-Warning "Cloudflare presentó un desafío anti-bot al runner; se omite únicamente esta comprobación y continúa la prueba del MSIX."
+          } elseif ($resp.StatusCode -eq 200 -and $resp.Content.Length -ge 200) {
             Write-Host "✅ Portal accesible online: HTTP $($resp.StatusCode) ($($resp.Content.Length) bytes)"
-          }
-          else {
+          } else {
             throw "El portal no respondió HTML válido (HTTP $($resp.StatusCode), $($resp.Content.Length) bytes)."
           }
 
@@ -32,7 +36,6 @@ jobs:
           dotnet publish store\app\bcloud-portal.csproj -c Release -r win-x64 -o build_pkg\app
           if ($LASTEXITCODE -ne 0) { throw "Error compilando bcloud-portal.csproj" }
 
-          # Asegurar WebView2Loader.dll junto al ejecutable y limpiar símbolos .pdb
           if (-not (Test-Path "build_pkg\app\WebView2Loader.dll")) {
             $loader = Get-ChildItem "build_pkg\app" -Recurse -Filter "WebView2Loader.dll" | Select-Object -First 1
             if ($loader) { Copy-Item $loader.FullName "build_pkg\app\WebView2Loader.dll" -Force }
@@ -60,7 +63,6 @@ jobs:
       - name: Laboratorio 3 — Instalar el MSIX real en Windows (prueba de despliegue)
         shell: pwsh
         run: |
-          # Habilitar sideloading en el runner para la prueba
           New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" -Force | Out-Null
           Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" -Name "AllowAllTrustedApps" -Value 1 -Type DWord
 
@@ -91,6 +93,8 @@ jobs:
 
       - name: Laboratorio 4 — Prueba real de renderizado Edge WebView2 + captura PNG
         shell: pwsh
+        env:
+          CF_LAB_BYPASS: ${{ secrets.CF_LAB_BYPASS }}
         run: |
           $wv2Key = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
           if (-not (Test-Path $wv2Key)) {
