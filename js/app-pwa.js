@@ -845,16 +845,20 @@
     if (isStandalone) return;
     if (!isWindows && !isAndroid && !isIOS) return;
 
+    const isReaderPage = /\/(?:apuntes|leyes)\.html$/.test(window.location.pathname);
+    const headerActions = isReaderPage && document.querySelector('.header-actions');
     const btn = document.createElement('button');
     btn.id = 'tm-install-app-btn';
     btn.type = 'button';
     btn.textContent = isWindows ? '⬇ Instalar App Windows' : '⬇ Instalar App';
 
     Object.assign(btn.style, {
-      position: 'fixed',
-      bottom: '54px',
-      left: '14px',
-      zIndex: '9995',
+      position: headerActions ? 'static' : 'fixed',
+      bottom: headerActions ? 'auto' : '54px',
+      left: headerActions ? 'auto' : '14px',
+      zIndex: headerActions ? 'auto' : '9995',
+      flexShrink: '0',
+      whiteSpace: 'nowrap',
       background: '#111111',
       color: '#ffffff',
       border: '1px solid rgba(255,255,255,0.18)',
@@ -885,7 +889,7 @@
       }
     });
 
-    document.body.appendChild(btn);
+    (headerActions || document.body).appendChild(btn);
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
