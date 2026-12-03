@@ -2,6 +2,7 @@ name: Sincronizar usuarios
 
 on:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: write

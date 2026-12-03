@@ -7,6 +7,7 @@ on:
         description: 'Slug de ley concreta (vacío = detectar leyes nuevas automáticamente)'
         required: false
         default: ''
+  workflow_call:
 
 permissions:
   contents: write

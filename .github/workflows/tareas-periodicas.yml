@@ -1,0 +1,40 @@
+name: Ejecutar tareas periódicas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recuperar-historial:
+    uses: ./.github/workflows/recuperar-historial.yml
+
+  actualizar-busqueda:
+    needs: recuperar-historial
+    uses: ./.github/workflows/actualizar-busqueda.yml
+
+  actualizar-leyes:
+    needs: actualizar-busqueda
+    uses: ./.github/workflows/actualizar_leyes.yml
+
+  archivar-foro:
+    needs: actualizar-leyes
+    uses: ./.github/workflows/archivar-foro.yml
+
+  archivar-notas:
+    needs: archivar-foro
+    uses: ./.github/workflows/archivar-notas.yml
+
+  bots-foro:
+    needs: archivar-notas
+    uses: ./.github/workflows/bots-foro.yml
+    secrets: inherit
+
+  offline-manifest:
+    needs: bots-foro
+    uses: ./.github/workflows/offline-manifest.yml
+
+  sync-users:
+    needs: offline-manifest
+    uses: ./.github/workflows/sync-users.yml
