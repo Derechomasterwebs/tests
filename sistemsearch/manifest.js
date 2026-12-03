@@ -227,8 +227,32 @@ window.SISTEMSEARCH_MANIFEST = {
         "ley-de-contratos-de-credito-al-consumo"
       ],
       "count": 36
+    },
+    {
+      "id": "reglamento-penitenciario",
+      "key": "ley:reglamento-penitenciario",
+      "name": "Reglamento Penitenciario",
+      "script": "sistemsearch/ley_reglamento-penitenciario.js",
+      "aliases": [
+        "reglamento penitenciario",
+        "reglamento-penitenciario",
+        "rp"
+      ],
+      "count": 326
+    },
+    {
+      "id": "ley-organica-general-penitenciaria",
+      "key": "ley:ley-organica-general-penitenciaria",
+      "name": "Ley Orgánica General Penitenciaria",
+      "script": "sistemsearch/ley_ley-organica-general-penitenciaria.js",
+      "aliases": [
+        "ley organica general penitenciaria",
+        "ley-organica-general-penitenciaria",
+        "logp"
+      ],
+      "count": 82
     }
   ],
   "totalNotes": 879,
-  "totalLaws": 6196
+  "totalLaws": 6604
 };
