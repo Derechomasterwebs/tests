@@ -8,7 +8,7 @@
   <Identity
     Name="ManuelBernal.bcloudportal"
     Publisher="CN=DB8E1B4C-DD16-44BB-96CE-C37080DA8211"
-    Version="1.0.0.0"
+    Version="1.0.1.0"
     ProcessorArchitecture="neutral" />
 
   <Properties>
@@ -26,7 +26,7 @@
   </Resources>
 
   <Applications>
-    <Application Id="App" StartPage="https://testmaster.bcloud.es.eu.org/index.html">
+    <Application Id="App" StartPage="index.html">
       <uap:VisualElements
         DisplayName="bcloud portal"
         Square150x150Logo="Assets\Square150x150Logo.png"
