@@ -33,6 +33,9 @@ const ESQUEMAS_CONFIG = [
       { id: "002", titulo: "T02: Delitos leves. Lesiones y homicidio", archivo: "esquemas/penal/002.md" },
       { id: "003", titulo: "T03: Violencia de género y doméstica", archivo: "esquemas/penal/003.md" },
       { id: "004", titulo: "T04: Libertad sexual. Relaciones familiares", archivo: "esquemas/penal/004.md" },
+
+      { id: "006", titulo: "T06: /iniciado/Delitos contra la salud pública y la seguridad vial.", archivo: "esquemas/penal/006.md" }
     ]
   }
 ];
+esquemas/penal/006.md
