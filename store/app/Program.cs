@@ -155,6 +155,21 @@ namespace BcloudPortal
                 _webView.CoreWebView2.NewWindowRequested += OnNewWindowRequested;
                 _webView.CoreWebView2.NavigationCompleted += OnNavigationCompleted;
 
+                if (!string.IsNullOrEmpty(_selfTestDir))
+                {
+                    string bypassToken = Environment.GetEnvironmentVariable("CF_LAB_BYPASS");
+                    if (!string.IsNullOrWhiteSpace(bypassToken))
+                    {
+                        var cookie = _webView.CoreWebView2.CookieManager.CreateCookie(
+                            "cf_lab_bypass",
+                            bypassToken.Trim(),
+                            _allowedHost,
+                            "/");
+                        cookie.IsSecure = true;
+                        _webView.CoreWebView2.CookieManager.AddOrUpdateCookie(cookie);
+                    }
+                }
+
                 _webView.CoreWebView2.Navigate(_startUrl);
             }
             catch (WebView2RuntimeNotFoundException)
@@ -235,7 +250,8 @@ namespace BcloudPortal
                 int textLen = 0;
                 int.TryParse(textLenRaw, out textLen);
                 bool hasPwaCaps = string.Equals(pwaCapsRaw, "true", StringComparison.OrdinalIgnoreCase);
-                bool passed = textLen >= 30 && hasPwaCaps;
+                bool isCfChallenge = titleRaw != null && titleRaw.IndexOf("Just a moment", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool passed = textLen >= 30 && hasPwaCaps && !isCfChallenge;
 
                 string report =
                     "RESULT=" + (passed ? "PASS" : "FAIL") + Environment.NewLine +
@@ -243,6 +259,7 @@ namespace BcloudPortal
                     "TITLE=" + titleRaw + Environment.NewLine +
                     "DOM_TEXT_LENGTH=" + textLen + Environment.NewLine +
                     "SW_AND_LOCALSTORAGE=" + pwaCapsRaw + Environment.NewLine +
+                    "CLOUDFLARE_CHALLENGE=" + isCfChallenge + Environment.NewLine +
                     "SCREENSHOT=" + screenshotPath;
 
                 File.WriteAllText(reportPath, report);
