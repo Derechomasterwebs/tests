@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-organica-5-1995-lotj"] = {
   "idBoe": "BOE-A-1995-12095",
   "nombre": "Ley Orgánica 5/1995 LOTJ",
   "urlBoe": "https://www.boe.es/eli/es/lo/1995/05/22/5/con",
-  "actualizado": "2026-12-02",
+  "actualizado": "2026-12-03",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

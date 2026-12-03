@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-organica-5-2000-lorpm"] = {
   "idBoe": "BOE-A-2000-641",
   "nombre": "Ley Orgánica 5/2000 LORPM",
   "urlBoe": "https://www.boe.es/eli/es/lo/2000/01/12/5/con",
-  "actualizado": "2026-12-02",
+  "actualizado": "2026-12-03",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

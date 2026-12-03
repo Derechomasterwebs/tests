@@ -5,7 +5,7 @@ window.INDICES_LEYES["codigo-penal"] = {
   "idBoe": "BOE-A-1995-25444",
   "nombre": "Código Penal",
   "urlBoe": "https://www.boe.es/eli/es/lo/1995/11/23/10/con",
-  "actualizado": "2026-12-02",
+  "actualizado": "2026-12-03",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

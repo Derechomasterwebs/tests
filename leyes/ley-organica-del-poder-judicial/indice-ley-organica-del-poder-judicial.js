@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-organica-del-poder-judicial"] = {
   "idBoe": "BOE-A-1985-12666",
   "nombre": "Ley Orgánica del Poder Judicial",
   "urlBoe": "https://www.boe.es/eli/es/lo/1985/07/01/6/con",
-  "actualizado": "2026-12-02",
+  "actualizado": "2026-12-03",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",
