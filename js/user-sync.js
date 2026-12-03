@@ -457,12 +457,21 @@
   function injectUI() {
     const host = document.createElement('div');
     host.id = 'tm-user-host';
-    document.body.appendChild(host);
+    const headerActions =
+      /\/(?:apuntes|leyes)\.html$/.test(window.location.pathname) &&
+      document.querySelector('.header-actions');
+    if (headerActions) {
+      host.dataset.reader = 'true';
+      headerActions.appendChild(host);
+    } else {
+      document.body.appendChild(host);
+    }
     shadowRoot = host.attachShadow({ mode: 'open' });
 
     shadowRoot.innerHTML = `
       <style>
         :host { all: initial; font-family: system-ui, -apple-system, sans-serif; }
+        :host([data-reader]) { display: inline-flex; flex: 0 0 auto; }
         .pill {
           position: fixed; bottom: 14px; left: 14px; z-index: 9998;
           background: rgba(15, 23, 42, 0.88); color: #f8fafc;
@@ -470,6 +479,9 @@
           padding: 6px 12px; border-radius: 999px; font-size: 12px;
           cursor: pointer; display: flex; align-items: center; gap: 6px;
           box-shadow: 0 4px 12px rgba(0,0,0,0.25); transition: transform .15s;
+        }
+        :host([data-reader]) .pill {
+          position: static; bottom: auto; left: auto; z-index: auto;
         }
         .pill:hover { transform: translateY(-1px); border-color: #38bdf8; }
         .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }

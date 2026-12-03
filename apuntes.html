@@ -85,6 +85,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       flex-shrink: 0;
     }
 
@@ -320,19 +322,17 @@
       display: none;
     }
 
-    /* Pie de página anclado al fondo */
+    /* Pie reservado fuera del área desplazable */
     footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
+      position: static;
       width: 100%;
+      flex-shrink: 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
       text-align: center;
       padding: 8px 16px;
       font-size: 12px;
       color: #6c757d;
-      z-index: 100;
     }
 
     @media (max-width: 768px) {
@@ -346,6 +346,11 @@
         bottom: 40px;
         justify-content: space-between;
       }
+    }
+
+    @media (min-width: 769px) and (max-width: 1400px) {
+      header { flex-wrap: wrap; }
+      .header-actions { margin-left: auto; }
     }
 
     /* Reglas de impresión */
