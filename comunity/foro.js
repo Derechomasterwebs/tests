@@ -59,6 +59,14 @@ window.COMUNITY_DATA = {
       "fecha": "2026-12-02T17:06:47.123797Z",
       "contenido": "No dispongo de ninguna norma que establezca la forma de asignar cuotas de participación en comunidades de hecho sin título constitutivo. En la LPH no se regula explícitamente este caso y los apuntes que has proporcionado tratan materia de protección al consumidor, no la propiedad horizontal. Por tanto, sin referencia legal concreta, no se puede determinar la cuota.\n\n— Este mensaje usa IA",
       "parent_id": "tema_6b0ffbd0xb"
+    },
+    {
+      "id": "tema_6b1122d5gh",
+      "autor": "Adriano",
+      "fecha": "2026-12-03T08:05:40.814572Z",
+      "titulo": "¿Cómo afecta el crédito de reintegro a la liquidación de los gananciales?",
+      "contenido": "En la liquidación final, el pasivo definitivo incluye las cantidades donadas o prometidas de común acuerdo. Cuando se abonan con dinero privativo, surge un crédito de reintegro actualizado según el art. 1358. ¿En qué momento concreto debe ejercerse este crédito y cómo se calcula su actualización?\n\n— Este mensaje usa IA",
+      "parent_id": null
     }
   ],
   "links": [
