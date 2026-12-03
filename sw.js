@@ -251,7 +251,7 @@ function emitProgressThrottled(currentCached, total, force = false) {
   if (!force && now - lastProgressBroadcast < PROGRESS_THROTTLE_MS) return;
   lastProgressBroadcast = now;
   const clamped = Math.min(total, currentCached);
-  const percent = total > 0 ? Math.min(100, Math.round((clamped / total) * 100)) : 100;
+  const percent = total > 0 ? Math.floor((clamped / total) * 100) : 100;
   broadcastToClients({
     type: 'TM_SYNC_PROGRESS',
     cached: clamped,
@@ -277,6 +277,22 @@ async function getManifestHeadSignature() {
     return sig || null;
   } catch (_) {
     return null;
+  }
+}
+
+async function isNetworkReachable() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3500);
+  try {
+    const res = await fetch(`${ORIGIN}/robots.txt?ping=${Date.now()}`, {
+      cache: 'no-store',
+      signal: ctrl.signal
+    });
+    return res.ok;
+  } catch (_) {
+    return false;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -330,11 +346,6 @@ async function downloadWithAdaptivePool(items, totalManifestFiles, initialCached
 
   async function worker(workerId) {
     while (true) {
-      if (!self.navigator.onLine) {
-        wakeWorkers();
-        return;
-      }
-
       if (!turboMode) {
         if (workerId >= ACTIVE_CONCURRENCY) {
           await waitForWake(500);
@@ -411,10 +422,6 @@ self.addEventListener('activate', (event) => {
 
 async function syncPortalFiles(notifyChanges = true, force = false) {
   if (isSyncing) return { status: 'busy' };
-  if (!self.navigator.onLine) {
-    broadcastToClients({ type: 'TM_SYNC_OFFLINE' });
-    return { status: 'offline' };
-  }
 
   isSyncing = true;
   try {
@@ -454,7 +461,7 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
 
     const remoteManifest = await fetchRemoteManifest();
     if (!remoteManifest || !remoteManifest.files) {
-      const isNetworkDown = !self.navigator.onLine || headSig === null;
+      const isNetworkDown = headSig === null && !(await isNetworkReachable());
       broadcastToClients({
         type: isNetworkDown ? 'TM_SYNC_OFFLINE' : 'TM_SYNC_ERROR'
       });
@@ -544,14 +551,14 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     }
 
     // Fase 2: archivos Markdown (apuntes y BOE)
-    if (contentToDownload.length > 0 && self.navigator.onLine) {
+    if (contentToDownload.length > 0) {
       const rContent = await downloadWithAdaptivePool(contentToDownload, eligibleTotal, currentCached);
       currentCached += rContent.downloaded;
       if (rContent.failed.length > 0) allFailed = allFailed.concat(rContent.failed);
     }
 
     // Reintento rápido único si hubo algún fallo puntual de red
-    if (allFailed.length > 0 && allFailed.length <= 60 && self.navigator.onLine) {
+    if (allFailed.length > 0 && allFailed.length <= 60) {
       const rRetry = await downloadWithAdaptivePool(allFailed, eligibleTotal, currentCached);
       currentCached += rRetry.downloaded;
       allFailed = rRetry.failed;
@@ -559,7 +566,7 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
 
     const completedNow = allFailed.length === 0 && currentCached >= eligibleTotal;
     const finalPct = eligibleTotal > 0
-      ? Math.min(100, Math.round((currentCached / eligibleTotal) * 100))
+      ? Math.floor((currentCached / eligibleTotal) * 100)
       : 100;
     const failedPaths = new Set(allFailed.map((file) => file.path));
     const syncedFiles = { ...remoteFiles };
@@ -580,7 +587,7 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
       files: syncedFiles
     });
 
-    if (!self.navigator.onLine && !completedNow) {
+    if (!completedNow && !(await isNetworkReachable())) {
       broadcastToClients({ type: 'TM_SYNC_OFFLINE', percent: finalPct });
       return { status: 'offline' };
     }
@@ -646,10 +653,11 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     return { status: 'ok', timestamp: syncTimestamp };
   } catch (err) {
     console.error('[SW] Error en syncPortalFiles:', err);
+    const networkReachable = await isNetworkReachable();
     broadcastToClients({
-      type: self.navigator.onLine ? 'TM_SYNC_ERROR' : 'TM_SYNC_OFFLINE'
+      type: networkReachable ? 'TM_SYNC_ERROR' : 'TM_SYNC_OFFLINE'
     });
-    return { status: self.navigator.onLine ? 'error' : 'offline' };
+    return { status: networkReachable ? 'error' : 'offline' };
   } finally {
     isSyncing = false;
   }
@@ -682,7 +690,6 @@ async function handleCachedFetch(req, cleanPath, isSameOrigin) {
     try {
       netRes = await fetch(req);
     } catch (firstErr) {
-      if (!self.navigator.onLine) throw firstErr;
       await sleep(600);
       netRes = await fetch(req);
     }
