@@ -157,6 +157,31 @@ namespace BcloudPortal
 
                 if (!string.IsNullOrEmpty(_selfTestDir))
                 {
+                    string siteRoot = Path.GetFullPath(Path.Combine(
+                        AppDomain.CurrentDomain.BaseDirectory,
+                        "..",
+                        "site"));
+                    string[] requiredFiles =
+                    {
+                        "index.html",
+                        "sw.js",
+                        "manifest.json",
+                        "offline-manifest.js"
+                    };
+                    foreach (string file in requiredFiles)
+                    {
+                        if (!File.Exists(Path.Combine(siteRoot, file)))
+                        {
+                            FailOrNotify("Falta " + file + " en la copia local del sitio: " + siteRoot);
+                            return;
+                        }
+                    }
+
+                    _webView.CoreWebView2.SetVirtualHostNameToFolderMapping(
+                        _allowedHost,
+                        siteRoot,
+                        CoreWebView2HostResourceAccessKind.DenyCors);
+
                     string bypassToken = Environment.GetEnvironmentVariable("CF_LAB_BYPASS");
                     if (!string.IsNullOrWhiteSpace(bypassToken))
                     {
@@ -240,6 +265,40 @@ namespace BcloudPortal
                     "(document.body && document.body.innerText) ? document.body.innerText.trim().length : 0");
                 string pwaCapsRaw = await _webView.CoreWebView2.ExecuteScriptAsync(
                     "('serviceWorker' in navigator) && (typeof window.localStorage !== 'undefined')");
+                await _webView.CoreWebView2.ExecuteScriptAsync(
+                    "(async function() {" +
+                    "  try {" +
+                    "    const responses = await Promise.all([" +
+                    "      fetch('/manifest.json', { cache: 'no-store' })," +
+                    "      fetch('/offline-manifest.js', { cache: 'no-store' })" +
+                    "    ]);" +
+                    "    if (!responses[0].ok || !responses[1].ok) throw new Error('No se pudieron cargar los manifests');" +
+                    "    const manifest = await responses[0].json();" +
+                    "    const offlineSource = await responses[1].text();" +
+                    "    const offlineJson = offlineSource.trim()" +
+                    "      .replace(/^\\s*(?:self|window)\\.OFFLINE_MANIFEST\\s*=\\s*/, '')" +
+                    "      .replace(/;\\s*$/, '');" +
+                    "    const offlineManifest = JSON.parse(offlineJson);" +
+                    "    if (!manifest.name || !offlineManifest.files || Object.keys(offlineManifest.files).length === 0)" +
+                    "      throw new Error('Manifest PWA o listado offline vacío');" +
+                    "    const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });" +
+                    "    const ready = await navigator.serviceWorker.ready;" +
+                    "    if (!registration.active || !ready.active || !registration.active.scriptURL.endsWith('/sw.js'))" +
+                    "      throw new Error('El Service Worker no quedó activo');" +
+                    "    window.__pwaSelfTest = 'pass';" +
+                    "  } catch (error) {" +
+                    "    window.__pwaSelfTest = 'fail: ' + String(error);" +
+                    "  }" +
+                    "})();");
+
+                string pwaSelfTestRaw = await _webView.CoreWebView2.ExecuteScriptAsync(
+                    "window.__pwaSelfTest || 'pending'");
+                for (int attempt = 0; attempt < 30 && pwaSelfTestRaw == "\"pending\""; attempt++)
+                {
+                    await Task.Delay(500);
+                    pwaSelfTestRaw = await _webView.CoreWebView2.ExecuteScriptAsync(
+                        "window.__pwaSelfTest || 'pending'");
+                }
 
                 string screenshotPath = Path.Combine(_selfTestDir, "screenshot.png");
                 using (var fs = File.Create(screenshotPath))
@@ -251,15 +310,18 @@ namespace BcloudPortal
                 int.TryParse(textLenRaw, out textLen);
                 bool hasPwaCaps = string.Equals(pwaCapsRaw, "true", StringComparison.OrdinalIgnoreCase);
                 bool isCfChallenge = titleRaw != null && titleRaw.IndexOf("Just a moment", StringComparison.OrdinalIgnoreCase) >= 0;
-                bool passed = textLen >= 30 && hasPwaCaps && !isCfChallenge;
+                bool pwaCheckPassed = string.Equals(pwaSelfTestRaw, "\"pass\"", StringComparison.OrdinalIgnoreCase);
+                bool passed = textLen >= 30 && hasPwaCaps && pwaCheckPassed && !isCfChallenge;
 
                 string report =
                     "RESULT=" + (passed ? "PASS" : "FAIL") + Environment.NewLine +
                     "URL=" + urlRaw + Environment.NewLine +
                     "TITLE=" + titleRaw + Environment.NewLine +
                     "DOM_TEXT_LENGTH=" + textLen + Environment.NewLine +
-                    "SW_AND_LOCALSTORAGE=" + pwaCapsRaw + Environment.NewLine +
+                    "SW_API_AND_LOCALSTORAGE=" + pwaCapsRaw + Environment.NewLine +
+                    "PWA_MANIFESTS_AND_ACTIVE_SW=" + pwaSelfTestRaw + Environment.NewLine +
                     "CLOUDFLARE_CHALLENGE=" + isCfChallenge + Environment.NewLine +
+                    "TEST_SOURCE=packaged-local-site" + Environment.NewLine +
                     "SCREENSHOT=" + screenshotPath;
 
                 File.WriteAllText(reportPath, report);
