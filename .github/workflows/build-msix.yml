@@ -32,15 +32,15 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path build_pkg\Assets, build_pkg\app | Out-Null
-          New-Item -ItemType Directory -Force -Path build_pkg\site | Out-Null
+          New-Item -ItemType Directory -Force -Path lab_site | Out-Null
 
-          git archive --format=tar --output=build_pkg\site.tar HEAD -- . ':(exclude).github/**' ':(exclude)store/**'
+          git archive --format=tar --output=lab_site.tar HEAD -- . ':(exclude).github/**' ':(exclude)store/**'
           if ($LASTEXITCODE -ne 0) { throw "Error preparando la copia local del sitio" }
-          tar -xf build_pkg\site.tar -C build_pkg\site
+          tar -xf lab_site.tar -C lab_site
           if ($LASTEXITCODE -ne 0) { throw "Error extrayendo la copia local del sitio" }
-          Remove-Item build_pkg\site.tar
+          Remove-Item lab_site.tar
           foreach ($file in @("index.html", "sw.js", "manifest.json", "offline-manifest.js")) {
-            if (-not (Test-Path "build_pkg\site\$file")) {
+            if (-not (Test-Path "lab_site\$file")) {
               throw "Falta $file en la copia local del sitio para el laboratorio WebView2"
             }
           }
@@ -117,8 +117,13 @@ jobs:
 
           $labOut = (New-Item -ItemType Directory -Force -Path "$PWD\lab_results").FullName
           $exePath = (Resolve-Path "build_pkg\app\bcloud-portal.exe").Path
+          $env:BCLOUD_SELFTEST_SITE = (Resolve-Path "lab_site").Path
 
-          $proc = Start-Process -FilePath $exePath -ArgumentList "--self-test `"$labOut`"" -Wait -PassThru
+          try {
+            $proc = Start-Process -FilePath $exePath -ArgumentList "--self-test `"$labOut`"" -Wait -PassThru
+          } finally {
+            Remove-Item Env:BCLOUD_SELFTEST_SITE
+          }
 
           $reportFile = Join-Path $labOut "selftest-report.txt"
           if (Test-Path $reportFile) {

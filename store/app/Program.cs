@@ -157,10 +157,10 @@ namespace BcloudPortal
 
                 if (!string.IsNullOrEmpty(_selfTestDir))
                 {
-                    string siteRoot = Path.GetFullPath(Path.Combine(
-                        AppDomain.CurrentDomain.BaseDirectory,
-                        "..",
-                        "site"));
+                    string configuredSiteRoot = Environment.GetEnvironmentVariable("BCLOUD_SELFTEST_SITE");
+                    string siteRoot = string.IsNullOrWhiteSpace(configuredSiteRoot)
+                        ? Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "site"))
+                        : Path.GetFullPath(configuredSiteRoot);
                     string[] requiredFiles =
                     {
                         "index.html",
