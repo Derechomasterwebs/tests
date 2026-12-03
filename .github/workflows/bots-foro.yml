@@ -11,6 +11,7 @@ on:
         options:
           - 'false'
           - 'true'
+  workflow_call:
 
 concurrency:
   group: emperadores-foro
