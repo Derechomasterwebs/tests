@@ -11,4 +11,6 @@ Ley 20/2011 del Registro Civil | https://www.boe.es/eli/es/l/2011/07/21/20/con
 Constitución Española | https://www.boe.es/eli/es/c/1978/12/27/(1)/con
 TRLGDCU, Defensa de los Consumidores y Usuarios | https://www.boe.es/eli/es/rdlg/2007/11/16/1/con
 Ley de contratos de crédito al consumo | https://www.boe.es/eli/es/l/2011/06/24/16/con
+Reglamento Penitenciario | https://www.boe.es/eli/es/rd/1996/02/09/190/con
+Ley Orgánica General Penitenciaria | https://www.boe.es/eli/es/lo/1979/09/26/1/con
 
