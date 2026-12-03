@@ -99,15 +99,41 @@
       "Ley de contratos de crédito al consumo",
       "Ley de Contratos de Crédito al Consumo",
       "Ley de Crédito al Consumo"
+    ],
+    "reglamento-penitenciario": [
+      "RP",
+      "R.P.",
+      "RD 190/1996",
+      "Real Decreto 190/1996",
+      "Reglamento Penitenciario"
+    ],
+    "ley-organica-general-penitenciaria": [
+      "LOGP",
+      "L.O.G.P.",
+      "LO 1/1979",
+      "Ley Orgánica 1/1979",
+      "Ley General Penitenciaria",
+      "Ley Orgánica General Penitenciaria",
+      "Ley Orgánica General Penitenciaria 1/1979"
     ]
   },
   "asignaturas_defecto": {
     "penal": [
-      "codigo-penal"
+      "codigo-penal",
+      "ley-organica-general-penitenciaria",
+      "reglamento-penitenciario"
     ],
     "procesalpenal": [
       "ley-de-enjuiciamiento-penal",
-      "ley-de-enjuiciamiento-criminal"
+      "ley-de-enjuiciamiento-criminal",
+      "ley-organica-general-penitenciaria",
+      "reglamento-penitenciario"
+    ],
+    "penitenciario": [
+      "ley-organica-general-penitenciaria",
+      "reglamento-penitenciario",
+      "codigo-penal",
+      "ley-de-enjuiciamiento-penal"
     ],
     "civil": [
       "codigo-civil",
