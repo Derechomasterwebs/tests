@@ -185,7 +185,7 @@
         : 'App · Sin conexión';
   }
 
-  // Ping real contra el servidor (HEAD sin caché; sw.js ignora HEAD y /offline-manifest.js)
+  // Comprueba una URL pequeña y excluida de la caché del Service Worker.
   function checkRealConnectivity() {
     if (pingInFlight) return pingInFlight;
 
@@ -193,8 +193,7 @@
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 3500);
       try {
-        const res = await fetch(`/offline-manifest.js?ping=${Date.now()}`, {
-          method: 'HEAD',
+        const res = await fetch(`/robots.txt?ping=${Date.now()}`, {
           cache: 'no-store',
           signal: ctrl.signal
         });
