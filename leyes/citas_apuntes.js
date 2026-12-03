@@ -478,6 +478,12 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-120": [
     "procesalpenal/003.md"
   ],
+  "codigo-penal/art-127-bis": [
+    "penal/006.md"
+  ],
+  "codigo-penal/art-127-quater": [
+    "penal/006.md"
+  ],
   "codigo-penal/art-13": [
     "penal/002.md",
     "penal/004.md",
@@ -517,6 +523,7 @@ window.CITAS_APUNTES_BOE = {
     "penal/001.md",
     "penal/002.md",
     "penal/004.md",
+    "penal/006.md",
     "penal/104.md",
     "procesalpenal/001.md",
     "procesalpenal/002.md",
@@ -578,6 +585,9 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-156": [
     "penal/001.md"
   ],
+  "codigo-penal/art-16": [
+    "penal/006.md"
+  ],
   "codigo-penal/art-163": [
     "penal/002.md"
   ],
@@ -636,11 +646,13 @@ window.CITAS_APUNTES_BOE = {
   ],
   "codigo-penal/art-2": [
     "penal/001.md",
-    "penal/004.md"
+    "penal/004.md",
+    "penal/006.md"
   ],
   "codigo-penal/art-20": [
     "penal/001.md",
     "penal/002.md",
+    "penal/006.md",
     "procesalpenal/006.md"
   ],
   "codigo-penal/art-201": [
@@ -652,6 +664,7 @@ window.CITAS_APUNTES_BOE = {
   ],
   "codigo-penal/art-21": [
     "penal/002.md",
+    "penal/006.md",
     "procesalpenal/004.md",
     "procesalpenal/006.md"
   ],
@@ -709,6 +722,9 @@ window.CITAS_APUNTES_BOE = {
   ],
   "codigo-penal/art-236": [
     "penal/002.md"
+  ],
+  "codigo-penal/art-237": [
+    "penal/006.md"
   ],
   "codigo-penal/art-239": [
     "penal/104.md"
@@ -772,6 +788,9 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-28": [
     "penal/004.md"
   ],
+  "codigo-penal/art-29": [
+    "penal/006.md"
+  ],
   "codigo-penal/art-299": [
     "procesalpenal/005.md"
   ],
@@ -807,6 +826,12 @@ window.CITAS_APUNTES_BOE = {
   "codigo-penal/art-340-ter": [
     "penal/002.md"
   ],
+  "codigo-penal/art-348": [
+    "penal/006.md"
+  ],
+  "codigo-penal/art-359": [
+    "penal/006.md"
+  ],
   "codigo-penal/art-36": [
     "penal/104.md"
   ],
@@ -814,16 +839,34 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/006.md"
   ],
   "codigo-penal/art-368": [
+    "penal/006.md",
     "procesalpenal/005.md"
   ],
   "codigo-penal/art-369": [
-    "penal/001.md"
+    "penal/001.md",
+    "penal/006.md"
+  ],
+  "codigo-penal/art-369-bis": [
+    "penal/006.md"
   ],
   "codigo-penal/art-37": [
     "penal/002.md"
   ],
+  "codigo-penal/art-370": [
+    "penal/006.md"
+  ],
+  "codigo-penal/art-371": [
+    "penal/006.md"
+  ],
+  "codigo-penal/art-374": [
+    "penal/006.md"
+  ],
+  "codigo-penal/art-376": [
+    "penal/006.md"
+  ],
   "codigo-penal/art-379": [
-    "penal/002.md"
+    "penal/002.md",
+    "penal/006.md"
   ],
   "codigo-penal/art-380": [
     "procesalpenal/006.md"
@@ -846,6 +889,12 @@ window.CITAS_APUNTES_BOE = {
   ],
   "codigo-penal/art-416": [
     "penal/003.md"
+  ],
+  "codigo-penal/art-432": [
+    "penal/006.md"
+  ],
+  "codigo-penal/art-435": [
+    "penal/006.md"
   ],
   "codigo-penal/art-456": [
     "penal/002.md"
@@ -884,9 +933,11 @@ window.CITAS_APUNTES_BOE = {
   ],
   "codigo-penal/art-503": [
     "penal/001.md",
+    "penal/006.md",
     "procesalpenal/009.md"
   ],
   "codigo-penal/art-520": [
+    "penal/006.md",
     "procesalpenal/008.md"
   ],
   "codigo-penal/art-529": [
@@ -894,6 +945,7 @@ window.CITAS_APUNTES_BOE = {
   ],
   "codigo-penal/art-53": [
     "penal/002.md",
+    "penal/006.md",
     "penal/104.md"
   ],
   "codigo-penal/art-535": [
@@ -901,6 +953,12 @@ window.CITAS_APUNTES_BOE = {
   ],
   "codigo-penal/art-537": [
     "procesalpenal/009.md"
+  ],
+  "codigo-penal/art-550": [
+    "penal/006.md"
+  ],
+  "codigo-penal/art-568": [
+    "penal/006.md"
   ],
   "codigo-penal/art-57": [
     "procesalpenal/008.md"
@@ -934,14 +992,21 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/006.md"
   ],
   "codigo-penal/art-70": [
-    "penal/002.md"
+    "penal/002.md",
+    "penal/006.md"
   ],
   "codigo-penal/art-72": [
     "penal/001.md"
   ],
+  "codigo-penal/art-73": [
+    "penal/006.md"
+  ],
   "codigo-penal/art-76": [
     "penal/001.md",
     "penal/002.md"
+  ],
+  "codigo-penal/art-77": [
+    "penal/006.md"
   ],
   "codigo-penal/art-78-bis": [
     "penal/002.md"
@@ -953,17 +1018,25 @@ window.CITAS_APUNTES_BOE = {
     "penal/001.md",
     "penal/002.md",
     "penal/004.md",
+    "penal/006.md",
     "penal/104.md",
     "procesalpenal/001.md",
     "procesalpenal/005.md",
     "procesalpenal/006.md",
     "procesalpenal/008.md"
   ],
+  "codigo-penal/art-81": [
+    "penal/006.md"
+  ],
   "codigo-penal/art-84": [
     "penal/004.md"
   ],
   "codigo-penal/art-86": [
-    "penal/001.md"
+    "penal/001.md",
+    "penal/006.md"
+  ],
+  "codigo-penal/art-87": [
+    "penal/006.md"
   ],
   "codigo-penal/art-89": [
     "penal/001.md"
@@ -2294,6 +2367,7 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/008.md"
   ],
   "ley-de-enjuiciamiento-penal/art-263-bis": [
+    "penal/006.md",
     "procesalpenal/004.md"
   ],
   "ley-de-enjuiciamiento-penal/art-265": [
@@ -2409,6 +2483,7 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/006.md"
   ],
   "ley-de-enjuiciamiento-penal/art-363": [
+    "penal/006.md",
     "procesalpenal/004.md",
     "procesalpenal/007.md"
   ],
@@ -2423,6 +2498,7 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/004.md"
   ],
   "ley-de-enjuiciamiento-penal/art-367-ter": [
+    "penal/006.md",
     "procesalpenal/004.md"
   ],
   "ley-de-enjuiciamiento-penal/art-368": [
@@ -2434,6 +2510,9 @@ window.CITAS_APUNTES_BOE = {
   "ley-de-enjuiciamiento-penal/art-37": [
     "procesalpenal/007.md"
   ],
+  "ley-de-enjuiciamiento-penal/art-374": [
+    "penal/006.md"
+  ],
   "ley-de-enjuiciamiento-penal/art-379": [
     "procesalpenal/005.md",
     "procesalpenal/006.md"
@@ -2442,6 +2521,7 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/007.md"
   ],
   "ley-de-enjuiciamiento-penal/art-384": [
+    "penal/006.md",
     "procesalpenal/003.md",
     "procesalpenal/004.md"
   ],
@@ -2483,6 +2563,7 @@ window.CITAS_APUNTES_BOE = {
   ],
   "ley-de-enjuiciamiento-penal/art-416": [
     "penal/003.md",
+    "penal/006.md",
     "procesalpenal/002.md",
     "procesalpenal/004.md",
     "procesalpenal/008.md",
@@ -2646,6 +2727,7 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/009.md"
   ],
   "ley-de-enjuiciamiento-penal/art-529": [
+    "penal/006.md",
     "procesalpenal/009.md"
   ],
   "ley-de-enjuiciamiento-penal/art-529-bis": [
@@ -3489,6 +3571,7 @@ window.CITAS_APUNTES_BOE = {
   ],
   "reglamento-penitenciario/art-20": [
     "penal/002.md",
+    "penal/006.md",
     "procesalpenal/001.md",
     "procesalpenal/002.md",
     "procesalpenal/003.md",
@@ -3514,6 +3597,7 @@ window.CITAS_APUNTES_BOE = {
   ],
   "reglamento-penitenciario/art-21": [
     "penal/002.md",
+    "penal/006.md",
     "procesalpenal/001.md",
     "procesalpenal/002.md",
     "procesalpenal/004.md",
@@ -3822,6 +3906,7 @@ window.CITAS_APUNTES_BOE = {
   ],
   "reglamento-penitenciario/art-53": [
     "penal/002.md",
+    "penal/006.md",
     "penal/104.md",
     "procesalpenal/002.md",
     "procesalpenal/007.md",
@@ -3866,12 +3951,14 @@ window.CITAS_APUNTES_BOE = {
     "procesalpenal/007.md"
   ],
   "reglamento-penitenciario/art-70": [
+    "penal/006.md",
     "procesalpenal/006.md"
   ],
   "reglamento-penitenciario/art-72": [
     "penal/001.md"
   ],
   "reglamento-penitenciario/art-73": [
+    "penal/006.md",
     "procesalpenal/002.md"
   ],
   "reglamento-penitenciario/art-74": [
@@ -3880,6 +3967,9 @@ window.CITAS_APUNTES_BOE = {
   "reglamento-penitenciario/art-76": [
     "penal/001.md",
     "penal/002.md"
+  ],
+  "reglamento-penitenciario/art-77": [
+    "penal/006.md"
   ],
   "reglamento-penitenciario/art-78": [
     "procesalpenal/002.md"
@@ -3894,11 +3984,15 @@ window.CITAS_APUNTES_BOE = {
     "penal/001.md",
     "penal/002.md",
     "penal/004.md",
+    "penal/006.md",
     "penal/104.md",
     "procesalpenal/004.md",
     "procesalpenal/005.md",
     "procesalpenal/006.md",
     "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-81": [
+    "penal/006.md"
   ],
   "reglamento-penitenciario/art-82": [
     "procesalpenal/002.md"
@@ -3915,6 +4009,9 @@ window.CITAS_APUNTES_BOE = {
   "reglamento-penitenciario/art-86": [
     "penal/001.md",
     "procesalpenal/008.md"
+  ],
+  "reglamento-penitenciario/art-87": [
+    "penal/006.md"
   ],
   "reglamento-penitenciario/art-89": [
     "penal/001.md"
