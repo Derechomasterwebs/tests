@@ -72,7 +72,7 @@ const APUNTES_CONFIG = [
       { id: "004", titulo: "T04: Libertad sexual. Relaciones familiares", archivo: "apuntes/penal/004.md" },
       { id: "104", titulo: "T04.1: Preguntas de desarrollo y test avisadas (anexo)", archivo: "apuntes/penal/104.md" },
       { id: "005", titulo: "T05: /pendiente/Delitos contra el patrimonio y la Hacienda pública", archivo: "apuntes/enproceso.md" },
-      { id: "006", titulo: "T06: /iniciado/Delitos contra la salud pública y la seguridad vial.", archivo: "apuntes/penal/006.md" }
+      { id: "006", titulo: "T06: Delitos contra la salud pública y la seguridad vial.", archivo: "apuntes/penal/006.md" }
     ]
   }
 ];
