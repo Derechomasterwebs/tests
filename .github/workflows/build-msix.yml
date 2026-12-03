@@ -13,11 +13,16 @@ jobs:
       - name: Laboratorio 1 — Comprobar que el portal responde online
         shell: pwsh
         run: |
-          $resp = Invoke-WebRequest -Uri "https://testmaster.bcloud.es.eu.org/index.html" -UseBasicParsing -TimeoutSec 20
-          if ($resp.StatusCode -ne 200 -or $resp.Content.Length -lt 200) {
+          $resp = Invoke-WebRequest -Uri "https://testmaster.bcloud.es.eu.org/index.html" -UseBasicParsing -SkipHttpErrorCheck -TimeoutSec 20
+          if ($resp.Content -match '(?is)Just a moment|Enable JavaScript and cookies to continue|/cdn-cgi/challenge-platform/') {
+            Write-Warning "Cloudflare presentó un desafío anti-bot al runner; se omite únicamente la comprobación online y continúa la prueba del MSIX."
+          }
+          elseif ($resp.StatusCode -eq 200 -and $resp.Content.Length -ge 200) {
+            Write-Host "✅ Portal accesible online: HTTP $($resp.StatusCode) ($($resp.Content.Length) bytes)"
+          }
+          else {
             throw "El portal no respondió HTML válido (HTTP $($resp.StatusCode), $($resp.Content.Length) bytes)."
           }
-          Write-Host "✅ Portal accesible online: HTTP $($resp.StatusCode) ($($resp.Content.Length) bytes)"
 
       - name: Compilar contenedor nativo Edge WebView2 (x64)
         shell: pwsh
