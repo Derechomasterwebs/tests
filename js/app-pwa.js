@@ -56,7 +56,9 @@
 
   injectDynamicManifest();
 
+  const isStoreApp = window.__BCLOUD_STORE_APP__ === true;
   const isStandalone =
+    isStoreApp ||
     window.matchMedia('(display-mode: standalone)').matches ||
     window.matchMedia('(display-mode: window-controls-overlay)').matches ||
     window.navigator.standalone === true ||
@@ -82,10 +84,41 @@
   let badgeApi = null;
   let notifCenterApi = null;
 
+  async function waitForServiceWorkerActivation(registration) {
+    const worker = registration.installing || registration.waiting;
+    if (!worker || worker.state === 'activated') return;
+
+    await new Promise((resolve, reject) => {
+      const onStateChange = () => {
+        if (worker.state === 'activated') {
+          worker.removeEventListener('statechange', onStateChange);
+          resolve();
+        } else if (worker.state === 'redundant') {
+          worker.removeEventListener('statechange', onStateChange);
+          reject(new Error('La actualización del Service Worker fue descartada'));
+        }
+      };
+
+      worker.addEventListener('statechange', onStateChange);
+      onStateChange();
+    });
+  }
+
   async function initServiceWorker() {
     if (!('serviceWorker' in navigator)) return null;
     try {
-      const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      const registrationOptions = { scope: '/' };
+      if (isStoreApp) registrationOptions.updateViaCache = 'none';
+      const registration = await navigator.serviceWorker.register('/sw.js', registrationOptions);
+
+      if (isStoreApp) {
+        try {
+          await registration.update();
+          await waitForServiceWorkerActivation(registration);
+        } catch (err) {
+          console.warn('[TestMaster PWA] No se pudo comprobar la versión más reciente del SW:', err);
+        }
+      }
 
       if (isStandalone) {
         if (navigator.storage && navigator.storage.persist) {
@@ -229,7 +262,7 @@
         );
       }
       if (triggerSyncOnRecover) {
-        triggerUpdateCheck(false, true);
+        triggerUpdateCheck(isStoreApp, true);
       }
     }
     return true;
@@ -984,9 +1017,13 @@
         if (isIndexPage) {
           postToSw({ type: 'TM_GET_NOTIF_HISTORY' });
         }
-        const isUp = await verifyAndRecoverNetwork(false);
-        if (isUp) {
-          setTimeout(() => triggerUpdateCheck(false, false), 1500);
+        if (isStoreApp) {
+          triggerUpdateCheck(true, true);
+        } else {
+          const isUp = await verifyAndRecoverNetwork(false);
+          if (isUp) {
+            setTimeout(() => triggerUpdateCheck(false, false), 1500);
+          }
         }
         setInterval(() => {
           if (realOnline) triggerUpdateCheck(false, false);

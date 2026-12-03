@@ -154,6 +154,8 @@ namespace BcloudPortal
 
                 _webView.CoreWebView2.NewWindowRequested += OnNewWindowRequested;
                 _webView.CoreWebView2.NavigationCompleted += OnNavigationCompleted;
+                await _webView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(
+                    "window.__BCLOUD_STORE_APP__ = true;");
 
                 if (!string.IsNullOrEmpty(_selfTestDir))
                 {
