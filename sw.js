@@ -358,10 +358,10 @@ async function downloadWithAdaptivePool(items, totalManifestFiles, initialCached
 
       let ok = false;
       try {
-        const fetchOpts = item.isUpdate
-          ? { cache: 'no-store', priority: turboMode ? 'high' : 'low' }
-          : { priority: turboMode ? 'high' : 'low' };
-        const response = await fetch(key, fetchOpts);
+        const response = await fetch(key, {
+          cache: 'no-store',
+          priority: turboMode ? 'high' : 'low'
+        });
         if (response && response.status === 200) {
           await targetCache.put(key, response);
           ok = true;
@@ -467,16 +467,13 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     const localFiles = state.files || {};
     const allPaths = Object.keys(remoteFiles);
 
-    let existingKeys = null;
-    if (!state.completed) {
-      const [coreKeys, contentKeys] = await Promise.all([
-        (coreCacheInst || (await getCoreCache())).keys(),
-        (contentCacheInst || (await getContentCache())).keys()
-      ]);
-      existingKeys = new Set();
-      for (let i = 0; i < coreKeys.length; i++) existingKeys.add(coreKeys[i].url);
-      for (let i = 0; i < contentKeys.length; i++) existingKeys.add(contentKeys[i].url);
-    }
+    const [coreKeys, contentKeys] = await Promise.all([
+      (coreCacheInst || (await getCoreCache())).keys(),
+      (contentCacheInst || (await getContentCache())).keys()
+    ]);
+    const existingKeys = new Set();
+    for (let i = 0; i < coreKeys.length; i++) existingKeys.add(coreKeys[i].url);
+    for (let i = 0; i < contentKeys.length; i++) existingKeys.add(contentKeys[i].url);
 
     const coreToDownload = [];
     const contentToDownload = [];
@@ -493,10 +490,10 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
       const localInfo = localFiles[path];
       const canonical = toCanonicalKey(path);
       const isHashChanged = Boolean(localInfo && localInfo.hash !== info.hash);
-      const isMissing = existingKeys ? !existingKeys.has(canonical) : !localInfo;
+      const isMissing = !localInfo || !existingKeys.has(canonical);
 
       if (isMissing || isHashChanged) {
-        const entry = { path, isUpdate: isHashChanged };
+        const entry = { path };
         if (isMarkdownPath(path)) {
           contentToDownload.push(entry);
         } else {
@@ -564,6 +561,15 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     const finalPct = eligibleTotal > 0
       ? Math.min(100, Math.round((currentCached / eligibleTotal) * 100))
       : 100;
+    const failedPaths = new Set(allFailed.map((file) => file.path));
+    const syncedFiles = { ...remoteFiles };
+    for (const path of failedPaths) {
+      if (localFiles[path]) {
+        syncedFiles[path] = localFiles[path];
+      } else {
+        delete syncedFiles[path];
+      }
+    }
 
     await saveSyncState({
       enabled: true,
@@ -571,7 +577,7 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
       headSig: completedNow ? headSig : null,
       totalFiles: eligibleTotal,
       cachedCount: Math.min(eligibleTotal, currentCached),
-      files: remoteFiles
+      files: syncedFiles
     });
 
     if (!self.navigator.onLine && !completedNow) {
@@ -583,7 +589,6 @@ async function syncPortalFiles(notifyChanges = true, force = false) {
     const syncTimestamp = new Date(nowMs).toISOString();
 
     // Guardar en historial local (30 días) solo cambios de apuntes y leyes descargados con éxito
-    const failedPaths = new Set(allFailed.map((f) => f.path));
     const deliveredStudyItems = changedStudyItems.filter((item) => !failedPaths.has(item.path));
 
     if (deliveredStudyItems.length > 0) {

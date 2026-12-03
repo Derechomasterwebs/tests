@@ -154,13 +154,15 @@ namespace BcloudPortal
 
                 _webView.CoreWebView2.NewWindowRequested += OnNewWindowRequested;
                 _webView.CoreWebView2.NavigationCompleted += OnNavigationCompleted;
+                await _webView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(
+                    "window.__BCLOUD_STORE_APP__ = true;");
 
                 if (!string.IsNullOrEmpty(_selfTestDir))
                 {
-                    string siteRoot = Path.GetFullPath(Path.Combine(
-                        AppDomain.CurrentDomain.BaseDirectory,
-                        "..",
-                        "site"));
+                    string configuredSiteRoot = Environment.GetEnvironmentVariable("BCLOUD_SELFTEST_SITE");
+                    string siteRoot = string.IsNullOrWhiteSpace(configuredSiteRoot)
+                        ? Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "site"))
+                        : Path.GetFullPath(configuredSiteRoot);
                     string[] requiredFiles =
                     {
                         "index.html",
