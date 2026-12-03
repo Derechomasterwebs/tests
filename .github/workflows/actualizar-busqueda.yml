@@ -44,8 +44,16 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add sistemsearch/
             git commit -m "chore(search): actualizar índices incrementales de apuntes y BOE"
-            git pull --rebase --autostash
-            git push
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase --autostash
+              if git push; then
+                exit 0
+              fi
+              echo "Push rechazado; reintentando tras actualizar main (intento $attempt de 5)."
+              sleep "$attempt"
+            done
+            echo "No se pudo subir el índice tras 5 intentos."
+            exit 1
           else
             echo "Sin cambios en sistemsearch/; no se hace commit."
           fi
