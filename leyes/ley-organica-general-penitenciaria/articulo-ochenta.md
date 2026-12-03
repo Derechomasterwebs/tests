@@ -17,3 +17,21 @@ Cinco. La Administración deberá resarcir económicamente a los funcionarios de
 Seis. En los procedimientos penales seguidos contra funcionarios de la administración penitenciaria, se garantizará su separación del resto de los detenidos en caso de detención, así como la separación de otros reclusos en el supuesto de ser ingresados en prisión y en los traslados bajo custodia, todo ello con el fin de salvaguardar su integridad física.
 
 Siete. Con el fin de garantizar la seguridad y la protección de todas las personas que desarrollan su labor en los centros penitenciarios, el personal laboral al servicio de la administración penitenciaria, en el ejercicio de sus funciones, gozará de la misma protección penal que el personal funcionario y les será de aplicación lo previsto en los apartados cinco y seis.
+
+<!-- HISTORIAL_BOE -->
+
+## 📜 Historial de redacciones anteriores
+
+### Anterior (vigente hasta el 2026-10-15 — en vigor desde 1979-10-25 | redacción BOE-A-1979-23708)
+
+# Artículo ochenta
+
+Uno. Para el desempeño de las funciones que le están encomendadas la Administración penitenciaria contará con el personal necesario y debidamente cualificado.
+
+Dos. Los funcionarios penitenciarios tendrán la condición de funcionarios públicos, con los derechos, deberes e incompatibilidades regulados por la legislación general de funcionarios civiles de la Administración del Estado.
+
+En el ejercicio de sus funciones se atenderá al principio de imparcialidad política, de conformidad con las normas constitucionales.
+
+Tres. La selección y, en su caso, el ascenso de los funcionarios penitenciarios se ajustarán a los mismos procedimientos establecidos en el Estatuto de la Función Pública.
+
+Cuatro. Antes de iniciar su actividad, los funcionarios penitenciarios deberán recibir la formación especifica, tanto teórica como práctica, en el centro oficial adecuado que reglamentariamente se determine.
