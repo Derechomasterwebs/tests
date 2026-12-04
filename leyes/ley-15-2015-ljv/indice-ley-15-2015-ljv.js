@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-15-2015-ljv"] = {
   "idBoe": "BOE-A-2015-7391",
   "nombre": "Ley 15/2015 LJV",
   "urlBoe": "https://www.boe.es/eli/es/l/2015/07/02/15/con",
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-04",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

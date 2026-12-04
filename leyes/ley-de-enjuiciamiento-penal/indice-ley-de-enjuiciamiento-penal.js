@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-penal"] = {
   "idBoe": "BOE-A-1882-6036",
   "nombre": "Ley de Enjuiciamiento Penal",
   "urlBoe": "https://www.boe.es/eli/es/rd/1882/09/14/(1)/con",
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-04",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

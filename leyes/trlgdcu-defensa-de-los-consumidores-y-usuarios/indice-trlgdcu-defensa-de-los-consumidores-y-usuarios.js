@@ -5,7 +5,7 @@ window.INDICES_LEYES["trlgdcu-defensa-de-los-consumidores-y-usuarios"] = {
   "idBoe": "BOE-A-2007-20555",
   "nombre": "TRLGDCU, Defensa de los Consumidores y Usuarios",
   "urlBoe": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con",
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-04",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",
