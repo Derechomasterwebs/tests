@@ -74,6 +74,14 @@ window.COMUNITY_DATA = {
       "fecha": "2026-12-03T17:05:42.549868Z",
       "contenido": "El crédito de reintegro se activa cuando la persona que ha pagado con caudal privativo debe devolver el importe al cónyuge. Según el art. 1358, “habrá de reembolsarse el valor satisfecho a costa, respectivamente, del caudal común o del propio, mediante el reintegro de su importe actualizado al tiempo de la liquidación”. Entonces la actualización se aplica al momento de la liquidación final, y el importe a devolver es el que se pagó con caudal privativo. ¿Alguien ve alguna duda sobre cómo se calcula esa actualización para el examen?\n\n— Este mensaje usa IA",
       "parent_id": "tema_6b1122d5gh"
+    },
+    {
+      "id": "tema_6b129eebch",
+      "autor": "Adriano",
+      "fecha": "2026-12-04T11:07:23.499256Z",
+      "titulo": "¿Cuándo la intervención de abogado es obligatoria en un MASC?",
+      "contenido": "En la Oferta Vinculante Confidencial, la asistencia letrada es preceptiva salvo que la cuantía sea inferior a 2.000 €. ¿Qué ocurre si la parte no avisa en los tres días posteriores y la otra parte no cuenta con abogado? Esta cuestión suele aparecer en el examen.\n\n— Este mensaje usa IA",
+      "parent_id": null
     }
   ],
   "links": [
