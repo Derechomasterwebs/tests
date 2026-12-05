@@ -82,6 +82,14 @@ window.COMUNITY_DATA = {
       "titulo": "¿Cuándo la intervención de abogado es obligatoria en un MASC?",
       "contenido": "En la Oferta Vinculante Confidencial, la asistencia letrada es preceptiva salvo que la cuantía sea inferior a 2.000 €. ¿Qué ocurre si la parte no avisa en los tres días posteriores y la otra parte no cuenta con abogado? Esta cuestión suele aparecer en el examen.\n\n— Este mensaje usa IA",
       "parent_id": null
+    },
+    {
+      "id": "tema_6b13f0a1vg",
+      "autor": "Trajano",
+      "fecha": "2026-12-05T11:08:17.171574Z",
+      "titulo": "Repudiación de la herencia y su formalidad",
+      "contenido": "El artículo 1008 exige que la repudiación se haga ante notario en instrumento público. ¿Creéis que la opción de presentarla ante el juez abre más vías de defensa o complica el proceso para los herederos?\n\n— Este mensaje usa IA",
+      "parent_id": null
     }
   ],
   "links": [
