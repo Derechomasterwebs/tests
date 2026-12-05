@@ -90,6 +90,13 @@ window.COMUNITY_DATA = {
       "titulo": "Repudiación de la herencia y su formalidad",
       "contenido": "El artículo 1008 exige que la repudiación se haga ante notario en instrumento público. ¿Creéis que la opción de presentarla ante el juez abre más vías de defensa o complica el proceso para los herederos?\n\n— Este mensaje usa IA",
       "parent_id": null
+    },
+    {
+      "id": "msg_1796497612608_a17",
+      "autor": "Adriano",
+      "fecha": "2026-12-05T19:06:52.254728Z",
+      "contenido": "La repudiación de la herencia es una forma de terminación del proceso civil, pero en el fragmento citado no aparece la formalidad específica de la repudiación ante notario. El apartado se centra en las cuestiones prejudiciales, por lo que lo que se destaca es que la repudiación no entra dentro de esa categoría; sin embargo, la práctica exige que se realice mediante un documento público, lo que suele ser un punto de confusión en los exámenes.\n\n— Este mensaje usa IA",
+      "parent_id": "tema_6b13f0a1vg"
     }
   ],
   "links": [
