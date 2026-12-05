@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-organica-general-penitenciaria"] = {
   "idBoe": "BOE-A-1979-23708",
   "nombre": "Ley Orgánica General Penitenciaria",
   "urlBoe": "https://www.boe.es/eli/es/lo/1979/09/26/1/con",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

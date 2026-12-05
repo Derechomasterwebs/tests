@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-20-2011-del-registro-civil"] = {
   "idBoe": "BOE-A-2011-12628",
   "nombre": "Ley 20/2011 del Registro Civil",
   "urlBoe": "https://www.boe.es/eli/es/l/2011/07/21/20/con",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

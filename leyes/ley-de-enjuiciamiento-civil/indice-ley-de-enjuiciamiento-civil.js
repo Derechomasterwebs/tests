@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-de-enjuiciamiento-civil"] = {
   "idBoe": "BOE-A-2000-323",
   "nombre": "Ley de Enjuiciamiento Civil",
   "urlBoe": "https://www.boe.es/eli/es/l/2000/01/07/1/con",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

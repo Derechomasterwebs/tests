@@ -5,7 +5,7 @@ window.INDICES_LEYES["ley-de-contratos-de-credito-al-consumo"] = {
   "idBoe": "BOE-A-2011-10970",
   "nombre": "Ley de contratos de crédito al consumo",
   "urlBoe": "https://www.boe.es/eli/es/l/2011/06/24/16/con",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

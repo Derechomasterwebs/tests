@@ -5,7 +5,7 @@ window.INDICES_LEYES["reglamento-penitenciario"] = {
   "idBoe": "BOE-A-1996-3307",
   "nombre": "Reglamento Penitenciario",
   "urlBoe": "https://www.boe.es/eli/es/rd/1996/02/09/190/con",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",

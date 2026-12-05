@@ -5,7 +5,7 @@ window.INDICES_LEYES["constitucion-espanola"] = {
   "idBoe": "BOE-A-1978-31229",
   "nombre": "Constitución Española",
   "urlBoe": "https://www.boe.es/eli/es/c/1978/12/27/(1)/con",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "fechaActualizacionBoe": "",
   "vigenciaAgotada": false,
   "fuente": "api",
